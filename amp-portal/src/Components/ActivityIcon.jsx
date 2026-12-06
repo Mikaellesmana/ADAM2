@@ -5,7 +5,7 @@ import React from "react";
 // Drawn on a 24x24 grid with the current text colour. Classes without their
 // own picture fall back to a peptide chain.
 
-const P = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
+export const ICON_STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
 
 // A rod-shaped bacterium with a flagellum; the Gram-stain variants add a
 // plus or minus badge.
@@ -24,7 +24,7 @@ const smallRod = (
   </>
 );
 
-const ICONS = {
+export const ICONS = {
   bacterium,
   gramPos: <>{smallRod}<path d="M17.5 15v5M15 17.5h5" /></>,
   gramNeg: <>{smallRod}<path d="M15 17.5h5" /></>,
@@ -140,7 +140,7 @@ export function activityIconName(activity) {
 
 export default function ActivityIcon({ activity, size = 14, className }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={className} {...P}>
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={className} {...ICON_STROKE}>
       {ICONS[activityIconName(activity)]}
     </svg>
   );

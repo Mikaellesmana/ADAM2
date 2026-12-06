@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
 import PDBViewer from "./PDBViewer";
 import ActivityIcon from "./ActivityIcon";
+import TaxonomyBadge from "./TaxonomyBadge";
 
 /**
  * Peptide entry page.
@@ -86,6 +87,8 @@ function renderValue(key, value) {
     );
   }
 
+  if (key === "Tax") return <TaxonomyBadge tax={text} />;
+
   if (key === "Activity") {
     return (
       <span className="res-tags">
@@ -167,6 +170,7 @@ export default function Result() {
       .res-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: rgba(255,255,255,0.25); }
       .res-title { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-weight: 300; line-height: 1.15; word-break: break-word; }
       .res-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+      .res-hero-taxon { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 14px; }
       .res-hero-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #ffc2c2; background: rgba(201,51,51,0.28); border: 1px solid rgba(232,69,69,0.55); padding: 5px 13px 5px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; }
       .res-hero-facts { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 26px; }
       .res-fact-val { font-family: var(--mono); font-size: 18px; color: #fff; display: block; }
@@ -261,6 +265,13 @@ export default function Result() {
           </button>
           <p className="res-eyebrow">Peptide entry · ADAM #{id}</p>
           <h1 className="res-title">{data.Peptide_Name || "Unnamed peptide"}</h1>
+
+          {/* Where the peptide comes from, shown first and largest. */}
+          {!isEmpty(data.Tax) && (
+            <div className="res-hero-taxon">
+              <TaxonomyBadge tax={data.Tax} size="lg" prefix="Source:" />
+            </div>
+          )}
 
           {activities.length > 0 && (
             <div className="res-hero-tags">
