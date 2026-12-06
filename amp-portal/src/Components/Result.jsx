@@ -2,6 +2,7 @@ import { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
 import PDBViewer from "./PDBViewer";
+import ActivityIcon from "./ActivityIcon";
 
 /**
  * Peptide entry page.
@@ -89,7 +90,7 @@ function renderValue(key, value) {
     return (
       <span className="res-tags">
         {text.split(/[;,]/).map((a) => a.trim()).filter(Boolean).map((a) => (
-          <span className="res-tag" key={a}>{a}</span>
+          <span className="res-tag" key={a} title={a}><ActivityIcon activity={a} size={15} />{a}</span>
         ))}
       </span>
     );
@@ -166,7 +167,7 @@ export default function Result() {
       .res-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: rgba(255,255,255,0.25); }
       .res-title { font-family: var(--serif); font-size: clamp(26px, 3vw, 38px); font-weight: 300; line-height: 1.15; word-break: break-word; }
       .res-hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-      .res-hero-tag { font-size: 10px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); background: rgba(201,51,51,0.15); border: 1px solid rgba(201,51,51,0.3); padding: 4px 12px; border-radius: 20px; }
+      .res-hero-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #ffc2c2; background: rgba(201,51,51,0.28); border: 1px solid rgba(232,69,69,0.55); padding: 5px 13px 5px 10px; border-radius: 20px; display: inline-flex; align-items: center; gap: 6px; }
       .res-hero-facts { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 26px; }
       .res-fact-val { font-family: var(--mono); font-size: 18px; color: #fff; display: block; }
       .res-fact-text { font-size: 14px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -210,7 +211,7 @@ export default function Result() {
       .res-val a { color: var(--accent); text-decoration: none; }
       .res-val a:hover { text-decoration: underline; }
       .res-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; }
-      .res-tag { font-size: 11px; font-family: var(--mono); background: #fdf0f0; color: var(--accent); border: 1px solid #f0c8c8; border-radius: 20px; padding: 2px 10px; }
+      .res-tag { font-size: 11px; font-family: var(--mono); background: #fdf0f0; color: var(--accent); border: 1px solid #f0c8c8; border-radius: 20px; padding: 2px 10px 2px 7px; display: inline-flex; align-items: center; gap: 5px; }
 
       .res-ref { margin-top: 20px; background: var(--cream); border-radius: 8px; padding: 22px 24px; }
       .res-ref-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
@@ -263,7 +264,7 @@ export default function Result() {
 
           {activities.length > 0 && (
             <div className="res-hero-tags">
-              {activities.map((a) => <span className="res-hero-tag" key={a}>{a}</span>)}
+              {activities.map((a) => <span className="res-hero-tag" key={a} title={a}><ActivityIcon activity={a} size={17} />{a}</span>)}
             </div>
           )}
 

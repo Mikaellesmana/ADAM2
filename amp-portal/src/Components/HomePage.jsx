@@ -2,14 +2,14 @@ import React, { useEffect, useRef, useState } from "react";
 import useRevealOnScroll from "../useRevealOnScroll";
 import { API_BASE } from "../api";
 
-// Shown until /api/stats answers. These were previously hard-coded figures
-// that had drifted to a fraction of the real dataset (6,248 entries against
-// 26,788 actual), so they are now only placeholders, never the source of truth.
+// Headline figures, counted live by the server (/api/stats). Records and
+// unique peptides differ because the same peptide is often reported by more
+// than one database or paper; the note under each figure says so.
 const STAT_FIELDS = [
-  { key: "peptideEntries",  label: "Peptide Entries" },
-  { key: "uniqueSequences", label: "Unique Sequences" },
-  { key: "organismSources", label: "Organism Sources" },
-  { key: "activityClasses", label: "Activity Classes" },
+  { key: "peptideRecords",  label: "Peptide Records",          note: "one per source entry" },
+  { key: "uniquePeptides",  label: "Unique Peptides",          note: "repeats across sources counted once" },
+  { key: "sourceDatabases", label: "Source Databases",         note: "public AMP collections merged" },
+  { key: "validated",       label: "Experimentally Validated", note: "records with lab evidence" },
 ];
 
 const features = [
@@ -26,7 +26,7 @@ const features = [
   },
   {
     title: "Clustering List",
-    desc: "View peptide clustering results based on sequence similarity",
+    desc: "Browse 136 structural fold clusters with 3D structures and sequence similarity networks",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="28" height="28">
         <circle cx="6" cy="12" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="18" cy="18" r="2" />
@@ -38,7 +38,7 @@ const features = [
   },
   {
     title: "Prediction System",
-    desc: "Predict antimicrobial activity with SVM, HMM and ESMC FLM models, or all three at once",
+    desc: "Predict antimicrobial activity with SVM, HMM and ESM-C FLM models, or all three at once",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="28" height="28">
         <path d="M3 17l4-8 4 5 3-3 4 6" strokeLinecap="round" strokeLinejoin="round" />
@@ -62,27 +62,28 @@ const features = [
   },
 ];
 
-// Checked Dec 2026. dbAMP's own sites are unreachable (the NTOU address no
-// longer exists; the official dbAMP 3.0 address returns 404), so its card
-// points to the dbAMP 3.0 paper until the site is back. CAMP moved to
-// camp.bicnirrh.res.in (CAMPR4); the old www. address answers 403.
+// Checked 7 Dec 2026. dbAMP 3.0 is online again at ycclab.cuhk.edu.cn/dbAMP/.
+// CAMP moved to camp.bicnirrh.res.in (CAMPR4). DRAMP's https address does not
+// answer, its http one does. Each card shows the database's illustrated logo
+// (public/dblogos, shrunk from the PNGs in public/).
 const related = [
-  { name: "dbAMP", desc: "dbAMP 3.0 paper (website currently offline)", url: "https://academic.oup.com/nar/article/53/D1/D364/7900191" },
-  { name: "DBAASP", desc: "Antimicrobial Activity & Structure Database", url: "https://dbaasp.org/" },
-  { name: "CAMP", desc: "Collection of Antimicrobial Peptides (CAMPR4)", url: "https://camp.bicnirrh.res.in/" },
-  { name: "APD", desc: "Antimicrobial Peptide Database (UNMC)", url: "https://aps.unmc.edu/" },
-  { name: "DRAMP", desc: "Data Repository of Antimicrobial Peptides", url: "https://dramp.cpu-bioinfor.org/" },
+  { name: "dbAMP",  desc: "Database of Antimicrobial Peptides (dbAMP 3.0)",   url: "https://ycclab.cuhk.edu.cn/dbAMP/" },
+  { name: "DBAASP", desc: "Database of Antimicrobial Activity and Structure of Peptides", url: "https://dbaasp.org/" },
+  { name: "CAMP",   desc: "Collection of Antimicrobial Peptides (CAMPR4)",    url: "https://camp.bicnirrh.res.in/" },
+  { name: "APD",    desc: "Antimicrobial Peptide Database (APD3, UNMC)",      url: "https://aps.unmc.edu/" },
+  { name: "DRAMP",  desc: "Data Repository of Antimicrobial Peptides",        url: "http://dramp.cpu-bioinfor.org/" },
 ];
 
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
+  { date: "Dec 2026", title: "網站內容更新", body: "首頁統計改為肽段記錄、不重複肽段、來源資料庫與實驗驗證筆數；AI 助理命名為「八八」；胜肽頁的活性以圖示呈現；搜尋頁加上簡介，範例改用 LL-37、Magainin 2 等知名抗菌肽；結構搜尋結果顯示檔名與叢集全名；叢集網絡圖的線條粗細依相似度呈現；相關資料庫加上圖示並更新連結（dbAMP 官網已恢復）。" },
   { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、合併 903 筆重複文獻、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
-  { date: "Dec 2026", title: "更新相關資料庫連結", body: "CAMP 與 DRAMP 改用官方新網址；dbAMP 官網目前無法連線，暫時改為連到 dbAMP 3.0 論文。" },
-  { date: "Oct 2026", title: "新增資料下載頁面", body: "可直接下載完整資料集（CSV，57,385 筆）與所有序列（FASTA），檔案由目前的資料庫即時產生。" },
+  { date: "Dec 2026", title: "更新相關資料庫連結", body: "CAMP 與 DRAMP 改用官方新網址，dbAMP 改連到 dbAMP 3.0 官網。" },
+  { date: "Oct 2026", title: "新增資料下載頁面", body: "可直接下載完整資料集（CSV）與所有序列（FASTA），檔案由目前的資料庫即時產生，筆數隨資料庫更新。" },
   { date: "Oct 2026", title: "新版 ADAM2 標誌", body: "全站更換為 ADAM2 標誌，並沿用原標誌的深紅色調；在桌機與手機上皆可清楚顯示。" },
   { date: "Oct 2026", title: "說明頁新增資料庫統計", body: "新增肽段來源、活性分佈與序列長度圖表，數據皆由即時資料計算，並說明「未分類」條目的組成。" },
-  { date: "Oct 2026", title: "預測模型以平衡資料重新訓練", body: "AMP 與非 AMP 序列各 29,213 筆；SVM、HMM 與 ESMC FLM 的五折交叉驗證準確率分別為 89.2%、84.5% 與 94.8%。" },
+  { date: "Oct 2026", title: "預測模型以平衡資料重新訓練", body: "AMP 與非 AMP 序列各 29,213 筆；SVM、HMM 與 ESM-C FLM 的五折交叉驗證準確率分別為 89.2%、84.5% 與 94.8%。" },
   { date: "Oct 2026", title: "資料庫擴充至 57,385 筆", body: "網站改用最新版 ADAM2 資料庫，收錄 57,385 筆肽段資料（原為 26,788 筆）。" },
   { date: "May 2025", title: "系統重建完成", body: "前端採用 React 18 搭配 Vite 全面重建，介面現代化並支援響應式排版，操作體驗大幅提升。" },
   { date: "May 2025", title: "叢集瀏覽功能上線", body: "新增前 30 個結構叢集瀏覽頁面，整合 RCSB PDB 結構縮圖與序列相似性網絡圖，支援全螢幕檢視。" },
@@ -176,9 +177,13 @@ export default function HomePage() {
           color: rgba(255,255,255,0.45);
           margin-bottom: 20px;
         }
+        /* One line on desktop and tablet: the title is about 24.2 times its
+           font size wide, so the size follows the width available. Phones,
+           too narrow for a readable single line, let it wrap. */
         .hero-title {
           font-family: var(--serif);
-          font-size: clamp(32px, 4vw, 52px);
+          font-size: min(44px, calc((100vw - 96px) / 24.8));
+          white-space: nowrap;
           font-weight: 300;
           line-height: 1.18;
           margin-bottom: 18px;
@@ -250,7 +255,28 @@ export default function HomePage() {
           color: rgba(255,255,255,0.42);
           letter-spacing: 0.08em;
           text-transform: uppercase;
+          display: block;
         }
+        .stat-note { display: block; margin-top: 3px; font-size: 11px; color: rgba(255,255,255,0.3); }
+
+        /* ── AI assistant highlight ── */
+        .ai-band { background: var(--warm-white); padding: 40px 48px 0; }
+        .ai-card {
+          max-width: 1100px; margin: 0 auto;
+          display: flex; align-items: center; gap: 24px;
+          background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent);
+          border-radius: 6px; padding: 22px 26px;
+        }
+        .ai-card img { width: 72px; height: 72px; object-fit: contain; flex-shrink: 0; }
+        .ai-card-body { flex: 1; min-width: 0; }
+        .ai-card-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+        .ai-card-title { font-family: var(--serif); font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+        .ai-card-text { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+        .ai-card-btn {
+          flex-shrink: 0; background: var(--accent); color: #fff; border: 0; border-radius: 3px;
+          padding: 10px 20px; font: 500 13px var(--sans); letter-spacing: 0.04em; cursor: pointer;
+        }
+        .ai-card-btn:hover { background: var(--accent-light); }
 
         /* ── Sections ── */
         .section { padding: 64px 48px; }
@@ -387,18 +413,9 @@ export default function HomePage() {
           text-align: center;
         }
         .related-card:hover { background: #f9f8f5; }
-        .related-initial {
-          width: 48px; height: 48px;
-          background: #2a2a2a;
-          border-radius: 6px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          color: #fff;
-          font-family: var(--mono);
-          font-size: 11px;
-          letter-spacing: 0.06em;
-          margin: 0 auto 14px;
+        .related-logo {
+          display: block; width: 100%; max-width: 160px; height: 96px;
+          object-fit: contain; margin: 0 auto 12px;
         }
         .related-name {
           font-size: 13px;
@@ -439,8 +456,10 @@ export default function HomePage() {
 
         @media (max-width: 900px) {
           .hero { padding: 48px 20px 56px; }
+          .hero-title { font-size: calc((100vw - 40px) / 24.8); }
           .section { padding: 48px 20px; }
           .stats-inner { padding: 0 20px; flex-wrap: wrap; }
+          .ai-band { padding: 32px 20px 0; }
           .stat-item { flex: 1 1 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
           .feature-grid { grid-template-columns: 1fr 1fr; }
           .about-grid { grid-template-columns: 1fr; }
@@ -449,8 +468,12 @@ export default function HomePage() {
        @media (max-width: 900px) {
         .feature-grid { grid-template-columns: 1fr 1fr; }
         }
+        @media (max-width: 640px) {
+          .hero-title { white-space: normal; font-size: 30px; }
+        }
         @media (max-width: 560px) {
           .feature-grid { grid-template-columns: 1fr; }
+          .ai-card { flex-direction: column; text-align: center; padding: 20px 18px; }
           .related-grid { --rel-gap: 8px; }
           .related-card { padding: 18px 8px; }
           /* Date above the update instead of a narrow date column. */
@@ -462,10 +485,9 @@ export default function HomePage() {
       {/* Hero */}
       <section className="hero">
         <div className="hero-inner">
-          <p className="hero-eyebrow">Antimicrobial Peptide Database</p>
+          <p className="hero-eyebrow">ADAM2 · A Dataset of Antimicrobial Peptides</p>
           <h1 className="hero-title" ref={heroRef}>
-            Structure, function &amp; activity of<br />
-            <em>antimicrobial peptides</em>
+            Structure, function &amp; activity of <em>antimicrobial peptides</em>
           </h1>
           <p className="hero-sub">
             A curated resource providing comprehensive annotations for experimentally
@@ -487,8 +509,29 @@ export default function HomePage() {
                 {stats ? stats[s.key].toLocaleString() : "—"}
               </span>
               <span className="stat-label">{s.label}</span>
+              <span className="stat-note">{s.note}</span>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* AI assistant: Baba 八八, the octopus in the corner of every page */}
+      <div className="ai-band">
+        <div className="ai-card" data-fade>
+          <img src="/mascot/octopus.webp" alt="" width="72" height="70" />
+          <div className="ai-card-body">
+            <p className="ai-card-label">AI assistant</p>
+            <p className="ai-card-title">Ask Baba 八八</p>
+            <p className="ai-card-text">
+              Baba is ADAM's AI assistant, the octopus in the corner of every page. Ask in English
+              or 中文 how to use the site, or type a peptide name, an ADAM ID or a sequence to
+              jump straight to the entry.
+            </p>
+          </div>
+          <button type="button" className="ai-card-btn"
+            onClick={() => window.dispatchEvent(new Event("adam-assistant-open"))}>
+            Chat with Baba
+          </button>
         </div>
       </div>
 
@@ -542,9 +585,10 @@ export default function HomePage() {
                   therapeutics.
                 </p>
                 <p>
-                  Integrated computational tools — SVM and HMM classifiers, a fine-tuned ESMC protein
-                  language model (ESMC FLM), and a weighted ensemble of all three — allow users to predict
-                  activity for novel sequences directly from the web interface.
+                  Integrated computational tools — SVM and HMM classifiers, a fine-tuned ESM-C protein
+                  language model (ESM-C FLM), and a weighted ensemble of all three — allow users to predict
+                  activity for novel sequences directly from the web interface. Baba 八八, the site's AI
+                  assistant, answers questions about the database and the tools.
                 </p>
               </div>
             </div>
@@ -569,7 +613,7 @@ export default function HomePage() {
         <div className="section-inner">
           <p className="section-label" data-fade>External Resources</p>
           <h2 className="section-title" data-fade>Related Databases</h2>
-          <p className="section-desc" data-fade>Other curated antimicrobial peptide repositories.</p>
+          <p className="section-desc" data-fade>Other curated antimicrobial peptide repositories. Click a card to open the database's website.</p>
           <div className="related-grid">
             {related.map((db, i) => (
               <a
@@ -581,7 +625,7 @@ export default function HomePage() {
                 data-fade
                 data-fade-delay={String(i + 1)}
               >
-                <div className="related-initial">{db.name}</div>
+                <img className="related-logo" src={`/dblogos/${db.name.toLowerCase()}.webp`} alt="" loading="lazy" />
                 <p className="related-name">{db.name}</p>
                 <p className="related-desc">{db.desc}</p>
               </a>

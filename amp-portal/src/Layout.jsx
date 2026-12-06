@@ -70,8 +70,11 @@ export default function Layout() {
         .header-logo { display: flex; align-items: center; text-decoration: none; gap: 8px; }
         .header-logo img { height: 38px; width: auto; object-fit: contain; display: block; }
         .header-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
-        .header-logo-name { font-size: 17px; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; }
-        .header-logo-sub { font-size: 10px; font-weight: 400; color: #777; letter-spacing: 0.08em; text-transform: uppercase; }
+        /* "A Dataset of Antimicrobial Peptides", with the letters that spell
+           ADAM in the logo's red. */
+        .header-logo-name { font-size: 15px; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; white-space: nowrap; }
+        .header-logo-name b, .header-logo-sub b { color: #A80000; font-weight: 700; }
+        .header-logo-sub { font-size: 15px; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; white-space: nowrap; }
         .header-divider { width: 1px; height: 32px; background: rgba(0,0,0,0.15); }
 
         .header-nav { display: flex; align-items: center; gap: 2px; }
@@ -80,7 +83,7 @@ export default function Layout() {
           font-size: 13.5px; font-weight: 500; color: #333;
           text-decoration: none; padding: 6px 14px; border-radius: 6px;
           position: relative; transition: color 0.15s, background 0.15s;
-          letter-spacing: 0.01em;
+          letter-spacing: 0.01em; white-space: nowrap;
         }
         .nav-link:hover { color: #111; background: rgba(0,0,0,0.06); }
         .nav-link.active { color: #A80000; }
@@ -99,7 +102,7 @@ export default function Layout() {
           display: flex; align-items: center; gap: 5px;
           transition: color 0.15s, background 0.15s;
           letter-spacing: 0.01em; font-family: inherit;
-          position: relative;
+          position: relative; white-space: nowrap;
         }
         .nav-dropdown-btn:hover { color: #111; background: rgba(0,0,0,0.06); }
         .nav-dropdown-btn.active { color: #A80000; }
@@ -159,7 +162,7 @@ export default function Layout() {
           font-size: 13.5px; font-weight: 500;
           text-decoration: none; letter-spacing: 0.02em;
           transition: background 0.15s, transform 0.1s;
-          display: flex; align-items: center; gap: 6px;
+          display: flex; align-items: center; gap: 6px; white-space: nowrap;
         }
         .nav-cta:hover { background: #8f0000 !important; transform: translateY(-1px); }
         .nav-cta:active { transform: translateY(0); }
@@ -196,6 +199,14 @@ export default function Layout() {
            when space runs short — the logo already spells out the name. */
         @media (max-width: 1080px) {
           .header-logo-text, .header-divider { display: none; }
+        }
+
+        /* Tablet widths: tighter links so every menu item stays on one line. */
+        @media (max-width: 1000px) {
+          .nav-link, .nav-dropdown-btn { padding: 6px 9px; font-size: 13px; }
+          .nav-link.active::after, .nav-dropdown-btn.active::after { left: 9px; right: 9px; }
+          .nav-cta { padding: 8px 14px !important; font-size: 13px; }
+          .nav-separator { margin: 0 4px; }
         }
 
         @media (max-width: 900px) {
@@ -256,11 +267,11 @@ export default function Layout() {
 
           {/* Logo */}
           <a href="/" className="header-logo">
-            <img src="/logo.png" alt="ADAM" />
+            <img src="/logo.png" alt="ADAM2" />
             <div className="header-divider" />
             <div className="header-logo-text">
-              <span className="header-logo-name">ADAM</span>
-              <span className="header-logo-sub">Antimicrobial Peptide DB</span>
+              <span className="header-logo-name"><b>A</b> <b>D</b>ataset of</span>
+              <span className="header-logo-sub"><b>A</b>nti<b>m</b>icrobial Peptides</span>
             </div>
           </a>
 
@@ -385,7 +396,7 @@ export default function Layout() {
             <img src="/logo.png" alt="ADAM" />
             <p className="footer-brand-name">AMP Research Portal</p>
             <p className="footer-brand-tagline">
-              A curated database of antimicrobial peptides with integrated prediction and clustering tools.
+              A dataset of antimicrobial peptides with integrated search, prediction and clustering tools.
             </p>
           </div>
           <div>
@@ -412,7 +423,7 @@ export default function Layout() {
         </div>
         <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }}>
           <div className="footer-bottom">
-            <p className="footer-copy">© {new Date().getFullYear()} ADAM — Antimicrobial Peptide Database · National Taiwan Ocean University</p>
+            <p className="footer-copy">© 2026 ADAM2 — A Dataset of Antimicrobial Peptides · National Taiwan Ocean University</p>
             <p className="footer-copy"><a href="/guide">Help</a> · <a href="mailto:contact@adam-db.org">Contact</a></p>
           </div>
         </div>

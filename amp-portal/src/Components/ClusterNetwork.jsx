@@ -48,7 +48,7 @@ export default function ClusterNetwork({ entries, clusterId }) {
         }));
 
         const links = [];
-        const THRESHOLD = 0.015; // only show edges with similarity > 30%
+        const THRESHOLD = 0.015; // draw pairs that share at least 1.5% of their 3-mers
 
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
@@ -66,7 +66,7 @@ export default function ClusterNetwork({ entries, clusterId }) {
         // If no edges found, connect to nearest neighbors
         if (links.length === 0 && nodes.length > 1) {
           for (let i = 0; i < nodes.length - 1; i++) {
-            links.push({ source: nodes[i].id, target: nodes[i + 1].id, value: 0.1 });
+            links.push({ source: nodes[i].id, target: nodes[i + 1].id, value: 0, placeholder: true });
           }
         }
 
@@ -104,8 +104,29 @@ export default function ClusterNetwork({ entries, clusterId }) {
     </div>
   );
 
+  // Line thickness and strength follow the similarity: the most similar pair
+  // in this cluster gets the thickest, darkest line and the least similar the
+  // thinnest, so differences show even when every value is small.
+  const real = graphData.links.filter((l) => !l.placeholder);
+  const lo = Math.min(...real.map((l) => l.value), Infinity);
+  const hi = Math.max(...real.map((l) => l.value), -Infinity);
+  const strength = (l) => (l.placeholder ? 0 : hi > lo ? (l.value - lo) / (hi - lo) : 1);
+
   return (
-    <div ref={containerRef} style={{ width: "100%", height: 350, background: "#fff" }}>
+    <div ref={containerRef} style={{ width: "100%", height: 350, background: "#fff", position: "relative" }}>
+      {real.length > 0 && (
+        <div style={{
+          position: "absolute", left: 8, bottom: 6, zIndex: 1, display: "flex", alignItems: "center", gap: 6,
+          fontFamily: "var(--mono)", fontSize: 10, color: "#666", background: "rgba(255,255,255,0.85)", padding: "2px 6px", borderRadius: 4,
+        }}>
+          <svg width="46" height="10" aria-hidden="true">
+            <line x1="1" y1="5" x2="14" y2="5" stroke="#7b68ee" strokeOpacity="0.35" strokeWidth="1" />
+            <line x1="17" y1="5" x2="30" y2="5" stroke="#7b68ee" strokeOpacity="0.65" strokeWidth="3" />
+            <line x1="33" y1="5" x2="45" y2="5" stroke="#7b68ee" strokeWidth="6" />
+          </svg>
+          thicker line = more similar sequences ({Math.round(lo * 100)}–{Math.round(hi * 100)}% shared 3-mers)
+        </div>
+      )}
       <ForceGraph2D
         width={dimensions.width}
         height={dimensions.height}
@@ -113,8 +134,9 @@ export default function ClusterNetwork({ entries, clusterId }) {
         nodeLabel="label"
         nodeColor={() => "#4da6ff"}
         nodeRelSize={6}
-        linkColor={() => "#7b68ee"}
-        linkWidth={l => Math.max(0.5, (l.value || 0.1) * 3)}
+        linkColor={(l) => (l.placeholder ? "rgba(0,0,0,0.12)" : `rgba(123,104,238,${0.3 + 0.7 * strength(l)})`)}
+        linkWidth={(l) => (l.placeholder ? 0.5 : 0.8 + 6.2 * strength(l))}
+        linkLabel={(l) => (l.placeholder ? "no shared 3-mers" : `${Math.round(l.value * 100)}% shared 3-mers`)}
         nodeCanvasObject={(node, ctx, globalScale) => {
           const fontSize = 10 / globalScale;
           ctx.font       = `${fontSize}px monospace`;

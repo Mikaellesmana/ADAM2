@@ -2,20 +2,21 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { API_BASE } from "../api";
 import useRevealOnScroll from "../useRevealOnScroll";
+import ExamplePicker from "./ExamplePicker";
+import { FAMOUS_AMPS, NON_AMP_CONTROL, toFasta } from "./famousAmps";
 
-const EXAMPLE_FASTA = `>Peptide_1_Magainin2_AMP
-GIGKFLHSAKKFGKAFVGEIMNS
->Peptide_2_InsulinB_NonAMP
-FVNQHLCGSHLVEALYLVCGERGFFYTPKT`;
+// Every famous example plus one non-antimicrobial control, so the example run
+// shows both kinds of answer.
+const EXAMPLE_FASTA = [...FAMOUS_AMPS, NON_AMP_CONTROL].map(toFasta).join("\n");
 
-// Three models, not four: the frozen-embedding ESMC entry and the separate FLM
+// Three models, not four: the frozen-embedding ESM-C entry and the separate FLM
 // entry were the same idea at two settings, so they are now one fine-tuned
 // language model. Weights must stay in step with MODEL_WEIGHTS in server.js.
 const MODEL_ORDER = ["svm", "hmm", "esmcflm"];
 const MODEL_META = {
   svm:     { label: "SVM",      weight: 0.89 },
   hmm:     { label: "HMM",      weight: 0.85 },
-  esmcflm: { label: "ESMC FLM", weight: 0.95 },
+  esmcflm: { label: "ESM-C FLM", weight: 0.95 },
 };
 
 export default function EnsemblePrediction() {
@@ -193,7 +194,7 @@ export default function EnsemblePrediction() {
           </a>
           <p className="ens-eyebrow" data-fade>Ensemble · Combined Verdict</p>
           <h1 className="ens-title" data-fade>See all {MODEL_ORDER.length} models<br /><em>agree — or disagree</em></h1>
-          <p className="ens-sub" data-fade>Runs SVM, HMM, and ESMC FLM on the same sequence side by side, then combines them into one accuracy-weighted consensus — so no single model's call has to be trusted alone.</p>
+          <p className="ens-sub" data-fade>Runs SVM, HMM, and ESM-C FLM on the same sequence side by side, then combines them into one accuracy-weighted consensus — so no single model's call has to be trusted alone.</p>
           <span className="ens-badge" data-fade>Weighted by each model's held-out accuracy</span>
         </div>
       </section>
@@ -224,11 +225,12 @@ export default function EnsemblePrediction() {
                 <button type="button" className="btn-example" onClick={() => setSequence(EXAMPLE_FASTA)}>Load example</button>
               </div>
               <div className="ens-input-body">
-                <textarea className="ens-textarea" value={sequence} onChange={(e) => setSequence(e.target.value)} placeholder={`>Peptide_1_Magainin2_AMP\nGIGKFLHSAKKFGKAFVGEIMNS\n>Peptide_2_InsulinB_NonAMP\nFVNQHLCGSHLVEALYLVCGERGFFYTPKT`} />
+                <textarea className="ens-textarea" value={sequence} onChange={(e) => setSequence(e.target.value)} placeholder={EXAMPLE_FASTA} />
                 <p className="ens-format-hint">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                   Each entry must start with &gt;Header on its own line, followed by the amino acid sequence. Multiple sequences are accepted.
                 </p>
+                <ExamplePicker onPick={setSequence} />
               </div>
               <div className="ens-input-footer">
                 <span className="ens-char-count">
@@ -358,7 +360,7 @@ export default function EnsemblePrediction() {
             <div>
               <p className="ens-info-title">How the consensus is computed</p>
               <p className="ens-info-body">
-                Each model casts an AMP / Non-AMP vote, weighted by its own held-out test accuracy — ESMC FLM (95%) counts more than HMM (85%). The weighted AMP score is the accuracy-weighted share of votes that said AMP; if it's ≥ 50%, the consensus is AMP. Treat scores near 50% as genuinely uncertain rather than confidently one way or the other — that's exactly when models disagree most. See individual models: <a href="/prediction/svm">SVM</a>, <a href="/prediction/hmm">HMM</a>, <a href="/prediction/esmc-flm">ESMC FLM</a>.
+                Each model casts an AMP / Non-AMP vote, weighted by its own held-out test accuracy — ESM-C FLM (95%) counts more than HMM (85%). The weighted AMP score is the accuracy-weighted share of votes that said AMP; if it's ≥ 50%, the consensus is AMP. Treat scores near 50% as genuinely uncertain rather than confidently one way or the other — that's exactly when models disagree most. See individual models: <a href="/prediction/svm">SVM</a>, <a href="/prediction/hmm">HMM</a>, <a href="/prediction/esmc-flm">ESM-C FLM</a>.
               </p>
             </div>
           </div>

@@ -36,6 +36,7 @@ WITH pubs AS (
 )
 SELECT
   'ADAM2_' || lpad(r.adam_id::text, 6, '0') AS adam_id,
+  r.molecule_id,            -- one molecule = one unique peptide (homepage count only)
   r.peptide_name,
   r.source_organism,
   CASE r.taxon

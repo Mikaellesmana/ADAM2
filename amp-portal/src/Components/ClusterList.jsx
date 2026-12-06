@@ -40,6 +40,9 @@ export default function ClusterList() {
       .then(r => r.json())
       .then(data => { setClusters(Array.isArray(data) ? data : []); setLoading(false); })
       .catch(() => setLoading(false));
+    // /cluster?id=76 (linked from Research Results) opens that cluster directly.
+    const linked = parseInt(new URLSearchParams(window.location.search).get("id"), 10);
+    if (linked > 0) { setSelectedCluster(linked); setView("detail"); }
   }, []);
 
   useEffect(() => {
@@ -260,6 +263,9 @@ export default function ClusterList() {
         .cd-tag-lbl { color: var(--accent); font-weight: 500; margin-right: 4px; }
         .cd-pdb-link { font-family: var(--mono); color: var(--accent); text-decoration: none; font-weight: 500; font-size: 13px; }
         .cd-pdb-link:hover { text-decoration: underline; }
+        .cd-adam-link { display: block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--accent); text-decoration: none; line-height: 1.6; }
+        .cd-adam-link:hover, .cd-adam-more:hover { text-decoration: underline; }
+        .cd-adam-more { font-size: 11.5px; color: var(--muted); text-decoration: none; }
         .cd-chain { font-family: var(--mono); color: var(--muted); font-size: 12px; }
         .cd-seq-link { font-family: var(--mono); font-size: 12px; background: var(--cream); color: var(--accent); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); display: inline-block; text-decoration: none; }
         .cd-pfam-link { color: var(--accent); font-size: 12px; font-family: var(--mono); text-decoration: none; display: block; }
@@ -371,6 +377,11 @@ export default function ClusterList() {
                           : "—"}
                       </span>
                       <span className="cd-hero-stat-lbl">PDB Entries</span>
+                    </div>
+                    <div className="cd-hero-divider" />
+                    <div className="cd-hero-stat" title="Peptides in the current ADAM database whose record cites one of this cluster's PDB entries">
+                      <span className="cd-hero-stat-val">{detail.adamPeptides ?? "—"}</span>
+                      <span className="cd-hero-stat-lbl">ADAM Peptides</span>
                     </div>
                   </div>
                 )}
@@ -486,6 +497,7 @@ export default function ClusterList() {
                           <th>PDB ID</th>
                           <th>Chain</th>
                           <th># Sequences</th>
+                          <th>ADAM Peptides</th>
                           <th>Pfam Domain</th>
                           <th>CATH</th>
                           <th>SCOP</th>
@@ -502,9 +514,23 @@ export default function ClusterList() {
                             return (
                               <tr key={i}>
                                 <td><span style={{ fontFamily: "var(--mono)", fontWeight: 500, color: "var(--accent)" }}>{cLabel(selectedCluster)}</span></td>
-                                <td>{pdb4 ? <a className="cd-pdb-link" href={`http://www.rcsb.org/pdb/explore.do?structureId=${pdb4}`} target="_blank" rel="noreferrer">{pdb4}</a> : "—"}</td>
+                                <td>{pdb4 ? <a className="cd-pdb-link" href={`https://www.rcsb.org/structure/${pdb4}`} target="_blank" rel="noreferrer">{pdb4}</a> : "—"}</td>
                                 <td><span className="cd-chain">{chain}</span></td>
                                 <td>{row.seq_count != null ? <span className="cd-seq-link">{row.seq_count}</span> : "—"}</td>
+                                <td>
+                                  {row.adam?.length
+                                    ? <>
+                                        {row.adam.map((p) => (
+                                          <a key={p.id} className="cd-adam-link" href={`/result/${p.id}`} title={p.name || p.adamId}>
+                                            {p.name || p.adamId}
+                                          </a>
+                                        ))}
+                                        {row.adamCount > row.adam.length && (
+                                          <a className="cd-adam-more" href={`/search?PDB=${pdb4}`}>+{row.adamCount - row.adam.length} more</a>
+                                        )}
+                                      </>
+                                    : <span style={{ color: "var(--muted)", fontSize: 12 }}>—</span>}
+                                </td>
                                 <td>
                                   {pfams.length > 0
                                     ? pfams.map((d, j) => <a key={j} className="cd-pfam-link" href={pfamUrl(d)} target="_blank" rel="noreferrer">{d}</a>)
