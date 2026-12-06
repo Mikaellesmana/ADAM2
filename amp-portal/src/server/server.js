@@ -172,33 +172,40 @@ app.get("/api/peptides/count", (req, res) => {
   res.json({ total: peptides.length });
 });
 
-// Homepage headline figures. These were previously hard-coded in the frontend
-// and had drifted badly (6,248 entries shown against 26,788 actual), so they
-// are derived from the loaded dataset instead. Computed once at startup —
-// the dataset is static for the life of the process.
+// Homepage headline figures, derived from the loaded dataset (computed once at
+// startup; the dataset is static for the life of the process).
+// - peptideRecords: one per source record. The same peptide reported by
+//   several databases or papers is several records.
+// - uniquePeptides: distinct molecules (sequence plus its terminal
+//   modifications and stereochemistry), so those repeats count once. The
+//   PostgreSQL data names each molecule; the Excel fallback has no molecule
+//   ID, so there it counts distinct sequences.
+// - sourceDatabases: distinct databases the records were collected from.
+// - validated: records with experimental evidence.
 const databaseStats = (() => {
-  const uniqueSequences = new Set();
-  const organisms = new Set();
-  const activities = new Set();
+  const molecules = new Set();
+  const databases = new Set();
+  let validated = 0;
 
-  for (const p of peptides) {
+  peptides.forEach((p, i) => {
+    const molecule = rawRows[i]?.molecule_id;
     const seq = String(p.Sequence ?? "").trim().toUpperCase();
-    if (seq) uniqueSequences.add(seq);
+    if (molecule != null) molecules.add(`m${molecule}`);
+    else if (seq) molecules.add(seq);
 
-    const org = String(p.Source ?? "").trim();
-    if (org) organisms.add(org);
-
-    for (const a of String(p.Activity ?? "").split(";")) {
-      const t = a.trim();
-      if (t) activities.add(t);
+    for (const d of String(p.Source_Databases ?? "").split(/[;,]/)) {
+      const t = d.trim();
+      if (t) databases.add(t.toLowerCase());
     }
-  }
+    // Excel writes "Experimentally validated", PostgreSQL "Experimental".
+    if (/experiment/i.test(String(p.Validation ?? ""))) validated++;
+  });
 
   return {
-    peptideEntries: peptides.length,
-    uniqueSequences: uniqueSequences.size,
-    organismSources: organisms.size,
-    activityClasses: activities.size,
+    peptideRecords:  peptides.length,
+    uniquePeptides:  molecules.size,
+    sourceDatabases: databases.size,
+    validated,
   };
 })();
 
@@ -342,8 +349,33 @@ app.get("/api/clusters/:id", (req, res) => {
     });
   }
 
-  res.json(data);
+  // Link the cluster to the current database: for each PDB entry, the ADAM
+  // peptides whose record cites that PDB ID, and the number of distinct ADAM
+  // peptides across the whole cluster.
+  const seen = new Set();
+  const entries = (data.entries || []).map((e) => {
+    const pdb4 = String(e.pdb_id ?? "").slice(0, 4).toUpperCase();
+    const adam = /^[0-9][A-Z0-9]{3}$/.test(pdb4) ? peptidesForPdb(pdb4) : [];
+    adam.forEach((p) => seen.add(p.id));
+    return { ...e, adamCount: adam.length, adam: adam.slice(0, 5) };
+  });
+  res.json({ ...data, entries, adamPeptides: seen.size });
 });
+
+// PDB ID (4 characters, upper case) -> ADAM peptides citing it. Built on first use.
+let peptidesByPdb = null;
+function peptidesForPdb(pdb4) {
+  if (!peptidesByPdb) {
+    peptidesByPdb = new Map();
+    peptides.forEach((p, i) => {
+      for (const m of String(p.PDB ?? "").toUpperCase().matchAll(/\b[0-9][A-Z0-9]{3}\b/g)) {
+        if (!peptidesByPdb.has(m[0])) peptidesByPdb.set(m[0], []);
+        peptidesByPdb.get(m[0]).push({ id: adamNo(i), adamId: p.Adam_ID, name: p.Peptide_Name });
+      }
+    });
+  }
+  return peptidesByPdb.get(pdb4) || [];
+}
 
 /* ===========================
    CLUSTER ALPHAFOLD STRUCTURE — /api/clusters/:id/alphafold.cif
@@ -531,8 +563,6 @@ const statsOverview = (() => {
   const lengths   = [];
   const lengthBin = LENGTH_BINS.map(b => ({ label: b.label, value: 0 }));
   const activity  = {};
-  const organisms = new Set();
-  const uniqueSeq = new Set();
   let validated   = 0;
 
   // ADAM merges four databases. Source_Databases lists every database that
@@ -581,12 +611,6 @@ const statsOverview = (() => {
       if (t) activity[t] = (activity[t] || 0) + 1;
     }
 
-    const seq = String(p.Sequence ?? "").trim().toUpperCase();
-    if (seq) uniqueSeq.add(seq);
-
-    const org = String(p.Source ?? "").trim();
-    if (org) organisms.add(org);
-
     // Rows can carry several validation terms ("Experimentally validated;
     // Predicted"); any experimental evidence at all counts here.
     // The Excel file writes "Experimentally validated"; PostgreSQL writes
@@ -601,8 +625,8 @@ const statsOverview = (() => {
   return {
     summary: {
       totalEntries:   peptides.length,
-      uniqueSequences: uniqueSeq.size,
-      sourceOrganisms: organisms.size,
+      uniquePeptides:  databaseStats.uniquePeptides,
+      sourceDatabases: databaseStats.sourceDatabases,
       activityTerms:   Object.keys(activity).length,
       medianLength:    lengths[Math.floor(lengths.length / 2)] ?? 0,
       validated,
@@ -753,12 +777,19 @@ app.get("/api/download/peptides.fasta", (req, res) => {
 =========================== */
 const PYTHON_SERVE_URL = "http://127.0.0.1:5100";
 
+// Sequences go to the models in capitals; FASTA header lines keep the name as
+// typed ("LL-37 (human cathelicidin)"), since they are only shown back.
+function normaliseFasta(text) {
+  return String(text).trim().replace(/\r/g, "").split("\n")
+    .map((line) => (line.startsWith(">") ? line : line.toUpperCase())).join("\n");
+}
+
 async function runPrediction(modelName, sequence, res, label) {
   try {
     const upstream = await fetch(`${PYTHON_SERVE_URL}/predict/${modelName}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ sequence: sequence.trim().toUpperCase().replace(/\r/g, "") }),
+      body: JSON.stringify({ sequence: normaliseFasta(sequence) }),
     });
     const results = await upstream.json();
     console.log(`${label} results:`, Array.isArray(results) ? results.length : 1);
@@ -792,7 +823,7 @@ app.post("/api/predict/hmm", (req, res) => {
 });
 
 /* ===========================
-   ESMC FLM PREDICTION — fine-tuned language model.
+   ESM-C FLM PREDICTION — fine-tuned language model.
 
    The public model name is "esmcflm"; ESMC_FLM_BACKEND is the Flask route it
    actually calls — the fine-tuned ESM Cambrian (esmc_flm_model_full). Set it
@@ -805,7 +836,7 @@ app.post("/api/predict/esmcflm", (req, res) => {
   if (!sequence || !sequence.trim()) {
     return res.status(400).json({ error: "No sequence provided" });
   }
-  runPrediction(ESMC_FLM_BACKEND, sequence, res, "ESMC FLM");
+  runPrediction(ESMC_FLM_BACKEND, sequence, res, "ESM-C FLM");
 });
 
 // Previous URLs, kept so saved links and any cached frontend bundle keep working.
@@ -814,7 +845,7 @@ app.post("/api/predict/esmc", (req, res) => {
   if (!sequence || !sequence.trim()) {
     return res.status(400).json({ error: "No sequence provided" });
   }
-  runPrediction(ESMC_FLM_BACKEND, sequence, res, "ESMC FLM");
+  runPrediction(ESMC_FLM_BACKEND, sequence, res, "ESM-C FLM");
 });
 
 app.post("/api/predict/flm", (req, res) => {
@@ -822,14 +853,14 @@ app.post("/api/predict/flm", (req, res) => {
   if (!sequence || !sequence.trim()) {
     return res.status(400).json({ error: "No sequence provided" });
   }
-  runPrediction(ESMC_FLM_BACKEND, sequence, res, "ESMC FLM");
+  runPrediction(ESMC_FLM_BACKEND, sequence, res, "ESM-C FLM");
 });
 
 /* ===========================
    ENSEMBLE PREDICTION — runs all 3 models and combines them into a
    single accuracy-weighted consensus, so no single model's call has
    to be trusted alone. Weights come from each model's cross-validated
-   accuracy (ESMC FLM 94.83%, SVM 89.19%, HMM 84.53%), all 5-fold CV on the
+   accuracy (ESM-C FLM 94.83%, SVM 89.19%, HMM 84.53%), all 5-fold CV on the
    balanced 58,426-sequence set.
 =========================== */
 // Keep in step with MODEL_META in EnsemblePrediction.jsx.
@@ -844,7 +875,7 @@ app.post("/api/predict/ensemble", async (req, res) => {
   if (!sequence || !sequence.trim()) {
     return res.status(400).json({ error: "No sequence provided" });
   }
-  const cleaned = sequence.trim().toUpperCase().replace(/\r/g, "");
+  const cleaned = normaliseFasta(sequence);
 
   try {
     const responses = await Promise.all(
@@ -972,10 +1003,51 @@ function runEasySearch({ bin, queryWinPath, db, extraArgs, cols, cleanupPaths, r
 /* ===========================
    STRUCTURE SEARCH — Foldseek
 =========================== */
+// Foldseek names each chain "<file>_MODEL_<n>_<chain>". The uploaded file is
+// stored under a random name, so the query is shown with the name the user
+// gave it, and each target (one of the cluster structures, "AC_001_MODEL_1_A")
+// is spelled out with its cluster's fold name instead of the bare code.
+const FOLDSEEK_NAME = /^(.*?)_MODEL_(\d+)_([A-Za-z0-9]+)$/;
+
+function describeChain(name) {
+  const m = FOLDSEEK_NAME.exec(String(name ?? ""));
+  return m ? { file: m[1], model: Number(m[2]), chain: m[3] } : { file: String(name ?? ""), model: null, chain: null };
+}
+
+function clusterFoldName(c) {
+  if (!c) return null;
+  const pfam = String(c.pfam_domain ?? "").split(/\s+/).filter(Boolean)[0];
+  return c.scop_f2 || c.scop_f1 || c.cath_t || pfam || null;
+}
+
+function structureHitLabels(hit, uploadName) {
+  const q = describeChain(hit.query);
+  const t = describeChain(hit.target);
+  const where = (d) => [d.model != null && `model ${d.model}`, d.chain && `chain ${d.chain}`].filter(Boolean).join(", ");
+
+  const cm = /^AC_(\d+)$/i.exec(t.file);
+  const cluster = cm ? clusterList.find((c) => c.cluster_id === Number(cm[1])) : null;
+  const pdb4 = cluster ? String(cluster.pdb_id ?? "").slice(0, 4).toUpperCase() : "";
+  const targetLabel = cm
+    ? [`Cluster AC_${cm[1].padStart(3, "0")}`, clusterFoldName(cluster), /^[0-9][A-Z0-9]{3}$/.test(pdb4) && `PDB ${pdb4}`]
+        .filter(Boolean).join(" · ") + (where(t) ? ` (${where(t)})` : "")
+    : t.file.replace(/_/g, " ") + (where(t) ? ` (${where(t)})` : "");
+
+  return {
+    ...hit,
+    queryLabel: `${uploadName}${where(q) ? ` (${where(q)})` : ""}`,
+    targetLabel,
+    clusterId: cm ? Number(cm[1]) : null,
+  };
+}
+
 app.post("/api/search/structure", upload.single("pdb"), (req, res) => {
   if (!req.file) {
     return res.status(400).json({ error: "No PDB file uploaded" });
   }
+  // Browsers send the file name as UTF-8 but multer reads it as Latin-1, which
+  // garbles Chinese names; re-decode it.
+  const uploadName = Buffer.from(req.file.originalname || "uploaded.pdb", "latin1").toString("utf8");
 
   runEasySearch({
     bin: FOLDSEEK_BIN,
@@ -987,6 +1059,7 @@ app.post("/api/search/structure", upload.single("pdb"), (req, res) => {
     cleanupPaths: [req.file.path],
     res,
     label: "struct",
+    transform: (hits) => hits.map((h) => structureHitLabels(h, uploadName)),
   });
 });
 
@@ -1001,6 +1074,13 @@ app.post("/api/search/sequence", (req, res) => {
 
   const queryPath = path.join(tmpDir, `seq_${Date.now()}.fasta`);
   fs.writeFileSync(queryPath, sequence.trim().replace(/\r/g, ""));
+  // MMseqs2 names a query by the first word of its FASTA header; keep the
+  // whole header ("Magainin 2 (African clawed frog skin)") to show instead.
+  const queryHeaders = new Map();
+  for (const line of sequence.split(/\r?\n/)) {
+    const header = line.startsWith(">") ? line.slice(1).trim() : "";
+    if (header) queryHeaders.set(header.split(/\s+/)[0], header);
+  }
 
   runEasySearch({
     bin: MMSEQS_BIN,
@@ -1011,7 +1091,14 @@ app.post("/api/search/sequence", (req, res) => {
     cleanupPaths: [queryPath],
     res,
     label: "seq",
-    transform: (hits) => hits.map((h) => ({ ...h, entries: entriesForHit(h) })),
+    transform: (hits) => hits.map((h) => {
+      const entries = entriesForHit(h);
+      // The index names hits like "Chain_A_Human_Ll-37_Structure_2824"; show
+      // the matching ADAM entry's name, or else the index name made readable.
+      const targetLabel = entries[0]?.name
+        || String(h.target ?? "").replace(/_\d+$/, "").replace(/_/g, " ");
+      return { ...h, entries, targetLabel, queryLabel: queryHeaders.get(h.query) || h.query };
+    }),
   });
 });
 
@@ -1036,6 +1123,14 @@ function entriesForHit(hit) {
   const named = (e) => (e.name && target.includes(String(e.name).toLowerCase().replace(/\s+/g, "_")) ? 0 : 1);
   return [...found].sort((a, b) => named(a) - named(b)).slice(0, 5);
 }
+
+// ADAM peptides with exactly this sequence (up to 5), so pages showing a bare
+// sequence (Research Results) can link to the database entries.
+app.get("/api/peptides/by-sequence", (req, res) => {
+  const seq = String(req.query.seq ?? "").trim().toUpperCase();
+  if (!/^[A-Z]{2,2000}$/.test(seq)) return res.status(400).json({ error: "Give a sequence of letters, e.g. ?seq=GIGKFLHSAKKFGKAFVGEIMNS" });
+  res.json(entriesForHit({ sequence: seq, target: "" }));
+});
 
 /* ===========================
    RESEARCH RESULTS — AlphaFold / ESMFold archives

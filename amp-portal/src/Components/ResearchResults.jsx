@@ -5,6 +5,27 @@ import PDBViewer from "./PDBViewer";
 const FILE_URL = (dataset, file) => `${API_BASE}/api/research/file?dataset=${dataset}&file=${encodeURIComponent(file)}`;
 const PAGE_SIZE = 24;
 
+// "In ADAM: LL-37 · ..." links for a result's sequence: the database entries
+// with exactly that sequence, so a result leads back to its peptide page.
+function AdamLinks({ sequence }) {
+  const [hits, setHits] = useState(null);
+  useEffect(() => {
+    setHits(null);
+    if (!sequence) return;
+    fetch(`${API_BASE}/api/peptides/by-sequence?seq=${encodeURIComponent(sequence)}`)
+      .then((r) => (r.ok ? r.json() : []))
+      .then(setHits)
+      .catch(() => setHits([]));
+  }, [sequence]);
+  if (!sequence || hits === null) return null;
+  return <div className="research-adam">
+    <strong>In the ADAM database:</strong>{" "}
+    {hits.length
+      ? hits.map((h, i) => <span key={h.id}>{i > 0 && " · "}<a href={`/result/${h.id}`}>{h.name || h.adamId}</a></span>)
+      : <span className="research-adam-none">no entry with exactly this sequence</span>}
+  </div>;
+}
+
 export default function ResearchResults() {
   const [tab, setTab] = useState("esmfold");
   const [catalog, setCatalog] = useState({ esmfold: [], alphafold: [] });
@@ -66,6 +87,7 @@ export default function ResearchResults() {
       .research-detail iframe{width:100%;height:480px;border:0;background:white}.research-structure{height:380px;border:1px solid #eee;border-radius:8px;overflow:hidden}
       .research-links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.research-links a{color:#a80000;font-size:13px;text-decoration:none}.research-links a:hover{text-decoration:underline}
       .research-feature{border-top:1px solid #eee;padding:14px 0}.research-feature-head{display:flex;justify-content:space-between;gap:12px;font-size:13px}.research-feature p{font-size:12px;line-height:1.65;color:#666;white-space:pre-wrap;margin:8px 0}
+      .research-adam{font-size:13px;color:#555;margin:0 0 14px;line-height:1.6}.research-adam a{color:#a80000;text-decoration:none}.research-adam a:hover{text-decoration:underline}.research-adam-none{color:#999}
       .research-bar{height:5px;background:#eee;border-radius:5px;margin-top:8px}.research-bar i{display:block;height:100%;background:#c93333;border-radius:5px}
       .research-pager{display:flex;justify-content:space-between;align-items:center;padding:12px;color:#777;font-size:12px}.research-pager button{background:white;border:1px solid #ddd;border-radius:5px;padding:6px 10px;cursor:pointer}
       .research-empty{padding:36px 18px;text-align:center;color:#888;font-size:13px;line-height:1.6}.research-error{padding:14px 16px;background:#fff1ee;border-radius:8px;color:#8c2020;font-size:13px}
@@ -86,7 +108,7 @@ export default function ResearchResults() {
     {!loading && !error && <div className="research-layout">
       <section className="research-list" aria-label="Available results">
         {pageRows.map((item,index)=><button key={`${item.id}-${index}`} className={`research-row${selected===item?" selected":""}`} onClick={()=>choose(item)}><strong>{tab === "sequence" ? `Sequence ${item.sequence_index}` : item.id}</strong><span>{tab === "sequence" ? `${item.sequence_length} residues · ${item.top_features?.length || 0} feature descriptions` : `${item.sequence ? `${item.sequence.length} residues` : "Predicted structure"} · ${(item.available || Object.keys(item.files || {})).join(" · ")}`}</span></button>)}
-        {!pageRows.length&&<div className="research-empty">No matching results. Try a shorter search term.</div>}
+        {!pageRows.length&&<div className="research-empty">{query.trim() ? "No matching results. Try a shorter search term." : "These result files are not on the server right now. They will appear here once the archives are restored."}</div>}
         <div className="research-pager"><span>{rows.length ? `${page*PAGE_SIZE+1}–${Math.min((page+1)*PAGE_SIZE,rows.length)} of ${rows.length}` : "0 results"}</span><div><button disabled={page===0} onClick={()=>setPage((p)=>Math.max(0,p-1))}>Previous</button> <button disabled={(page+1)*PAGE_SIZE>=rows.length} onClick={()=>setPage((p)=>p+1)}>Next</button></div></div>
       </section>
       <section className="research-detail" aria-live="polite" ref={detailRef}>
@@ -109,6 +131,12 @@ function StructureDetail({item,dataset}) {
   return <>
     <h2>{item.sequence || item.id}</h2>
     <div className="research-meta">{dataset === "esmfold" ? `ESMFold prediction · ${item.sequence?.length || ""} residues` : `AlphaFold prediction · ${item.id}`}<br/>{item.sequence && `Sequence: ${item.sequence}`}</div>
+    {dataset === "alphafold" && /^ac_\d+$/i.test(item.id) && (
+      <div className="research-adam"><strong>Cluster:</strong>{" "}
+        <a href={`/cluster?id=${Number(item.id.slice(3))}`}>open AC_{String(Number(item.id.slice(3))).padStart(3, "0")} in the Clustering List</a>
+      </div>
+    )}
+    {item.sequence && <AdamLinks sequence={item.sequence} />}
     {structure&&<><div className="research-structure"><PDBViewer clusterId={item.id} structureUrl={FILE_URL(dataset,structure)} height={378}/></div><div className="research-links"><a href={FILE_URL(dataset,structure)} download={`${item.id}.${structure.toLowerCase().endsWith(".cif")?"cif":"pdb"}`}>Download structure</a>{item.files.confidence&&<a href={FILE_URL(dataset,item.files.confidence)} target="_blank" rel="noreferrer">Open confidence JSON</a>}</div></>}
     {plot&&<div className="research-visual"><img src={FILE_URL(dataset,plot)} alt={`ESMFold feature plots for ${item.id}`} loading="lazy"/></div>}
     {viewer&&<div className="research-visual"><iframe title={`Structure report for ${item.id}`} src={FILE_URL(dataset,viewer)}/></div>}
@@ -122,6 +150,7 @@ function SequenceDetail({item}) {
   return <>
     <h2>Sequence {item.sequence_index}</h2>
     <div className="research-meta">{item.sequence_length} residues<br/><strong>Sequence</strong><br/>{item.sequence}</div>
+    <AdamLinks sequence={item.sequence} />
     <div className="research-feature-head"><strong>Top sequence feature descriptions</strong><span>{top.length}</span></div>
     {top.map((feature)=><article className="research-feature" key={`${feature.rank}-${feature.feature_id}`}>
       <div className="research-feature-head"><strong>Feature {feature.feature_id} · rank {feature.rank}</strong><span>Activation {Number(feature.max_activation).toFixed(3)}</span></div>

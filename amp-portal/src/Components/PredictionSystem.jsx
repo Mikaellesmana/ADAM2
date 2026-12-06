@@ -32,7 +32,7 @@ const methods = [
   },
   {
     id: "esmcflm",
-    label: "ESMC FLM",
+    label: "ESM-C FLM",
     title: "Fine-tuned Language Model",
     badge: "Most accurate",
     desc: "A protein language model fine-tuned end-to-end on curated AMP sequences — the transformer itself adapts to the task rather than serving only as a frozen feature extractor. Slower than the classical models, but the most accurate.",
@@ -417,7 +417,7 @@ export default function PredictionSystem() {
               <p className="pred-info-title">Not sure which model to use?</p>
               <p className="pred-info-body">
                 Use <strong>SVM</strong> or <strong>HMM</strong> for instant, lightweight scoring,
-                or <strong>ESMC FLM</strong> for the fine-tuned protein-language-model
+                or <strong>ESM-C FLM</strong> for the fine-tuned protein-language-model
                 classification — slower, but the most accurate of the three.
                 All three models accept standard single-letter amino acid sequences.
                 See the <a href="/guide">User Guide</a> for detailed methodology.

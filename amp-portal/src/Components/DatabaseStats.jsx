@@ -385,16 +385,17 @@ export default function DatabaseStats() {
         {/* ── Summary figures. Six headline numbers, no chart needed. ── */}
         <div className="dbs-stat-row">
           <div className="dbs-stat">
-            <p className="dbs-stat-key">Peptide entries</p>
+            <p className="dbs-stat-key">Peptide records</p>
             <p className="dbs-stat-val">{fmt(summary.totalEntries)}</p>
           </div>
           <div className="dbs-stat">
-            <p className="dbs-stat-key">Unique sequences</p>
-            <p className="dbs-stat-val">{fmt(summary.uniqueSequences)}</p>
+            <p className="dbs-stat-key">Unique peptides</p>
+            <p className="dbs-stat-val">{fmt(summary.uniquePeptides)}</p>
+            <p className="dbs-stat-sub">repeats across sources counted once</p>
           </div>
           <div className="dbs-stat">
-            <p className="dbs-stat-key">Source organisms</p>
-            <p className="dbs-stat-val">{fmt(summary.sourceOrganisms)}</p>
+            <p className="dbs-stat-key">Source databases</p>
+            <p className="dbs-stat-val">{fmt(summary.sourceDatabases)}</p>
           </div>
           <div className="dbs-stat">
             <p className="dbs-stat-key">Activity terms</p>

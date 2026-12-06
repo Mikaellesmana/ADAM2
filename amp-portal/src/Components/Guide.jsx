@@ -31,7 +31,7 @@ const guideSteps = [
     number: "03",
     title: "Prediction System",
     href: "/prediction",
-    desc: "Use the SVM, HMM, and ESMC FLM prediction tools to evaluate antimicrobial potential of peptide sequences, or run all three at once for a weighted consensus. Enter your sequence in FASTA format in the input field.",
+    desc: "Use the SVM, HMM, and ESM-C FLM prediction tools to evaluate antimicrobial potential of peptide sequences, or run all three at once for a weighted consensus. Enter your sequence in FASTA format in the input field.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="26" height="26">
         <path d="M3 17l4-8 4 5 3-3 4 6" strokeLinecap="round" strokeLinejoin="round" />

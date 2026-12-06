@@ -2,10 +2,11 @@ import { useState, useRef, useId } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
 import useRevealOnScroll from "../useRevealOnScroll";
+import ExamplePicker from "./ExamplePicker";
 
 /**
  * Shared page body for the four single-model prediction routes
- * (SVM / HMM / ESMC / FLM). Those four pages were previously four
+ * (SVM / HMM / ESM-C / FLM). Those four pages were previously four
  * near-identical 308-line files — 99% duplicate markup and a verbatim
  * copy of the same ~105-line stylesheet in each. Everything that
  * actually differs between them now arrives through `config`, so the
@@ -400,6 +401,7 @@ export default function ModelPredictionPage({ config }) {
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                   Each entry must start with &gt;Header on its own line, followed by the amino acid sequence. Multiple sequences are accepted.
                 </p>
+                <ExamplePicker onPick={setSequence} />
               </div>
               <div className="pred-input-footer">
                 <span className="pred-char-count">

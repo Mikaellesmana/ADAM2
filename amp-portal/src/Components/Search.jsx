@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
+import ActivityIcon from "./ActivityIcon";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const SECTIONS_DEFAULT = {
@@ -44,14 +45,13 @@ export default function Search() {
   const handleChange  = (e) => setFilters({ ...filters, [e.target.name]: e.target.value });
   const toggleSection = (key) => setSections({ ...sections, [key]: !sections[key] });
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const runSearch = async (query) => {
     setLoading(true);
     try {
       const response = await fetch(`${API_BASE}/api/search`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(filters),
+        body: JSON.stringify(query),
       });
       const data = await response.json();
       setResults(data);
@@ -64,6 +64,20 @@ export default function Search() {
       setLoading(false);
     }
   };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    runSearch(filters);
+  };
+
+  // A link can open the page with filters already set, e.g. /search?PDB=1JC9
+  // from a cluster's PDB entry; the fields are filled in and searched at once.
+  useEffect(() => {
+    const params = Object.fromEntries(new URLSearchParams(window.location.search));
+    if (Object.keys(params).length === 0) return;
+    setFilters(params);
+    runSearch(params);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleReset = () => {
     setFilters({});
@@ -602,6 +616,8 @@ export default function Search() {
           overflow: hidden;
           text-overflow: ellipsis;
         }
+        .result-act { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
+        .result-act svg { color: var(--accent, #c93333); flex-shrink: 0; }
 
         /* ── Empty state ── */
         .empty-state {
@@ -712,7 +728,7 @@ export default function Search() {
             </div>
             <div>
               <div className="srch-page-title">Search Antimicrobial Peptides</div>
-              <div className="srch-page-desc">Filter by identification, sequence, biological activity, structural properties, and literature references.</div>
+              <div className="srch-page-desc">Search AMP looks peptides up by what is recorded about them: name, sequence, activity, source organism, structure or paper. Fill in one or more fields and every peptide that matches all of them is listed.</div>
             </div>
           </div>
         </div>
@@ -890,7 +906,13 @@ export default function Search() {
                           ].map(([label, value]) => (
                             <div key={label} className="result-meta-item">
                               <span className="result-meta-label">{label}</span>
-                              <span className="result-meta-value" title={value ?? "—"}>{value ?? "—"}</span>
+                              <span className="result-meta-value" title={value ?? "—"}>
+                                {label === "Activity" && value
+                                  ? String(value).split(/[;,]/).map((a) => a.trim()).filter(Boolean).map((a) => (
+                                      <span className="result-act" key={a}><ActivityIcon activity={a} size={13} />{a}</span>
+                                    ))
+                                  : (value ?? "—")}
+                              </span>
                             </div>
                           ))}
                         </div>
@@ -938,7 +960,7 @@ export default function Search() {
                 <p>Use the filters on the left to query peptides by name, sequence, biological activity, structure, or literature references.</p>
                 <div className="welcome-hints">
                   {[
-                    dbCount ? `${dbCount.toLocaleString()} peptide entries` : "Curated peptide entries",
+                    dbCount ? `${dbCount.toLocaleString()} peptide records` : "Curated peptide records",
                     "Full-text field search",
                     "Batch JSON export",
                     "5 filter categories",

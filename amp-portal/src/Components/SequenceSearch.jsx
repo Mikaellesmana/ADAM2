@@ -2,9 +2,10 @@ import React, { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { API_BASE } from "../api";
 import useRevealOnScroll from "../useRevealOnScroll";
+import ExamplePicker from "./ExamplePicker";
+import { FAMOUS_AMPS, toFasta } from "./famousAmps";
 
-const EXAMPLE_FASTA = `>Query_Peptide
-GIGKFLHSAKKFGKAFVGEIMNS`;
+const EXAMPLE_FASTA = toFasta(FAMOUS_AMPS[0]);   // LL-37
 
 // The last search is kept for the browser session, so going Back from a
 // peptide entry (opened from an ADAM ID) shows the same results again.
@@ -179,7 +180,7 @@ export default function SequenceSearch() {
           </a>
           <p className="ms-eyebrow" data-fade>MMseqs2 · Sequence Search</p>
           <h1 className="ms-title" data-fade>Sequence similarity<br /><em>search & alignment</em></h1>
-          <p className="ms-sub" data-fade>Submit a peptide sequence in FASTA format to search for similar sequences in the AMP database using ultra-fast MMseqs2 alignment.</p>
+          <p className="ms-sub" data-fade>Sequence Search lines up an amino-acid sequence you paste against every peptide in ADAM, using MMseqs2, and lists the most similar ones. Use it to find known antimicrobial peptides related to a new or designed sequence.</p>
           <span className="ms-badge" data-fade>Sequence-based · Fast alignment</span>
         </div>
       </section>
@@ -212,11 +213,12 @@ export default function SequenceSearch() {
               <div className="ms-input-body">
                 <textarea className="ms-textarea" value={sequence}
                   onChange={(e) => setSequence(e.target.value)}
-                  placeholder={">Query_Peptide\nGIGKFLHSAKKFGKAFVGEIMNS"} />
+                  placeholder={EXAMPLE_FASTA} />
                 <p className="ms-format-hint">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                   Sequence must start with &gt;Header line followed by amino acid sequence.
                 </p>
+                <ExamplePicker onPick={setSequence} />
               </div>
               <div className="ms-input-footer">
                 <span className="ms-char-count">
@@ -257,8 +259,8 @@ export default function SequenceSearch() {
                   <tbody>
                     {results.map((r, i) => (
                       <tr key={i}>
-                        <td className="td-mono">{r.query}</td>
-                        <td className="td-mono td-name">{r.target}</td>
+                        <td className="td-mono" title={r.query}>{r.queryLabel || r.query}</td>
+                        <td className="td-mono td-name" title={r.target}>{r.targetLabel || r.target}</td>
                         <td className="td-adam">
                           {r.entries?.length
                             ? r.entries.map((e) => (
@@ -281,7 +283,7 @@ export default function SequenceSearch() {
                 <div className="ms-table-footer">
                   <button type="button" className="btn-download" onClick={() => {
                     const csv = ["Query,Target,ADAM_ID,Identity,AlnLen,Evalue,Bits,Sequence",
-                      ...results.map(r => `${r.query},${r.target},${(r.entries || []).map(e => e.adamId).join(";")},${r.fident},${r.alnlen},${r.evalue},${r.bits},${r.sequence}`)].join("\n");
+                      ...results.map(r => `"${String(r.queryLabel || r.query || "").replace(/"/g, '""')}","${String(r.targetLabel || r.target || "").replace(/"/g, '""')}",${(r.entries || []).map(e => e.adamId).join(";")},${r.fident},${r.alnlen},${r.evalue},${r.bits},${r.sequence}`)].join("\n");
                     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
                     Object.assign(document.createElement("a"), { href: url, download: "sequence_results.csv" }).click();
                     URL.revokeObjectURL(url);

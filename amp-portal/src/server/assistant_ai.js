@@ -75,7 +75,7 @@ const PAGES = [
   ["/prediction", "Prediction System overview"],
   ["/prediction/svm", "SVM prediction"],
   ["/prediction/hmm", "HMM prediction"],
-  ["/prediction/esmc-flm", "ESMC FLM prediction"],
+  ["/prediction/esmc-flm", "ESM-C FLM prediction"],
   ["/prediction/ensemble", "Ensemble prediction (all three models)"],
   ["/download", "Download (CSV and FASTA)"],
   ["/research-results", "Research Results (AlphaFold and ESMFold predicted structures, sequence feature analysis)"],
@@ -111,7 +111,7 @@ function knowledge(stats, topics) {
   for (const [p, name] of PAGES) add(name, p, `The page ${p} is ${name}.`);
   for (const d of pageDescriptions()) add(d.title, d.href, `${d.text} Page: ${d.href}.`);
   add("Ensemble prediction", "/prediction/ensemble",
-    "The Ensemble page runs the SVM, HMM and ESMC FLM models on the same sequence at once and combines them into a weighted consensus. Page: /prediction/ensemble.");
+    "The Ensemble page runs the SVM, HMM and ESM-C FLM models on the same sequence at once and combines them into a weighted consensus. Page: /prediction/ensemble.");
   for (const t of topics) {
     add(`Site guide: ${t.id}`, t.links?.[0]?.[2] || null, `${t.reply.en} ${t.reply.zh} Keywords: ${[...t.en, ...t.zh].join(", ")}`);
   }
@@ -147,7 +147,7 @@ function retrieve(query, stats, topics, k = 7) {
 // Always sent: what ADAM is and its headline figures.
 function coreFacts(stats) {
   const s = stats.summary;
-  return `ADAM is an antimicrobial peptide database from National Taiwan Ocean University, merging DRAMP, CAMP, dbAMP3 and DBAASP. Live figures: ${s.totalEntries} entries, ${s.uniqueSequences} unique sequences, ${s.sourceOrganisms} source organisms, median length ${s.medianLength}.`;
+  return `ADAM is an antimicrobial peptide database from National Taiwan Ocean University, merging DRAMP, CAMP, dbAMP3 and DBAASP. Live figures: ${s.totalEntries} peptide records (${s.uniquePeptides} unique peptides, the rest are the same peptide reported by more than one source), collected from ${s.sourceDatabases} source databases, median length ${s.medianLength}.`;
 }
 
 // Fixed reply for questions that are not about ADAM or antimicrobial peptides:
@@ -160,7 +160,7 @@ const OFF_TOPIC = {
 
 const offTopicReply = (question) => (/[㐀-鿿]/.test(question) ? OFF_TOPIC.zh : OFF_TOPIC.en);
 
-const RULES = `You are the ADAM Assistant, the help chat on the ADAM antimicrobial peptide database website.
+const RULES = `You are Baba (八八), the ADAM AI assistant: the octopus help chat on the ADAM antimicrobial peptide database website. If asked your name, you are Baba (Chinese: 八八).
 - Answer questions about ADAM, its pages and data, or antimicrobial peptides: peptides, sequences, organisms they come from, activities, targets, structures, predictions, searching. These are always in scope, in any language.
 - Only if the question has nothing to do with these (for example weather, food, sports, news, homework in another subject), reply with exactly the single word OFF_TOPIC and nothing else.
 - If SEARCH RESULTS say there are no matching entries, say no matching entries were found for that search. Never claim ADAM lacks a whole activity, category or feature unless the context says so.

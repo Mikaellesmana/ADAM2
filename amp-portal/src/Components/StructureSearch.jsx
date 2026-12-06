@@ -1,4 +1,12 @@
 import React, { useState, useEffect } from "react";
+
+// Experimental structures (RCSB PDB) of well-known antimicrobial peptides.
+const STRUCTURE_EXAMPLES = [
+  { name: "LL-37",       pdb: "2K6O", note: "human cathelicidin" },
+  { name: "Magainin 2",  pdb: "2MAG", note: "African clawed frog skin" },
+  { name: "Melittin",    pdb: "2MLT", note: "honeybee venom" },
+  { name: "Indolicidin", pdb: "1G89", note: "cow neutrophils" },
+];
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
 import useRevealOnScroll from "../useRevealOnScroll";
@@ -6,6 +14,24 @@ import useRevealOnScroll from "../useRevealOnScroll";
 export default function StructureSearch() {
   const navigate = useNavigate();
   const [file, setFile] = useState(null);
+  const [exampleBusy, setExampleBusy] = useState("");
+
+  // One-click examples: the experimental structure of a well-known AMP,
+  // fetched from RCSB and used as if the user had uploaded it.
+  const loadExample = async (ex) => {
+    setExampleBusy(ex.pdb);
+    setError("");
+    try {
+      const r = await fetch(`https://files.rcsb.org/download/${ex.pdb}.pdb`);
+      if (!r.ok) throw new Error(`RCSB answered ${r.status}`);
+      const blob = await r.blob();
+      setFile(new File([blob], `${ex.name} (PDB ${ex.pdb}).pdb`, { type: "chemical/x-pdb" }));
+    } catch (err) {
+      setError(`Could not load the ${ex.name} example: ${err.message}`);
+    } finally {
+      setExampleBusy("");
+    }
+  };
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -99,6 +125,11 @@ export default function StructureSearch() {
         .ss-upload-icon { width: 48px; height: 48px; border-radius: 12px; background: var(--cream); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--muted); }
         .ss-upload-title { font-size: 15px; font-weight: 500; color: var(--navy); margin-bottom: 6px; }
         .ss-upload-sub { font-size: 13px; color: var(--muted); }
+        .ss-examples { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; }
+        .ss-examples span { font-size: 12px; color: var(--muted); margin-right: 2px; }
+        .ss-examples button { font: 500 12px var(--sans, 'IBM Plex Sans', sans-serif); color: var(--accent, #c93333); background: #fdf0f0; border: 1px solid #f0c8c8; border-radius: 20px; padding: 3px 11px; cursor: pointer; }
+        .ss-examples button:hover:not(:disabled) { background: #fbe3e3; }
+        .ss-examples button:disabled { opacity: 0.6; cursor: wait; }
         .ss-upload-file { font-size: 13px; color: var(--accent); font-family: var(--mono); margin-top: 8px; }
         .ss-upload-input { display: none; }
 
@@ -147,7 +178,7 @@ export default function StructureSearch() {
           </a>
           <p className="ss-eyebrow" data-fade>Foldseek · Structure Search</p>
           <h1 className="ss-title" data-fade>PDB structure<br /><em>similarity search</em></h1>
-          <p className="ss-sub" data-fade>Upload a PDB structure file and search for similar protein structures against the AMP structure database using Foldseek.</p>
+          <p className="ss-sub" data-fade>Structure Search compares the 3D shape of a structure you upload (.pdb) with the structures of ADAM's 136 fold clusters, using Foldseek. It finds peptides that fold like yours even when their sequences look different.</p>
           <span className="ss-badge" data-fade>Structure-based · 3D comparison</span>
         </div>
       </section>
@@ -187,6 +218,15 @@ export default function StructureSearch() {
                 </label>
                 <input id="pdb-upload" type="file" accept=".pdb" className="ss-upload-input"
                   onChange={(e) => setFile(e.target.files[0] || null)} />
+                <div className="ss-examples">
+                  <span>Try a well-known AMP:</span>
+                  {STRUCTURE_EXAMPLES.map((ex) => (
+                    <button type="button" key={ex.pdb} onClick={() => loadExample(ex)} disabled={Boolean(exampleBusy)}
+                      title={`${ex.name}: ${ex.note}, PDB ${ex.pdb}`}>
+                      {exampleBusy === ex.pdb ? "Loading…" : ex.name}
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="ss-input-footer">
                 <span style={{ fontSize: "11px", color: "var(--muted)", fontFamily: "var(--mono)" }}>
@@ -227,8 +267,8 @@ export default function StructureSearch() {
                   <tbody>
                     {results.map((r, i) => (
                       <tr key={i}>
-                        <td>{r.query}</td>
-                        <td>{r.target}</td>
+                        <td title={r.query}>{r.queryLabel || r.query}</td>
+                        <td title={r.target}>{r.targetLabel || r.target}</td>
                         <td>{typeof r.fident === "number" ? r.fident.toFixed(3) : r.fident}</td>
                         <td>{r.alnlen}</td>
                         <td>{r.mismatch}</td>
@@ -242,7 +282,7 @@ export default function StructureSearch() {
                 <div className="ss-table-footer">
                   <button type="button" className="btn-download" onClick={() => {
                     const csv = ["Query,Target,Identity,AlnLen,Mismatch,GapOpen,Evalue,Bits",
-                      ...results.map(r => `${r.query},${r.target},${r.fident},${r.alnlen},${r.mismatch},${r.gapopen},${r.evalue},${r.bits}`)].join("\n");
+                      ...results.map(r => `"${String(r.queryLabel || r.query || "").replace(/"/g, '""')}","${String(r.targetLabel || r.target || "").replace(/"/g, '""')}",${r.fident},${r.alnlen},${r.mismatch},${r.gapopen},${r.evalue},${r.bits}`)].join("\n");
                     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
                     Object.assign(document.createElement("a"), { href: url, download: "structure_results.csv" }).click();
                     URL.revokeObjectURL(url);

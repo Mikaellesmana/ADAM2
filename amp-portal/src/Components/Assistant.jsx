@@ -30,11 +30,11 @@ const PAGE_INTRO = [
     en: ["HMM prediction", "Scores your sequence against a profile built from known AMPs. A higher log-odds score means more AMP-like."],
     zh: ["HMM 預測", "把序列與已知 AMP 建立的特徵輪廓比對，log-odds 分數越高越像 AMP。"] }],
   [/^\/prediction\/(esmc|flm)/, {
-    en: ["ESMC FLM prediction", "A protein language model fine-tuned on ADAM. The most accurate model here, and a little slower."],
-    zh: ["ESMC FLM 預測", "以 ADAM 資料微調的蛋白質語言模型，是這裡最準確的模型，速度稍慢。"] }],
+    en: ["ESM-C FLM prediction", "A protein language model fine-tuned on ADAM. The most accurate model here, and a little slower."],
+    zh: ["ESM-C FLM 預測", "以 ADAM 資料微調的蛋白質語言模型，是這裡最準確的模型，速度稍慢。"] }],
   [/^\/prediction\/ensemble/, {
-    en: ["Ensemble prediction", "Runs SVM, HMM and ESMC FLM side by side and combines them into one consensus, so no single model has to be trusted alone."],
-    zh: ["整合預測", "同時執行 SVM、HMM 與 ESMC FLM，並整合成一個共識結果，不必只相信單一模型。"] }],
+    en: ["Ensemble prediction", "Runs SVM, HMM and ESM-C FLM side by side and combines them into one consensus, so no single model has to be trusted alone."],
+    zh: ["整合預測", "同時執行 SVM、HMM 與 ESM-C FLM，並整合成一個共識結果，不必只相信單一模型。"] }],
   [/^\/prediction/, {
     en: ["Prediction System", "Check whether a sequence is likely an AMP. Pick one model, or use the ensemble to compare all three."],
     zh: ["預測系統", "判斷序列是否可能是 AMP。可選擇單一模型，或用整合預測比較三個模型。"] }],
@@ -64,7 +64,7 @@ const QUICK = [
   { en: "How do I search?", zh: "怎麼搜尋？" },
   { en: "What is an AMP?", zh: "什麼是 AMP？" },
   { en: "Clustering", zh: "分群" },
-  { en: "ADAM2_000003", zh: "ADAM2_000003" },
+  { en: "LL-37", zh: "LL-37" },
 ];
 
 const TIP_KEY = "adam-assistant-tip-seen";
@@ -166,8 +166,8 @@ export default function Assistant() {
   }, [open]);
 
   const greeting = lang === "zh"
-    ? "你好！可以問我網站的使用方式，或輸入胜肽名稱、ADAM ID 或序列。"
-    : "Hi! Ask me how to use the site, or type a peptide name, an ADAM ID or a sequence.";
+    ? "你好，我是八八！可以問我網站的使用方式，或輸入胜肽名稱、ADAM ID 或序列。"
+    : "Hi, I'm Baba (八八)! Ask me how to use the site, or type a peptide name, an ADAM ID or a sequence.";
 
   const openPanel = () => {
     setOpen(true);
@@ -175,6 +175,14 @@ export default function Assistant() {
     setShowTip(false);
     writeTipSeen();
   };
+
+  // Other parts of the page (the home page's "Chat with Baba" button) open the
+  // chat by sending this event.
+  useEffect(() => {
+    const onOpen = () => openPanel();
+    window.addEventListener("adam-assistant-open", onOpen);
+    return () => window.removeEventListener("adam-assistant-open", onOpen);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   async function send(text) {
     const q = text.trim();
@@ -358,8 +366,8 @@ export default function Assistant() {
       {showTip && !open && (
         <div className="asst-tip" role="status">
           {lang === "zh"
-            ? "第一次來嗎？點右下角的章魚，我可以幫你找資料或說明網站功能。"
-            : "First time here? Click the octopus to ask how the site works or to look up a peptide."}
+            ? "第一次來嗎？我是 AI 助理八八，點右下角的章魚，我可以幫你找資料或說明網站功能。"
+            : "First time here? I'm Baba, the AI assistant. Click the octopus to ask how the site works or to look up a peptide."}
           <br />
           <button onClick={() => { setShowTip(false); writeTipSeen(); }}>
             {lang === "zh" ? "知道了" : "Got it"}
@@ -379,10 +387,10 @@ export default function Assistant() {
       )}
 
       {open && (
-        <div className="asst-panel" role="dialog" aria-label="ADAM assistant">
+        <div className="asst-panel" role="dialog" aria-label="Baba, the ADAM AI assistant">
           <div className="asst-head">
             <div className="asst-head-title">
-              ADAM Assistant
+              Baba 八八 · ADAM AI Assistant
               <div className="asst-head-sub">
                 {lang === "zh" ? "網站導覽與快速查詢" : "Site guide and quick search"}
                 {aiName && <span className="asst-ai-badge">AI · {aiName}</span>}
@@ -476,7 +484,7 @@ export default function Assistant() {
           open ? setOpen(false) : openPanel();
         }}
         onAnimationEnd={(e) => { if (e.animationName === "octo-boing") e.target.classList.remove("boing"); }}
-        aria-label={open ? (lang === "zh" ? "關閉 ADAM 助理" : "Close ADAM assistant") : (lang === "zh" ? "開啟 ADAM 助理" : "Open ADAM assistant")}
+        aria-label={open ? (lang === "zh" ? "關閉 AI 助理八八" : "Close Baba, the AI assistant") : (lang === "zh" ? "開啟 AI 助理八八" : "Open Baba, the AI assistant")}
         aria-expanded={open}
       >
         <span className="asst-octo-body">
@@ -484,7 +492,7 @@ export default function Assistant() {
           <img src="/mascot/octopus.webp" alt="" width="240" height="232" />
           <img src="/mascot/octopus-blink.webp" alt="" width="240" height="232" className="blink" />
         </span>
-        {!open && <span className="asst-octo-label">{lang === "zh" ? "問問 ADAM 🐙" : "Ask ADAM 🐙"}</span>}
+        {!open && <span className="asst-octo-label">{lang === "zh" ? "問問八八 🐙" : "Ask Baba 🐙"}</span>}
         {open && (
           <span className="asst-octo-close" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>

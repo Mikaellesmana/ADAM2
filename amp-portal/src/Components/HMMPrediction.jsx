@@ -1,4 +1,5 @@
 import ModelPredictionPage from "./ModelPredictionPage";
+import { FAMOUS_AMPS, NON_AMP_CONTROL, toFasta } from "./famousAmps";
 
 const CONFIG = {
   eyebrow: "HMM · Profile-based Scoring",
@@ -11,10 +12,7 @@ const CONFIG = {
   valueKind: "score",
   runLabel: "Run HMM Prediction",
   csvName: "hmm_results.csv",
-  exampleFasta: `>Peptide_1_Magainin2_AMP
-GIGKFLHSAKKFGKAFVGEIMNS
->Peptide_2_InsulinB_NonAMP
-FVNQHLCGSHLVEALYLVCGERGFFYTPKT`,
+  exampleFasta: [...FAMOUS_AMPS, NON_AMP_CONTROL].map(toFasta).join("\n"),
   aboutTitle: "About HMM Prediction",
   aboutBody: (
     <>
