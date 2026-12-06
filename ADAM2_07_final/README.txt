@@ -1,0 +1,35 @@
+ADAM2 抗菌肽整合資料庫 — 匯入包(v3,2026-12-03)
+
+【一鍵匯入(Windows)】
+1. 整個資料夾放在一起(所有 .csv、schema.sql、import.sql、extras.sql、一鍵匯入_ADAM2.bat 要在同一層)
+2. 雙擊「一鍵匯入_ADAM2.bat」
+3. 輸入 Y 確認,再輸入 postgres 的密碼
+4. 最後會列出 6 張表的筆數,全部顯示 OK 才代表完整匯入
+5. 在 pgAdmin 對 Databases 按右鍵 > Refresh,打開 adam2
+   - 會建立新的資料庫 adam2,不會動到其他資料庫;已有 adam2 會先刪除重建
+   - 主機、port、使用者、資料庫名稱可在 bat 檔開頭修改
+
+【手動匯入】
+   psql -d postgres -c "CREATE DATABASE adam2"
+   cd 到這個資料夾
+   psql -d adam2 -f schema.sql
+   psql -d adam2 -f import.sql      (最後會自動執行 extras.sql)
+
+【內容】
+- 6 張資料表:
+  molecules(分子)、peptide_records(來源記錄)、bioactivities(活性數據)、source_texts(來源原文)、
+  publications(論文)、record_publications(記錄↔論文)
+- extras.sql:數值檢查約束、索引、檢視 v_record_evidence(依實際資料算的證據等級)
+- molecules.sequence_stereo:保留 DRAMP 的大小寫序列,小寫 = D 型胺基酸
+- source_texts.target_object:作用標的;原本 DBAASP 的 target_object 與 DRAMP 的 binding_target 兩欄,
+  意思相同且從不同時有值,已合併成這一欄(binding_target 欄已刪除)
+- 修復紀錄/(都不匯入資料庫):
+  change_log.csv:每一個改動(stage 欄標示是哪一輪/哪一階段改的)
+  manual_review.csv:待人工確認清單
+  整理註記.csv:整理過程的中文說明(例如某欄原值被移走的原因),不放進 comments 以免網站顯示
+  已刪除記錄_對應.csv:9 筆完全重複而刪除的記錄 → 併入的記錄(網站可用來轉址)
+  molecule_quality_flags.csv:非標準序列與長度分類
+  最終總結報告.md:完整修復說明
+
+【查詢範例】
+   在 pgAdmin 開 adam2 的 Query Tool,打開「查詢指令.sql」,反白一段按 F5

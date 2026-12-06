@@ -1,4 +1,4 @@
-// Reads the ADAM2 v10 PostgreSQL database (ADAM2_v10/schema.sql: molecules,
+// Reads the ADAM2 PostgreSQL database (ADAM2_07_final/schema.sql: molecules,
 // peptide_records, source_texts, bioactivities, publications,
 // record_publications) and returns one row per peptide record, with the same
 // lower-case column names as ADAM2_database_57385.xlsx. server.js maps those
@@ -6,7 +6,7 @@
 // statistics and the assistant work the same with either source.
 //
 // Connection settings come from src/server/.env (see .env.example):
-//   DATABASE_URL=postgres://user:password@host:5432/adam_v10
+//   DATABASE_URL=postgres://user:password@host:5432/adam2
 // or the standard PGHOST, PGPORT, PGUSER, PGPASSWORD, PGDATABASE variables.
 //
 // server.js runs this file as a short child process (`node pg_source.js`) and
@@ -18,7 +18,7 @@ const { Client } = require("pg");
 
 try { process.loadEnvFile(path.join(__dirname, ".env")); } catch { /* settings may come from the environment */ }
 
-// v10 replaces the free-text source_category with a curated `taxon`. It is
+// The database replaces the free-text source_category with a curated `taxon`. It is
 // turned back into the category terms server.js reads ("amphibian; animal"),
 // so the origin breakdown keeps its six groups. 'Unknown', 'Archaea' and
 // 'Other eukaryote' give no category, and those rows go through
@@ -75,7 +75,9 @@ SELECT
   r.other_modifications,
   m.stereo                  AS stereochemistry,
   s.cytotoxicity,
-  s.binding_target,
+  -- The delivered database merged DRAMP's binding_target into target_object
+  -- (same meaning, never both filled); the site still calls it Binding_Target.
+  s.target_object           AS binding_target,
   pubs.pubmed_id,
   pubs.reference,
   pubs.author,
@@ -89,7 +91,7 @@ ORDER BY r.adam_id`;
 
 function connectionConfig() {
   if (process.env.DATABASE_URL) return { connectionString: process.env.DATABASE_URL };
-  return { database: process.env.PGDATABASE || "adam_v10" };   // host, port, user, password: PG* variables
+  return { database: process.env.PGDATABASE || "adam2" };   // host, port, user, password: PG* variables
 }
 
 /** Describes the database without the password, for logs and the download page. */
@@ -100,7 +102,7 @@ function describe() {
       return `PostgreSQL ${u.pathname.replace(/^\//, "")} @ ${u.hostname}:${u.port || 5432}`;
     } catch { return "PostgreSQL"; }
   }
-  return `PostgreSQL ${process.env.PGDATABASE || "adam_v10"} @ ${process.env.PGHOST || "localhost"}:${process.env.PGPORT || 5432}`;
+  return `PostgreSQL ${process.env.PGDATABASE || "adam2"} @ ${process.env.PGHOST || "localhost"}:${process.env.PGPORT || 5432}`;
 }
 
 async function fetchRows() {

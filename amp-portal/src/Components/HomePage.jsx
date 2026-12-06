@@ -62,17 +62,23 @@ const features = [
   },
 ];
 
+// Checked Dec 2026. dbAMP's own sites are unreachable (the NTOU address no
+// longer exists; the official dbAMP 3.0 address returns 404), so its card
+// points to the dbAMP 3.0 paper until the site is back. CAMP moved to
+// camp.bicnirrh.res.in (CAMPR4); the old www. address answers 403.
 const related = [
-  { name: "DBAMP", desc: "Database of Antimicrobial Peptides", url: "https://dbamp.bioinformatics.cs.ntou.edu.tw/" },
+  { name: "dbAMP", desc: "dbAMP 3.0 paper (website currently offline)", url: "https://academic.oup.com/nar/article/53/D1/D364/7900191" },
   { name: "DBAASP", desc: "Antimicrobial Activity & Structure Database", url: "https://dbaasp.org/" },
-  { name: "CAMP", desc: "Collection of Antimicrobial Peptides", url: "http://www.camp.bicnirrh.res.in/" },
+  { name: "CAMP", desc: "Collection of Antimicrobial Peptides (CAMPR4)", url: "https://camp.bicnirrh.res.in/" },
   { name: "APD", desc: "Antimicrobial Peptide Database (UNMC)", url: "https://aps.unmc.edu/" },
-  { name: "DRAMP", desc: "Data Repository of Antimicrobial Peptides", url: "http://dramp.cpu-bioinfor.org/" },
+  { name: "DRAMP", desc: "Data Repository of Antimicrobial Peptides", url: "https://dramp.cpu-bioinfor.org/" },
 ];
 
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
+  { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、合併 903 筆重複文獻、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
+  { date: "Dec 2026", title: "更新相關資料庫連結", body: "CAMP 與 DRAMP 改用官方新網址；dbAMP 官網目前無法連線，暫時改為連到 dbAMP 3.0 論文。" },
   { date: "Oct 2026", title: "新增資料下載頁面", body: "可直接下載完整資料集（CSV，57,385 筆）與所有序列（FASTA），檔案由目前的資料庫即時產生。" },
   { date: "Oct 2026", title: "新版 ADAM2 標誌", body: "全站更換為 ADAM2 標誌，並沿用原標誌的深紅色調；在桌機與手機上皆可清楚顯示。" },
   { date: "Oct 2026", title: "說明頁新增資料庫統計", body: "新增肽段來源、活性分佈與序列長度圖表，數據皆由即時資料計算，並說明「未分類」條目的組成。" },
@@ -175,7 +181,6 @@ export default function HomePage() {
           font-size: clamp(32px, 4vw, 52px);
           font-weight: 300;
           line-height: 1.18;
-          max-width: 600px;
           margin-bottom: 18px;
           letter-spacing: -0.01em;
         }

@@ -35,8 +35,8 @@ git clone https://github.com/Mikaellesmana/ADAM2.git C:\ADAM2
 ### 2. 安裝 PostgreSQL 並匯入資料庫
 1. 從 https://www.postgresql.org/download/windows/ 下載 PostgreSQL 17 安裝檔並安裝：
    連接埠保留 **5432**、保留 **Command Line Tools**，為 `postgres` 設定一組密碼並記住。
-2. 雙擊 `C:\ADAM2\ADAM2_v10\import_v10.bat`，輸入 `Y`，再輸入密碼。
-   最後的筆數應為 56621 / 57481 / 85398 / 21573 / 33541 / 7080。
+2. 雙擊 `C:\ADAM2\ADAM2_07_final\一鍵匯入_ADAM2.bat`，輸入 `Y`，再輸入密碼（會建立資料庫 `adam2`）。
+   最後 6 張表都應顯示 OK（56643 / 57472 / 85457 / 21573 / 6178 / 32270）。
 
 ### 3. 執行安裝腳本
 右鍵「開始」→ **Windows PowerShell（系統管理員）**：
@@ -86,7 +86,7 @@ cd C:\ADAM2
 git pull
 powershell -ExecutionPolicy Bypass -File deploy\setup_server.ps1 -Bundle C:\ADAM2_server_bundle
 ```
-資料庫更新時：重新執行 `ADAM2_v10\import_v10.bat`，再重新啟動：
+資料庫更新時：重新執行 `ADAM2_07_final\一鍵匯入_ADAM2.bat`，再重新啟動：
 ```
 powershell -ExecutionPolicy Bypass -File C:\ADAM2\portal-service.ps1 -Mode stop
 powershell -ExecutionPolicy Bypass -File C:\ADAM2\portal-service.ps1 -Mode install

@@ -16,7 +16,7 @@
 #   4. ESMC FLM weights                    (from the bundle)
 #   5. Base protein model                  (downloaded once from Hugging Face)
 #   6. WSL + foldseek/mmseqs + databases   (from the bundle, into /opt/adam)
-#   7. PostgreSQL check                    (database adam_v10)
+#   7. PostgreSQL check                    (database adam2)
 #   8. .env settings                       (no passwords: you type those)
 #   9. Windows Firewall: allow port 5000
 #  10. Watchdog: start at login, restart on crash (portal-service.ps1)
@@ -160,10 +160,10 @@ if (-not $pg) {
     Stop-Here ("PostgreSQL is not installed.`n" +
       "1. Install PostgreSQL 17 from https://www.postgresql.org/download/windows/ (keep port 5432, keep Command Line Tools,`n" +
       "   choose a password for the 'postgres' user and remember it).`n" +
-      "2. Double-click $Root\ADAM2_v10\import_v10.bat, type Y, then the password.")
+      "2. In $Root\ADAM2_07_final, double-click the import .bat file, type Y, then the password.")
 }
 if ($pg.Status -ne "Running") { Start-Service $pg.Name }
-Ok "$($pg.Name) is running (the site checks database adam_v10 when it starts)"
+Ok "$($pg.Name) is running (the site checks database adam2 when it starts)"
 
 # -- 8. .env settings ---------------------------------------------------------
 Step 8 ".env settings"

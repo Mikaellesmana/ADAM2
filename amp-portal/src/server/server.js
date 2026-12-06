@@ -63,9 +63,9 @@ if (fs.existsSync(clusterDetailPath)) {
 }
 
 /* ===========================
-   Load peptide database: PostgreSQL (ADAM2 v10) or Excel
+   Load peptide database: PostgreSQL (ADAM2, 07_final) or Excel
 =========================== */
-// DATA_SOURCE=postgres in .env reads the v10 PostgreSQL database through
+// DATA_SOURCE=postgres in .env reads the ADAM2 PostgreSQL database through
 // pg_source.js, which returns rows with the Excel file's column names. If the
 // database cannot be reached the server falls back to the Excel file, so the
 // site always starts.
@@ -110,7 +110,7 @@ const peptides = rawRows.map(raw => {
     Source:                  r["source_organism"]       ?? null,
     Source_Category:         r["source_category"]       ?? null,
     Source_Databases:        r["source_databases"]      ?? null,
-    // v10 PostgreSQL has no free-text taxonomy; its curated `taxon` group
+    // The PostgreSQL database has no free-text taxonomy; its curated `taxon` group
     // ("Amphibian", "Plant", …) fills the field instead.
     Tax:                     r["taxonomy"]              ?? r["taxon"] ?? null,
     Uniprot:                 r["uniprot_id"]            ?? null,
@@ -227,10 +227,66 @@ app.get("/api/peptides", (req, res) => {
   res.json({ total, page, limit, totalPages, data });
 });
 
+// ADAM IDs that were removed as exact duplicates in the 07_final database,
+// mapped to the record each was merged into, so old links still land on the
+// right peptide instead of "not found".
+const ID_REDIRECTS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(SERVER_DIR, "id_redirects.json"), "utf8")).redirects || {}; }
+  catch { return {}; }
+})();
+
+/* ===========================
+   PREDICTED STRUCTURE — ESMFold, folded on first request and cached
+=========================== */
+// Peptides without an experimental (PDB) structure get an ESMFold prediction
+// from Meta's public ESM Atlas service the first time their page asks for one.
+// The result is kept in esmfold_cache/ (one .pdb per sequence), so each
+// sequence is folded once and later views read the file. Only the 20 standard
+// amino acids, up to 400 residues (the service's limit), are sent.
+const ESMFOLD_URL   = process.env.ESMFOLD_URL || "https://api.esmatlas.com/foldSequence/v1/pdb/";
+const ESMFOLD_CACHE = path.join(SERVER_DIR, "esmfold_cache");
+const esmfoldInFlight = new Map();   // sequence -> Promise<string>, so one fold per sequence at a time
+
+function foldWithEsmfold(seq) {
+  const file = path.join(ESMFOLD_CACHE, `${require("crypto").createHash("sha1").update(seq).digest("hex")}.pdb`);
+  if (fs.existsSync(file)) return Promise.resolve(fs.readFileSync(file, "utf8"));
+  if (esmfoldInFlight.has(seq)) return esmfoldInFlight.get(seq);
+  const job = fetch(ESMFOLD_URL, { method: "POST", body: seq, signal: AbortSignal.timeout(90000) })
+    .then(async (r) => {
+      const text = await r.text();
+      if (!r.ok || !/^ATOM /m.test(text)) throw new Error(`ESMFold returned HTTP ${r.status}`);
+      fs.mkdirSync(ESMFOLD_CACHE, { recursive: true });
+      fs.writeFileSync(file, text);
+      return text;
+    })
+    .finally(() => esmfoldInFlight.delete(seq));
+  esmfoldInFlight.set(seq, job);
+  return job;
+}
+
+app.get("/api/peptide/:id/esmfold.pdb", async (req, res) => {
+  const row = rowByNo.get(parseInt(req.params.id));
+  if (row === undefined) return res.status(404).json({ error: "Peptide not found" });
+  const seq = String(peptides[row].Sequence ?? "").replace(/\s/g, "").toUpperCase();
+  if (!/^[ACDEFGHIKLMNPQRSTVWY]{2,400}$/.test(seq)) {
+    return res.status(422).json({ error: "Sequence cannot be folded (non-standard residues or longer than 400)" });
+  }
+  try {
+    const pdb = await foldWithEsmfold(seq);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.type("chemical/x-pdb").send(pdb);
+  } catch (e) {
+    console.warn(`ESMFold failed for peptide ${req.params.id}: ${e.message}`);
+    res.status(502).json({ error: "Structure prediction is unavailable right now." });
+  }
+});
+
 app.get("/api/peptide/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const row = rowByNo.get(id);
   if (row === undefined) {
+    const merged = ID_REDIRECTS[id];
+    if (merged && rowByNo.has(merged)) return res.json({ ...peptides[rowByNo.get(merged)], id: merged, mergedFrom: id });
     return res.status(404).json({ error: "Peptide not found" });
   }
   res.json({ ...peptides[row], id });
@@ -533,7 +589,7 @@ const statsOverview = (() => {
 
     // Rows can carry several validation terms ("Experimentally validated;
     // Predicted"); any experimental evidence at all counts here.
-    // The Excel file writes "Experimentally validated"; v10 PostgreSQL writes
+    // The Excel file writes "Experimentally validated"; PostgreSQL writes
     // the evidence level "Experimental".
     if (/experiment/i.test(String(p.Validation ?? ""))) validated++;
   }
@@ -667,8 +723,8 @@ function buildDownloads() {
       fastaSequences: fastaCount,
       fastaBytes: fastaBuf.length,
       // Shown on the public Download page: name the release, not the
-      // server's internal database address ("PostgreSQL adam_v10 @ localhost").
-      sourceFile: /^PostgreSQL/.test(DATA_SOURCE) ? "the ADAM2 database (v10)" : DATA_SOURCE,
+      // server's internal database address ("PostgreSQL adam2 @ localhost").
+      sourceFile: /^PostgreSQL/.test(DATA_SOURCE) ? "the ADAM2 database (December 2026 release)" : DATA_SOURCE,
     },
   };
   return downloadCache;
@@ -1103,6 +1159,13 @@ app.get(/^\/adam\/(?!.*\.\.)[\w\/.-]+$/, (req, res) => {
     res.setHeader("Cache-Control", "public, max-age=86400");
     up.pipe(res);
   }).on("error", () => res.sendStatus(502));
+});
+
+// Old page addresses of merged duplicates go to the record that replaced them.
+app.get("/result/:id", (req, res, next) => {
+  const merged = ID_REDIRECTS[parseInt(req.params.id)];
+  if (merged && rowByNo.has(merged)) return res.redirect(301, `/result/${merged}`);
+  next();
 });
 
 const DIST_DIR = path.join(SERVER_DIR, "..", "..", "dist");
