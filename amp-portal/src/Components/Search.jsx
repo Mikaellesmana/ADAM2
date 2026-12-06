@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
 import ActivityIcon from "./ActivityIcon";
+import TaxonomyBadge, { TaxonomyIcon, taxonomyGroup } from "./TaxonomyBadge";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const SECTIONS_DEFAULT = {
@@ -569,7 +570,8 @@ export default function Search() {
           accent-color: var(--accent);
         }
         .result-body { flex: 1; padding: 14px 18px; min-width: 0; }
-        .result-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+        .result-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+        .result-taxon { margin-left: auto; align-self: center; }
         .result-name {
           font-size: 14px;
           font-weight: 500;
@@ -618,6 +620,8 @@ export default function Search() {
         }
         .result-act { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
         .result-act svg { color: var(--accent, #c93333); flex-shrink: 0; }
+        .result-tax { font-weight: 600; }
+        .result-tax svg { color: inherit; }
 
         /* ── Empty state ── */
         .empty-state {
@@ -895,6 +899,7 @@ export default function Search() {
                             {peptide.Peptide_Name || "Unnamed Peptide"}
                           </span>
                           <span className="result-id">#{peptide.id}</span>
+                          {peptide.Tax && <span className="result-taxon"><TaxonomyBadge tax={peptide.Tax} /></span>}
                         </div>
                         <div className="result-meta-grid">
                           {[
@@ -907,7 +912,9 @@ export default function Search() {
                             <div key={label} className="result-meta-item">
                               <span className="result-meta-label">{label}</span>
                               <span className="result-meta-value" title={value ?? "—"}>
-                                {label === "Activity" && value
+                                {label === "Taxonomy" && value
+                                  ? <span className="result-act result-tax" style={{ color: taxonomyGroup(value)?.color }}><TaxonomyIcon tax={value} size={14} />{value}</span>
+                                  : label === "Activity" && value
                                   ? String(value).split(/[;,]/).map((a) => a.trim()).filter(Boolean).map((a) => (
                                       <span className="result-act" key={a}><ActivityIcon activity={a} size={13} />{a}</span>
                                     ))
