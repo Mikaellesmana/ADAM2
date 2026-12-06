@@ -1,6 +1,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
+import PDBViewer from "./PDBViewer";
 
 /**
  * Peptide entry page.
@@ -106,14 +107,21 @@ export default function Result() {
   const [error, setError] = useState(null);
   const [showEmpty, setShowEmpty] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [predFailed, setPredFailed] = useState(false);   // ESMFold prediction could not load
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     setError(null);
+    setPredFailed(false);
     fetch(`${API_BASE}/api/peptide/${id}`)
       .then((r) => { if (!r.ok) throw new Error("Failed to fetch peptide"); return r.json(); })
-      .then((row) => { if (!cancelled) setData(row); })
+      .then((row) => {
+        if (cancelled) return;
+        // A removed duplicate: show the record it was merged into, at its own address.
+        if (row && row.mergedFrom && row.id !== Number(id)) { navigate(`/result/${row.id}`, { replace: true }); return; }
+        setData(row);
+      })
       .catch((e) => { if (!cancelled) setError(e.message); })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
@@ -185,6 +193,13 @@ export default function Result() {
          depends entirely on what the entry records, so a fixed grid leaves one
          column stranded next to a card holding a single row. */
       .res-grid { columns: 2; column-gap: 20px; }
+      /* With a 3D structure: Identification and the structure on the left,
+         the other sections on the right. */
+      .res-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 20px; align-items: start; }
+      .res-struct-view { height: 340px; background: #fff; }
+      .res-struct-cap { display: flex; justify-content: space-between; gap: 12px; padding: 10px 20px; border-top: 1px solid #ececea; font-size: 12px; color: var(--muted); }
+      .res-struct-cap a { color: var(--accent); text-decoration: none; font-family: var(--mono); }
+      .res-struct-cap a:hover { text-decoration: underline; }
       .res-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; break-inside: avoid; margin-bottom: 20px; }
       .res-card-head { background: var(--cream); padding: 12px 20px; border-bottom: 1px solid var(--border); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
       .res-row { display: grid; grid-template-columns: 170px 1fr; gap: 14px; padding: 11px 20px; border-bottom: 1px solid #ececea; font-size: 13px; }
@@ -214,6 +229,8 @@ export default function Result() {
         .res-hero { padding: 32px 22px 30px; }
         .res-body { padding: 30px 22px 56px; }
         .res-grid { columns: 1; }
+        .res-split { grid-template-columns: 1fr; }
+        .res-struct-view { height: 280px; }
         .res-row { grid-template-columns: 1fr; gap: 3px; }
       }
     `}</style>
@@ -322,8 +339,8 @@ export default function Result() {
             </div>
           )}
 
-          <div className="res-grid">
-            {SECTIONS.map((section) => {
+          {(() => {
+            const renderSection = (section) => {
               const visible = section.fields.filter(([, k]) => showEmpty || !isEmpty(data[k]));
               if (!visible.length) return null;
               return (
@@ -342,8 +359,49 @@ export default function Result() {
                   })}
                 </div>
               );
-            })}
-          </div>
+            };
+            // 3D structure: the experimental one from RCSB when the entry has a
+            // PDB ID; otherwise an ESMFold prediction (folded by the server on
+            // first view and cached), if the sequence can be folded.
+            const pdbId = (String(data.PDB ?? "").match(/\b[0-9][A-Za-z0-9]{3}\b/) || [])[0]?.toUpperCase();
+            const canPredict = !pdbId && !predFailed && /^[ACDEFGHIKLMNPQRSTVWY]{2,400}$/.test(sequence);
+            if (!pdbId && !canPredict) return <div className="res-grid">{SECTIONS.map(renderSection)}</div>;
+            const [first, ...rest] = SECTIONS;
+            return (
+              <div className="res-split">
+                <div>
+                  {renderSection(first)}
+                  <div className="res-card">
+                    <div className="res-card-head">3D structure</div>
+                    <div className="res-struct-view">
+                      {pdbId ? (
+                        <PDBViewer key={pdbId} clusterId={pdbId} firstModelOnly height={340}
+                          structureUrl={`https://files.rcsb.org/download/${pdbId}.cif`} />
+                      ) : (
+                        <PDBViewer key={`esm-${data.id}`} clusterId={`esm-${data.id}`} height={340}
+                          structureUrl={`${API_BASE}/api/peptide/${data.id}/esmfold.pdb`}
+                          onError={() => setPredFailed(true)} />
+                      )}
+                    </div>
+                    <div className="res-struct-cap">
+                      {pdbId ? (
+                        <>
+                          <span>Experimental structure · drag to rotate</span>
+                          <a href={`https://www.rcsb.org/structure/${pdbId}`} target="_blank" rel="noreferrer">PDB {pdbId} ↗</a>
+                        </>
+                      ) : (
+                        <>
+                          <span>Predicted structure, not experimental · drag to rotate</span>
+                          <a href="https://esmatlas.com/" target="_blank" rel="noreferrer">ESMFold ↗</a>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <div>{rest.map(renderSection)}</div>
+              </div>
+            );
+          })()}
 
           {/* Reference, written as a citation rather than four separate rows. */}
           {(!isEmpty(data.Title) || !isEmpty(data.Reference) || !isEmpty(data.Pubmed_ID)) && (

@@ -4,8 +4,8 @@ import PDBViewer from "./PDBViewer";
 import ClusterNetwork from "./ClusterNetwork";
 
 // Structural fold thumbnail: the image rendered from the cluster's 3D structure
-// (public/fold/AC_xxx.webp: the original PDB for 1–30, AlphaFold after that),
-// then the RCSB picture of the representative PDB entry, then a placeholder.
+// (public/fold/AC_xxx.webp: the original PDB for 1–30, the representative RCSB
+// chain after that), then the RCSB picture of the representative PDB entry, then a placeholder.
 function FoldThumb({ cid, label, pdb4, onOpen }) {
   const sources = [`/fold/${label}.webp`];
   if (pdb4) sources.push(`https://cdn.rcsb.org/images/structures/${pdb4.slice(1, 3).toLowerCase()}/${pdb4.toLowerCase()}/${pdb4.toLowerCase()}_assembly-1.jpeg`);
@@ -55,7 +55,7 @@ export default function ClusterList() {
   const openDetail      = (id) => { setSelectedCluster(id); setView("detail"); };
   const closeDetail     = ()   => { setView("list"); setDetail(null); setSelectedCluster(null); };
   // Clusters 1–30 have original ADAM structure files (public/pdb) and network
-  // thumbnails; the rest show their AlphaFold prediction instead.
+  // thumbnails; the rest load their representative RCSB entry (below).
   const LOCAL_PDB_MAX   = 30;
   const lastCluster     = clusters.reduce((m, c) => Math.max(m, c.cluster_id), 0) || LOCAL_PDB_MAX;
   const navigateCluster = (delta) => {
@@ -63,7 +63,14 @@ export default function ClusterList() {
     if (next >= 1 && next <= lastCluster) setSelectedCluster(next);
   };
   const cLabel = (id) => `AC_${String(id).padStart(3, "0")}`;
-  const useAlphaFold = selectedCluster > LOCAL_PDB_MAX;
+  // Past cluster 30 the 3D view loads the cluster's representative PDB entry
+  // (e.g. "1BW3A" = entry 1BW3, chain A) from RCSB: an experimental structure,
+  // available for every cluster.
+  const repPdb = (() => {
+    if (!(selectedCluster > LOCAL_PDB_MAX)) return null;
+    const raw = String(clusters.find((c) => c.cluster_id === selectedCluster)?.pdb_id ?? "").trim().toUpperCase();
+    return /^[0-9][A-Z0-9]{3}/.test(raw) ? { id: raw.slice(0, 4), chain: raw.slice(4, 5) } : null;
+  })();
   // Pfam names are stored space-separated ("Defensin_2 Toxin_3"). The old Pfam
   // site (pfam.sanger.ac.uk) is retired; its families now live in InterPro.
   const splitPfam = (s) => (s || "").split(/[\s,]+/).filter(Boolean);
@@ -433,12 +440,19 @@ export default function ClusterList() {
                   </svg>
                   3D Structure ·&nbsp;
                   <span className="accent">{cLabel(selectedCluster)}</span>
-                  {useAlphaFold && <span className="hint">AlphaFold prediction</span>}
+                  {repPdb && (
+                    <a className="hint" href={`https://www.rcsb.org/structure/${repPdb.id}`} target="_blank" rel="noreferrer"
+                      style={{ color: "inherit", textDecoration: "none" }}>
+                      Experimental · PDB {repPdb.id}{repPdb.chain ? ` chain ${repPdb.chain}` : ""} ↗
+                    </a>
+                  )}
                 </div>
                 <PDBViewer
                   key={cLabel(selectedCluster)}
                   clusterId={cLabel(selectedCluster)}
-                  structureUrl={useAlphaFold ? `${API_BASE}/api/clusters/${selectedCluster}/alphafold.cif` : undefined}
+                  structureUrl={repPdb ? `https://files.rcsb.org/download/${repPdb.id}.cif` : undefined}
+                  chain={repPdb?.chain || ""}
+                  firstModelOnly={Boolean(repPdb)}
                   height={350}
                 />
               </div>

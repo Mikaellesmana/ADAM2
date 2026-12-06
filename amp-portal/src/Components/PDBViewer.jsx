@@ -1,6 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
 
-export default function PDBViewer({ clusterId, structureUrl, height = 350 }) {
+// firstModelOnly: NMR entries hold many overlaid models; show just the first.
+// chain: show only that chain (a cluster's representative is one chain of a
+// larger PDB entry). onError: tells the parent the structure could not load.
+export default function PDBViewer({ clusterId, structureUrl, height = 350, firstModelOnly = false, chain = "", onError }) {
   const viewerRef  = useRef(null);
   const stageRef   = useRef(null);
   const [error, setError]     = useState(false);
@@ -35,16 +38,20 @@ export default function PDBViewer({ clusterId, structureUrl, height = 350 }) {
       stage.loadFile(fileUrl, { ext })
         .then(component => {
           if (cancelled) return;
+          const parts = [firstModelOnly && "/0", /^[A-Za-z0-9]$/.test(chain) && `:${chain}`].filter(Boolean);
+          const sele = parts.join(" and ");
           component.addRepresentation("cartoon", {
             colorScheme: "residueindex",
+            ...(sele ? { sele } : {}),
           });
-          component.autoView();
+          component.autoView(sele || undefined);
           setReady(true);
         })
         .catch(err => {
           if (cancelled) return;
           console.error("PDB load error:", err);
           setError(true);
+          onError?.(err);
         });
 
     }).catch(err => {
@@ -60,7 +67,7 @@ export default function PDBViewer({ clusterId, structureUrl, height = 350 }) {
         stageRef.current = null;
       }
     };
-  }, [clusterId, structureUrl]);
+  }, [clusterId, structureUrl, firstModelOnly, chain]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (error) return (
     <div style={{

@@ -412,7 +412,7 @@ export default function Layout() {
         </div>
         <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }}>
           <div className="footer-bottom">
-            <p className="footer-copy">© 2025 ADAM — Antimicrobial Peptide Database · National Taiwan Ocean University</p>
+            <p className="footer-copy">© {new Date().getFullYear()} ADAM — Antimicrobial Peptide Database · National Taiwan Ocean University</p>
             <p className="footer-copy"><a href="/guide">Help</a> · <a href="mailto:contact@adam-db.org">Contact</a></p>
           </div>
         </div>
