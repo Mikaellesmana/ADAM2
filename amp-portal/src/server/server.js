@@ -1126,8 +1126,8 @@ app.post("/api/search/sequence", (req, res) => {
     label: "seq",
     transform: (hits) => hits.map((h) => {
       const entries = entriesForHit(h);
-      // The index names hits like "Chain_A_Human_Ll-37_Structure_2824"; show
-      // the matching ADAM entry's name, or else the index name made readable.
+      // The index names each sequence by its first ADAM ID ("ADAM2_001794");
+      // show the matching entry's name, or else the index name made readable.
       const targetLabel = entries[0]?.name
         || String(h.target ?? "").replace(/_\d+$/, "").replace(/_/g, " ");
       return { ...h, entries, targetLabel, queryLabel: queryHeaders.get(h.query) || h.query };
@@ -1135,11 +1135,11 @@ app.post("/api/search/sequence", (req, res) => {
   });
 });
 
-// The MMseqs2 index was built from an older export, so the number at the end
-// of a hit's name ("Magainin_2-GGS_20709") is not today's ADAM number. Hits
-// are matched to current entries by their exact sequence instead; when one
-// sequence is stored under several entries, the one whose name appears in
-// the hit name is listed first.
+// The MMseqs2 index (deploy/rebuild_sequence_index.ps1) holds one record per
+// distinct sequence, named by the first ADAM ID that has it. Hits are matched
+// to entries by their exact sequence, so every entry sharing a sequence is
+// listed, and an index older than the database still resolves to current IDs;
+// an entry whose name appears in the hit name is listed first.
 let entriesBySequence = null;
 function entriesForHit(hit) {
   if (!entriesBySequence) {

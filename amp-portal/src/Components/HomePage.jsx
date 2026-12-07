@@ -80,7 +80,7 @@ const related = [
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
-  { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；修正多處與實際功能不符的說明文字。" },
+  { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；序列搜尋改用目前資料庫重建（由 26,788 條增至 55,761 條序列）；修正多處與實際功能不符的說明文字。" },
   { date: "Dec 2026", title: "網站內容更新", body: "首頁統計改為肽段記錄、不重複肽段、來源資料庫與實驗驗證筆數；AI 助理命名為「八八」；胜肽頁的活性以圖示呈現；搜尋頁加上簡介，範例改用 LL-37、Magainin 2 等知名抗菌肽；結構搜尋結果顯示檔名與叢集全名；叢集網絡圖的線條粗細依相似度呈現；相關資料庫加上圖示並更新連結（dbAMP 官網已恢復）。" },
   { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、文獻由 7,080 篇整併為 6,178 篇、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
   { date: "Dec 2026", title: "更新相關資料庫連結", body: "CAMP 與 DRAMP 改用官方新網址，dbAMP 改連到 dbAMP 3.0 官網。" },
