@@ -44,7 +44,7 @@ const SECTIONS = [
       ["Structure description", "Structure_Description"],
       ["Hemolytic activity", "Hemolytic_activity"],
       ["Cytotoxicity", "Cytotoxicity"],
-      ["Binding target", "Binding_Target"],
+      ["Molecular target", "Binding_Target"],
       ["Validation", "Validation"],
     ],
   },
@@ -80,11 +80,15 @@ function renderValue(key, value) {
   }
 
   if (key === "Uniprot") {
-    return (
-      <a href={`https://www.uniprot.org/uniprotkb/${text.trim()}`} target="_blank" rel="noreferrer">
-        {text}
-      </a>
-    );
+    // Some entries list several accessions ("P85881; P84567"); link each one.
+    return text.split(/[;,]/).map((raw) => raw.trim()).filter(Boolean).map((acc, i) => (
+      <span key={acc + i}>
+        {i > 0 && ", "}
+        <a href={`https://www.uniprot.org/uniprotkb/${encodeURIComponent(acc)}`} target="_blank" rel="noreferrer">
+          {acc}
+        </a>
+      </span>
+    ));
   }
 
   if (key === "Tax") return <TaxonomyBadge tax={text} />;

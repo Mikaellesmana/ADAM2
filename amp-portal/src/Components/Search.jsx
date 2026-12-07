@@ -753,7 +753,7 @@ export default function Search() {
                 <SearchSection title="Peptide Identification" tag="ID" open={sections.id} onToggle={() => toggleSection("id")}>
                   <div className="srch-field"><label>Peptide Name</label><SInput name="Peptide_Name" placeholder="e.g. LL-37" value={filters.Peptide_Name} onChange={handleChange} /></div>
                   <div className="srch-field"><label>Source</label><SInput name="Source" placeholder="e.g. Homo sapiens" value={filters.Source} onChange={handleChange} /></div>
-                  <div className="srch-field"><label>Taxonomy</label><SInput name="Tax" placeholder="e.g. Mammalia" value={filters.Tax} onChange={handleChange} /></div>
+                  <div className="srch-field"><label>Taxonomy</label><SInput name="Tax" placeholder="e.g. Amphibian, Mammal, Plant" value={filters.Tax} onChange={handleChange} /></div>
                   <div className="srch-row">
                     <div className="srch-field"><label>UniProt ID</label><SInput name="Uniprot" placeholder="P49913" value={filters.Uniprot} onChange={handleChange} /></div>
                     <div className="srch-field"><label>PDB ID</label><SInput name="PDB" placeholder="1Z64" value={filters.PDB} onChange={handleChange} /></div>
@@ -778,7 +778,7 @@ export default function Search() {
                   <div className="srch-field"><label>Protein Existence</label><SInput name="Protein_existence" placeholder="e.g. Evidence at protein level" value={filters.Protein_existence} onChange={handleChange} /></div>
                   <div className="srch-field"><label>Hemolytic Activity</label><SInput name="Hemolytic_activity" placeholder="e.g. Non-hemolytic, Low" value={filters.Hemolytic_activity} onChange={handleChange} /></div>
                   <div className="srch-field"><label>Cytotoxicity</label><SInput name="Cytotoxicity" placeholder="e.g. Non-cytotoxic, Yes" value={filters.Cytotoxicity} onChange={handleChange} /></div>
-                  <div className="srch-field"><label>Binding Target</label><SInput name="Binding_Target" placeholder="e.g. Lipopolysaccharide, DNA" value={filters.Binding_Target} onChange={handleChange} /></div>
+                  <div className="srch-field"><label>Molecular Target</label><SInput name="Binding_Target" placeholder="e.g. Cell membrane, LPS, NS3 protease" value={filters.Binding_Target} onChange={handleChange} /></div>
                 </SearchSection>
 
                 {/* Structural */}

@@ -77,7 +77,8 @@ SELECT
   m.stereo                  AS stereochemistry,
   s.cytotoxicity,
   -- The delivered database merged DRAMP's binding_target into target_object
-  -- (same meaning, never both filled); the site still calls it Binding_Target.
+  -- (same meaning, never both filled); the API still calls it Binding_Target
+  -- and the pages label it "Molecular target".
   s.target_object           AS binding_target,
   pubs.pubmed_id,
   pubs.reference,

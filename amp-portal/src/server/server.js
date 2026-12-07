@@ -100,6 +100,21 @@ console.log(`Data source: ${DATA_SOURCE}`);
 // unchanged — the same case-insensitive approach common.py takes on the Python
 // side. The API shape it produces is deliberately unchanged, so the frontend
 // and every endpoint below carry on reading the same field names.
+// The molecular target (shown as "Molecular target", kept as Binding_Target in
+// the API) is free text copied from DRAMP and DBAASP. Tidy it for display and
+// search without touching the delivered database: a "Not given" placeholder
+// becomes empty, two misspellings of "membrane" are corrected (so a search for
+// "membrane" finds them), and an all-lower-case first word is capitalised so
+// "membrane" and "Membrane" read the same. Mixed-case names such as "pUL84",
+// "mRNA" or "gp41" are left as they are.
+function cleanTarget(value) {
+  if (value === null || value === undefined) return null;
+  let text = String(value).trim();
+  if (!text || /^not given$/i.test(text)) return null;
+  text = text.replace(/\bmembra(?:nc|bc)e\b/gi, (m) => (m[0] === "M" ? "Membrane" : "membrane"));
+  return text.replace(/^[a-z]+\b/, (w) => w[0].toUpperCase() + w.slice(1));
+}
+
 const peptides = rawRows.map(raw => {
   const r = Object.create(null);
   for (const key of Object.keys(raw)) r[key.trim().toLowerCase()] = raw[key];
@@ -135,7 +150,7 @@ const peptides = rawRows.map(raw => {
     Other_Modifications:     r["other_modifications"]   ?? null,
     Stereochemistry:         r["stereochemistry"]       ?? null,
     Cytotoxicity:            r["cytotoxicity"]          ?? null,
-    Binding_Target:          r["binding_target"]        ?? null,
+    Binding_Target:          cleanTarget(r["binding_target"]),
     Pubmed_ID:               r["pubmed_id"]             ?? null,
     Reference:               r["reference"]             ?? null,
     Author:                  r["author"]                ?? null,
