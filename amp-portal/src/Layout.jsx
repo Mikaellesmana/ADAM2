@@ -424,7 +424,7 @@ export default function Layout() {
         <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }}>
           <div className="footer-bottom">
             <p className="footer-copy">© 2026 ADAM2 — A Dataset of Antimicrobial Peptides · National Taiwan Ocean University</p>
-            <p className="footer-copy"><a href="/guide">Help</a> · <a href="mailto:contact@adam-db.org">Contact</a></p>
+            <p className="footer-copy"><a href="/guide">Help</a> · <a href="/guide#contact">Contact</a></p>
           </div>
         </div>
       </footer>

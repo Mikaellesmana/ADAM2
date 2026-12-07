@@ -5,11 +5,14 @@ import { API_BASE } from "../api";
 // Headline figures, counted live by the server (/api/stats). Records and
 // unique peptides differ because the same peptide is often reported by more
 // than one database or paper; the note under each figure says so.
+// Every figure counts peptides (or sources of them), so no two numbers on the
+// strip measure the same thing twice. Source entries appear only in a note.
 const STAT_FIELDS = [
-  { key: "peptideRecords",  label: "Peptide Records",          note: "one per source entry" },
-  { key: "uniquePeptides",  label: "Unique Peptides",          note: "repeats across sources counted once" },
-  { key: "sourceDatabases", label: "Source Databases",         note: "public AMP collections merged" },
-  { key: "validated",       label: "Experimentally Validated", note: "records with lab evidence" },
+  { key: "uniquePeptides",      label: "Antimicrobial Peptides",
+    note: (s) => `from ${s.peptideRecords.toLocaleString()} source entries, duplicates merged` },
+  { key: "validatedPeptides",   label: "Experimentally Validated", note: () => "peptides tested in the lab" },
+  { key: "integratedDatabases", label: "Integrated Databases",     note: () => "DRAMP · CAMP · dbAMP · DBAASP · APD · ADAM" },
+  { key: "pubmedPapers",        label: "PubMed Papers",            note: () => "cited as evidence" },
 ];
 
 const features = [
@@ -509,7 +512,7 @@ export default function HomePage() {
                 {stats ? stats[s.key].toLocaleString() : "—"}
               </span>
               <span className="stat-label">{s.label}</span>
-              <span className="stat-note">{s.note}</span>
+              <span className="stat-note">{stats ? s.note(stats) : " "}</span>
             </div>
           ))}
         </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useRevealOnScroll from "../useRevealOnScroll";
 import DatabaseStats from "./DatabaseStats";
 import { API_BASE } from "../api";
@@ -41,6 +41,11 @@ const guideSteps = [
   },
 ];
 
+const teachingAssistants = [
+  { id: "11357033", name: "張艾可", email: "11357033@mail.ntou.edu.tw" },
+  { id: "11457076", name: "蕭鍇安", email: "11457076@mail.ntou.edu.tw" },
+];
+
 const teamMembers = [
   { id: "01257176", name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
   { id: "01257174", name: "林偉翔", email: "sjjsjsjjjsjj@gmail.com" },
@@ -53,6 +58,16 @@ export default function Guide() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("");
   const [errorText, setErrorText] = useState("");
+
+  // The footer's Contact link opens /guide#contact; the router does not
+  // scroll to a hash on its own. The statistics above the contact section
+  // load afterwards and push it down, so scroll again once they settle.
+  useEffect(() => {
+    if (window.location.hash !== "#contact") return undefined;
+    const go = () => document.getElementById("contact")?.scrollIntoView({ block: "start" });
+    const timers = [50, 600, 1500].map((ms) => setTimeout(go, ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
   const [submitting, setSubmitting] = useState(false);
 
   useRevealOnScroll(0.08);
@@ -457,7 +472,7 @@ export default function Guide() {
         <DatabaseStats />
 
         {/* ── Contact & Feedback ── */}
-        <section className="guide-section contact-section">
+        <section className="guide-section contact-section" id="contact">
           <div className="guide-section-inner">
             <p className="section-label" data-fade>Get in touch</p>
             <h2 className="section-title" data-fade>Contact &amp; Feedback</h2>
@@ -473,6 +488,24 @@ export default function Guide() {
                   <p className="info-card-email">
                     <a href="mailto:kchang@ntou.edu.tw">kchang@ntou.edu.tw</a>
                   </p>
+                </div>
+
+                <div className="info-card">
+                  <p className="info-card-label">Teaching Assistants</p>
+                  <ul className="team-list">
+                    {teachingAssistants.map((m, i) => (
+                      <li key={m.id} className="team-item">
+                        <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
+                        <div className="team-person">
+                          <span className="team-name">
+                            {m.name}
+                            <span className="team-id">{m.id}</span>
+                          </span>
+                          <a className="team-email" href={`mailto:${m.email}`}>{m.email}</a>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="info-card">

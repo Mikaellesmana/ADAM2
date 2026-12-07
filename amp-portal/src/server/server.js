@@ -195,32 +195,48 @@ app.get("/api/peptides/count", (req, res) => {
 //   modifications and stereochemistry), so those repeats count once. The
 //   PostgreSQL data names each molecule; the Excel fallback has no molecule
 //   ID, so there it counts distinct sequences.
-// - sourceDatabases: distinct databases the records were collected from.
-// - validated: records with experimental evidence.
+// - sourceDatabases: every database name in the records, including the
+//   original sources the old ADAM cites (YADAMP, HIP, AVP, …).
+// - integratedDatabases: the databases ADAM2 merged directly.
+// - validated: records with experimental evidence; validatedPeptides counts
+//   the molecules behind them, so it shares a unit with uniquePeptides.
+// - pubmedPapers: distinct PubMed IDs cited by the records.
+const INTEGRATED_DATABASES = ["dramp", "camp", "dbamp3", "dbaasp", "apd", "adam"];
 const databaseStats = (() => {
   const molecules = new Set();
+  const validatedMolecules = new Set();
   const databases = new Set();
+  const pmids = new Set();
   let validated = 0;
 
   peptides.forEach((p, i) => {
     const molecule = rawRows[i]?.molecule_id;
     const seq = String(p.Sequence ?? "").trim().toUpperCase();
-    if (molecule != null) molecules.add(`m${molecule}`);
-    else if (seq) molecules.add(seq);
+    const key = molecule != null ? `m${molecule}` : seq;
+    if (key) molecules.add(key);
 
     for (const d of String(p.Source_Databases ?? "").split(/[;,]/)) {
       const t = d.trim();
       if (t) databases.add(t.toLowerCase());
     }
+    for (const id of String(p.Pubmed_ID ?? "").split(/[;,\s]+/)) {
+      if (/^\d+$/.test(id)) pmids.add(id);
+    }
     // Excel writes "Experimentally validated", PostgreSQL "Experimental".
-    if (/experiment/i.test(String(p.Validation ?? ""))) validated++;
+    if (/experiment/i.test(String(p.Validation ?? ""))) {
+      validated++;
+      if (key) validatedMolecules.add(key);
+    }
   });
 
   return {
-    peptideRecords:  peptides.length,
-    uniquePeptides:  molecules.size,
-    sourceDatabases: databases.size,
+    peptideRecords:      peptides.length,
+    uniquePeptides:      molecules.size,
+    sourceDatabases:     databases.size,
+    integratedDatabases: INTEGRATED_DATABASES.filter((d) => databases.has(d)).length,
     validated,
+    validatedPeptides:   validatedMolecules.size,
+    pubmedPapers:        pmids.size,
   };
 })();
 

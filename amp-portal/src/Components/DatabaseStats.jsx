@@ -396,6 +396,7 @@ export default function DatabaseStats() {
           <div className="dbs-stat">
             <p className="dbs-stat-key">Source databases</p>
             <p className="dbs-stat-val">{fmt(summary.sourceDatabases)}</p>
+            <p className="dbs-stat-sub">6 merged directly, the rest cited by them</p>
           </div>
           <div className="dbs-stat">
             <p className="dbs-stat-key">Activity terms</p>
