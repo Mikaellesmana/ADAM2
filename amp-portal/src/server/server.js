@@ -155,6 +155,8 @@ const peptides = rawRows.map(raw => {
     Reference:               r["reference"]             ?? null,
     Author:                  r["author"]                ?? null,
     Title:                   r["reference_title"]       ?? null,
+    // PostgreSQL only: [{ pmid, title, authors, reference }], one per paper.
+    Publications:            Array.isArray(r["publications"]) ? r["publications"] : null,
     Validation:              r["validation"]            ?? null,
   };
 });

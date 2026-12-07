@@ -7,7 +7,7 @@ const methods = [
     label: "SVM",
     title: "Support Vector Machine",
     badge: "Fast",
-    desc: "Classifies peptide sequences using a trained SVM on amino-acid composition features. Best suited for quick binary AMP / non-AMP prediction.",
+    desc: "Classifies peptide sequences using a trained SVM on amino-acid composition and physicochemical features. Best suited for quick binary AMP / non-AMP prediction.",
     details: [
       { label: "Input", value: "FASTA or raw sequence" },
       { label: "Output", value: "AMP / non-AMP + score" },
@@ -419,8 +419,8 @@ export default function PredictionSystem() {
                 Use <strong>SVM</strong> or <strong>HMM</strong> for instant, lightweight scoring,
                 or <strong>ESM-C FLM</strong> for the fine-tuned protein-language-model
                 classification — slower, but the most accurate of the three.
-                All three models accept standard single-letter amino acid sequences.
-                See the <a href="/guide">User Guide</a> for detailed methodology.
+                All three models accept standard single-letter amino acid sequences,
+                and each model's page explains how it scores them.
               </p>
             </div>
           </div>

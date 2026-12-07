@@ -8,7 +8,7 @@ const guideSteps = [
     number: "01",
     title: "Search AMP",
     href: "/search",
-    desc: "Navigate to the Search page to find antimicrobial peptides by ID, sequence, physicochemical properties, or biological activity. Use advanced filters to refine results.",
+    desc: "Navigate to the Search page to find antimicrobial peptides by name, ID, sequence, length, source organism, activity, structure or literature. Combine filters to narrow the results.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="26" height="26">
         <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" strokeLinecap="round" />
@@ -19,7 +19,7 @@ const guideSteps = [
     number: "02",
     title: "Browse Clustering",
     href: "/cluster",
-    desc: "Access clustering results to view peptide grouping based on sequence similarity and functional properties. Explore dendrograms and similarity matrices.",
+    desc: "Browse 136 structural fold clusters. Each shows its representative 3D structure, CATH, SCOP and Pfam classification, a sequence similarity network, and the ADAM peptides that share its structures.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="26" height="26">
         <circle cx="6" cy="12" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="18" cy="18" r="2" />

@@ -29,7 +29,11 @@ WITH pubs AS (
     string_agg(p.pmid::text, '; ' ORDER BY p.publication_id) FILTER (WHERE p.pmid IS NOT NULL) AS pubmed_id,
     string_agg(p.title,      '; ' ORDER BY p.publication_id) FILTER (WHERE p.title IS NOT NULL) AS reference_title,
     string_agg(p.authors,    '; ' ORDER BY p.publication_id) FILTER (WHERE p.authors IS NOT NULL) AS author,
-    string_agg(p.reference,  '; ' ORDER BY p.publication_id) FILTER (WHERE p.reference IS NOT NULL) AS reference
+    string_agg(p.reference,  '; ' ORDER BY p.publication_id) FILTER (WHERE p.reference IS NOT NULL) AS reference,
+    -- One object per paper, so the peptide page can cite each one on its own.
+    json_agg(json_build_object('pmid', p.pmid::text, 'title', p.title,
+                               'authors', p.authors, 'reference', p.reference)
+             ORDER BY p.publication_id) AS publications
   FROM record_publications rp
   JOIN publications p USING (publication_id)
   GROUP BY rp.adam_id
@@ -84,6 +88,7 @@ SELECT
   pubs.reference,
   pubs.author,
   pubs.reference_title,
+  pubs.publications,
   r.evidence_level          AS validation
 FROM peptide_records r
 JOIN molecules m          USING (molecule_id)

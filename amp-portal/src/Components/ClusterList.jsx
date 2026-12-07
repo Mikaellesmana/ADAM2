@@ -570,7 +570,7 @@ export default function ClusterList() {
                 <p className="cl-eyebrow">Cluster Browser</p>
                 <h1 className="cl-title">Fold Clusters<br /><em>structure–sequence relationships</em></h1>
                 <p className="cl-sub">
-                  Browse all antimicrobial peptide entries grouped by structural fold clusters.
+                  Antimicrobial peptides with experimental 3D structures, grouped into structural fold clusters.
                   Click any cluster ID to view its full annotation.
                 </p>
               </div>

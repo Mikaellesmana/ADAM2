@@ -31,7 +31,7 @@ export default function Download() {
       id: "csv",
       badge: "CSV",
       title: "Full dataset",
-      desc: "One row per peptide: identifiers, sequence, activity, validation status, source organism and cross-references. Opens in Excel, Python or R.",
+      desc: "One row per entry: identifiers, sequence, activity, validation status, source organism and cross-references. Opens in Excel, Python or R.",
       meta: info && [
         ["Entries", fmtInt(info.entries)],
         ["Columns", String(info.columns.length)],
