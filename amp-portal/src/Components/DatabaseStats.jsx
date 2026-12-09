@@ -3,7 +3,8 @@ import { API_BASE } from "../api";
 
 /**
  * Database statistics for the Help page: a kingdom pie, a length-distribution
- * column chart, an activity-spectrum bar list, and a row of summary figures.
+ * column chart, an activity-spectrum bar list, a row of summary figures, and
+ * an UpSet plot of how the merged source databases overlap.
  *
  * Every number comes from /api/stats/overview, which derives them from the
  * loaded dataset. Nothing here is hard-coded — the older static species/pfam
@@ -647,9 +648,165 @@ export default function DatabaseStats() {
           </div>
         </div>
 
+        {/* ── UpSet plot: overlap between the merged source databases ── */}
+        {data.sourceOverlap && Array.isArray(data.sourceOverlap.combos) && (
+          <SourceOverlap overlap={data.sourceOverlap} width={chartW} showTip={showTip} hideTip={hideTip} tip={tip} />
+        )}
+
         {tip && <Tooltip tip={tip} />}
       </div>
     </section>
+  );
+}
+
+/* Short bar labels so 21 columns fit side by side; the tooltip has the exact
+   figure. 27,703 -> "27.7k", 980 -> "980". */
+const compact = (n) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
+
+/**
+ * UpSet plot of the six merged source databases. Columns are combinations,
+ * largest first: the bar on top counts the unique peptides listed by exactly
+ * those databases (and none of the other merged ones), and the dots below
+ * mark which databases they are. The bars on the left are each database's
+ * total. Rows run from the largest database down, one categorical hue each,
+ * in the same validated order as the origin pie; the name is always written
+ * beside the row, so colour is never the only label.
+ */
+function SourceOverlap({ overlap, width, showTip, hideTip, tip }) {
+  const sets = [...overlap.sets].sort((a, b) => b.value - a.value);
+  const row = Object.fromEntries(sets.map((s, i) => [s.label, i]));
+  const color = (label) => SLICE_COLORS[row[label]];
+  const combos = overlap.combos;
+  const total = overlap.peptides - overlap.none;
+  const only = combos.filter((c) => c.sets.length === 1).reduce((a, c) => a + c.value, 0);
+
+  // Below 640px the plot scrolls sideways instead of squeezing the columns.
+  const CW = Math.max(640, width);
+  const SET_BAR_W = 118, NAME_W = 66, PAD_R = 10;
+  const X0 = SET_BAR_W + NAME_W;
+  const colW = (CW - X0 - PAD_R) / combos.length;
+  const TOP = 250, LABEL_PAD = 30, ROW_H = 26, GAP = 14;
+  const plotH = TOP - LABEL_PAD;
+  const M0 = TOP + GAP;                       // top of the dot matrix
+  const CH = M0 + sets.length * ROW_H + 30;   // room for the set-size axis label
+  const scale = niceScale(Math.max(...combos.map((c) => c.value)));
+  const ticks = Array.from({ length: 5 }, (_, i) => i * scale.step);
+  const barW = Math.min(22, colW * 0.62);
+  const dotR = Math.max(3.5, Math.min(6, colW * 0.24));
+  const rotate = colW < 34;
+  const setMax = Math.max(...sets.map((s) => s.value));
+  const setLen = SET_BAR_W - 54;              // longest set bar; the rest is its label
+  const rowY = (i) => M0 + i * ROW_H + ROW_H / 2;
+  const colX = (j) => X0 + j * colW + colW / 2;
+
+  const comboTip = (e, c) => showTip(
+    e,
+    c.sets.join(" + "),
+    `${fmt(c.value)} peptides`,
+    c.sets.length === 1 ? `only in ${c.sets[0]} · ${((c.value / total) * 100).toFixed(1)}%` : `in exactly these ${c.sets.length} · ${((c.value / total) * 100).toFixed(1)}%`,
+  );
+  const setTip = (e, s) => showTip(e, s.label, `${fmt(s.value)} peptides`, `${((s.value / total) * 100).toFixed(1)}% of all peptides`);
+  const hovered = tip?.label;
+
+  return (
+    <div className="dbs-card" onMouseLeave={hideTip} style={{ marginTop: 20 }}>
+      <p className="dbs-card-label">Overlap</p>
+      <p className="dbs-card-title">Which databases list each peptide</p>
+      <p className="dbs-card-note">
+        An UpSet plot of the six databases ADAM2 merges. Each column is one combination: the bar
+        counts the unique peptides listed by exactly those databases, and the dots below show which
+        ones. The bars on the left are each database's total. {((only / total) * 100).toFixed(0)}% of
+        the {fmt(total)} peptides come from a single database; the rest are listed by two or more.
+        ADAM here is the original ADAM database that ADAM2 grew from.
+      </p>
+
+      <div style={{ overflowX: "auto" }}>
+        <svg
+          viewBox={`0 0 ${CW} ${CH}`}
+          width={CW > width ? CW : "100%"}
+          style={{ height: "auto", display: "block", minWidth: 640 }}
+          role="img"
+          aria-label={`UpSet plot of ${fmt(total)} unique peptides across ${sets.length} source databases. The largest group is ${combos[0].sets.join(" and ")} only, with ${fmt(combos[0].value)} peptides.`}
+        >
+          {/* Row bands, so a dot can be read across to its database name. */}
+          {sets.map((s, i) => i % 2 === 0 && (
+            <rect key={s.label} x={SET_BAR_W} y={M0 + i * ROW_H} width={CW - SET_BAR_W - PAD_R} height={ROW_H} fill="#f7f6f3" />
+          ))}
+
+          {/* Intersection-size axis, in the empty corner above the names. */}
+          {ticks.map((t) => {
+            const y = LABEL_PAD + plotH - (t / scale.max) * plotH;
+            return (
+              <g key={t}>
+                <line x1={X0} y1={y} x2={CW - PAD_R} y2={y} stroke="#eceae6" strokeWidth="1" />
+                <text x={X0 - 8} y={y + 4} textAnchor="end" fontSize="10.5" fill="#a8a29a" fontFamily="'IBM Plex Mono', monospace">
+                  {fmt(t)}
+                </text>
+              </g>
+            );
+          })}
+          <text x={8} y={LABEL_PAD + 4} fontSize="10" fill="#a8a29a" fontFamily="'IBM Plex Mono', monospace" letterSpacing="0.08em">
+            <tspan x={8} dy="0">PEPTIDES IN</tspan>
+            <tspan x={8} dy="14">EXACTLY THESE</tspan>
+            <tspan x={8} dy="14">DATABASES</tspan>
+          </text>
+
+          {/* Columns: bar, value, dots and the line joining them. */}
+          {combos.map((c, j) => {
+            const h = Math.max(1.5, (c.value / scale.max) * plotH);
+            const x = colX(j);
+            const y = LABEL_PAD + plotH - h;
+            const rows = c.sets.map((l) => row[l]);
+            const lo = Math.min(...rows), hi = Math.max(...rows);
+            const on = hovered === c.sets.join(" + ");
+            return (
+              <g key={c.sets.join("+")}
+                 onMouseEnter={(e) => comboTip(e, c)}
+                 onMouseMove={(e) => comboTip(e, c)}>
+                <rect x={X0 + j * colW} y={0} width={colW} height={M0 + sets.length * ROW_H}
+                      fill={on ? "rgba(201,51,51,0.07)" : "transparent"} />
+                <path d={columnPath(x - barW / 2, y, barW, h, 3)} fill={BAR} />
+                <text
+                  x={x} y={y - 6}
+                  textAnchor={rotate ? "start" : "middle"}
+                  transform={rotate ? `rotate(-90 ${x + 3.5} ${y - 6})` : undefined}
+                  fontSize="10.5" fill="#4a4a4a" fontFamily="'IBM Plex Mono', monospace"
+                >
+                  {compact(c.value)}
+                </text>
+                {sets.map((s, i) => (
+                  <circle key={s.label} cx={x} cy={rowY(i)} r={dotR} fill="#e4e1dc" />
+                ))}
+                {hi > lo && <line x1={x} y1={rowY(lo)} x2={x} y2={rowY(hi)} stroke="#2a2a2a" strokeWidth="2" />}
+                {c.sets.map((l) => (
+                  <circle key={l} cx={x} cy={rowY(row[l])} r={dotR} fill={color(l)} stroke="#fff" strokeWidth="1" />
+                ))}
+              </g>
+            );
+          })}
+          <line x1={X0} y1={LABEL_PAD + plotH} x2={CW - PAD_R} y2={LABEL_PAD + plotH} stroke="#d8d5cf" strokeWidth="1" />
+
+          {/* Database names and totals on the left. */}
+          {sets.map((s, i) => {
+            const len = (s.value / setMax) * setLen;
+            const y = rowY(i);
+            return (
+              <g key={s.label} onMouseEnter={(e) => setTip(e, s)} onMouseMove={(e) => setTip(e, s)}>
+                <rect x={0} y={M0 + i * ROW_H} width={X0} height={ROW_H} fill="transparent" />
+                <rect x={SET_BAR_W - 6 - len} y={y - 6} width={len} height={12} rx="2" fill={color(s.label)} />
+                <text x={SET_BAR_W - 10 - len} y={y + 4} textAnchor="end" fontSize="10.5" fill="#6b6b6b" fontFamily="'IBM Plex Mono', monospace">
+                  {compact(s.value)}
+                </text>
+                <text x={SET_BAR_W + 4} y={y + 4} fontSize="12" fontWeight="500" fill="#2a2a2a">{s.label}</text>
+              </g>
+            );
+          })}
+          <text x={8} y={CH - 8} fontSize="10" fill="#a8a29a" fontFamily="'IBM Plex Mono', monospace" letterSpacing="0.08em">
+            TOTAL PER DATABASE
+          </text>
+        </svg>
+      </div>
+    </div>
   );
 }
 
