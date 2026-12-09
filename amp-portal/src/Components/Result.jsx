@@ -4,6 +4,7 @@ import { API_BASE } from "../api";
 import PDBViewer from "./PDBViewer";
 import ActivityIcon from "./ActivityIcon";
 import TaxonomyBadge from "./TaxonomyBadge";
+import MeasuredActivities from "./MeasuredActivities";
 
 /**
  * Peptide entry page.
@@ -419,6 +420,12 @@ export default function Result() {
               </div>
             );
           })()}
+
+          {/* Every number the curation read out of the fields above (MIC,
+              IC50, % hemolysis …), each next to the sentence it came from.
+              The component draws nothing when the entry has none, which is
+              most of them, and when the server is on the Excel fallback. */}
+          <MeasuredActivities id={data.id ?? id} />
 
           {/* References, each paper written as its own citation. The database
               gives one object per paper; the Excel fallback only has the four
