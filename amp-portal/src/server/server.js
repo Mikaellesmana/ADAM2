@@ -63,7 +63,7 @@ if (fs.existsSync(clusterDetailPath)) {
 }
 
 /* ===========================
-   Load peptide database: PostgreSQL (ADAM2, 07_final) or Excel
+   Load peptide database: PostgreSQL (ADAM2, 08_final) or Excel
 =========================== */
 // DATA_SOURCE=postgres in .env reads the ADAM2 PostgreSQL database through
 // pg_source.js, which returns rows with the Excel file's column names. If the
@@ -267,7 +267,7 @@ app.get("/api/peptides", (req, res) => {
   res.json({ total, page, limit, totalPages, data });
 });
 
-// ADAM IDs that were removed as exact duplicates in the 07_final database,
+// ADAM IDs that were removed as exact duplicates in the delivered database,
 // mapped to the record each was merged into, so old links still land on the
 // right peptide instead of "not found".
 const ID_REDIRECTS = (() => {

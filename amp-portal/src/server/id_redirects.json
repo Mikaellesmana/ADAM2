@@ -1,5 +1,5 @@
 {
-  "_note": "ADAM IDs removed in the 07_final database (exact duplicates) -> the record each was merged into. From ADAM2_07_final/修復紀錄/已刪除記錄_對應.csv.",
+  "_note": "ADAM IDs removed in the delivered database (exact duplicates) -> the record each was merged into. From ADAM2_08_final/修復紀錄/已刪除記錄_對應.csv.",
   "redirects": {
     "11225": 10993,
     "11226": 10993,

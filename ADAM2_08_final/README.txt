@@ -1,4 +1,15 @@
-ADAM2 抗菌肽整合資料庫 — 匯入包(v3,2026-12-03)
+ADAM2 抗菌肽整合資料庫 — 匯入包(v4,2026-12-10)
+
+【v4 相對 v3 改了什麼】(依第三輪審閱意見,完整說明見 修復紀錄/T8_修正報告.md)
+- linear_cyclic 改成「只有主鏈頭尾相接才算 Cyclic」,重算全部分子:
+  Cyclic 1,385 → 812(雙硫鍵的 1,107 個改為 Linear,cyclotide/θ-defensin 等 534 個補標 Cyclic)
+- 抗腫瘤數據從 cytotoxicity 分出成 activity_type = 'anticancer'(3,754 列);
+  cytotoxicity 之後只代表對正常細胞的毒性
+- bioactivities 新增 target_virus:抗病毒實驗的標準化病毒名(原文寫法仍在 target)
+- source_texts 新增 target_object_std:作用標的的統一詞彙(原值仍在 target_object)
+- 溶血對象補回物種(808 列),例如 erythrocytes → human erythrocytes
+- source_organism 拼寫統一(98 筆)、Guanidation → Guanidination(7 筆)、
+  structure_description 內是活性敘述或佔位字串的清空(33 筆,原文存進 整理註記.csv)
 
 【一鍵匯入(Windows)】
 1. 整個資料夾放在一起(所有 .csv、schema.sql、import.sql、extras.sql、一鍵匯入_ADAM2.bat 要在同一層)
@@ -29,7 +40,9 @@ ADAM2 抗菌肽整合資料庫 — 匯入包(v3,2026-12-03)
   整理註記.csv:整理過程的中文說明(例如某欄原值被移走的原因),不放進 comments 以免網站顯示
   已刪除記錄_對應.csv:9 筆完全重複而刪除的記錄 → 併入的記錄(網站可用來轉址)
   molecule_quality_flags.csv:非標準序列與長度分類
-  最終總結報告.md:完整修復說明
+  最終總結報告.md:T1–T7 的完整修復說明
+  T8_修正報告.md:v4(第三輪審閱)改了什麼、列數對帳表
+  t8_fix.py:產生 v4 的程式(重跑結果相同)
 
 【查詢範例】
    在 pgAdmin 開 adam2 的 Query Tool,打開「查詢指令.sql」,反白一段按 F5
