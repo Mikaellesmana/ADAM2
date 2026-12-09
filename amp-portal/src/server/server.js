@@ -90,9 +90,39 @@ function loadRows() {
   return { rows: XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]), source: EXCEL_FILE };
 }
 
+// The measured values (MIC, IC50, CC50, % hemolysis …) the curation read out of
+// the source databases' free text. They live in the delivered database's
+// bioactivities table, which the Excel file does not have, so this is loaded
+// only from PostgreSQL and the peptide page simply leaves the section out when
+// it is empty. 85k small rows, read once at startup like everything else.
+function loadActivities() {
+  if ((process.env.DATA_SOURCE || "").trim().toLowerCase() !== "postgres") return [];
+  try {
+    const out = execFileSync(process.execPath, [path.join(SERVER_DIR, "pg_source.js"), "--activities"],
+      { encoding: "utf8", maxBuffer: 1024 * 1024 * 1024, timeout: 120000, stdio: ["ignore", "pipe", "pipe"] });
+    return JSON.parse(out);
+  } catch (e) {
+    const why = String(e.stderr || e.message || e).trim().split("\n")[0];
+    console.warn(`Measured activities unavailable (${why}) — peptide pages will omit the section`);
+    return [];
+  }
+}
+
 console.log("Loading peptide database...");
 const { rows: rawRows, source: DATA_SOURCE } = loadRows();
 console.log(`Data source: ${DATA_SOURCE}`);
+
+const activitiesById = new Map();
+for (const row of loadActivities()) {
+  const key = Number(row.adam_id);
+  const { adam_id, ...rest } = row;
+  if (!activitiesById.has(key)) activitiesById.set(key, []);
+  activitiesById.get(key).push(rest);
+}
+if (activitiesById.size) {
+  const total = [...activitiesById.values()].reduce((n, rows) => n + rows.length, 0);
+  console.log(`Measured activities: ${total.toLocaleString()} values for ${activitiesById.size.toLocaleString()} records`);
+}
 
 // ADAM2_database_57385.xlsx names its columns in lower-case snake_case where
 // ADAMV2(2).xlsx capitalised them ("peptide_name" vs "Peptide_Name"). Folding
@@ -319,6 +349,16 @@ app.get("/api/peptide/:id/esmfold.pdb", async (req, res) => {
     console.warn(`ESMFold failed for peptide ${req.params.id}: ${e.message}`);
     res.status(502).json({ error: "Structure prediction is unavailable right now." });
   }
+});
+
+// Every measured value recorded for one peptide, each with the sentence it was
+// read from. A record merged into another keeps the merged record's values, the
+// same redirect /api/peptide/:id follows.
+app.get("/api/peptide/:id/activities", (req, res) => {
+  const id = parseInt(req.params.id);
+  if (!Number.isFinite(id)) return res.status(400).json({ error: "Bad peptide id" });
+  const key = activitiesById.has(id) ? id : (ID_REDIRECTS[id] ?? id);
+  res.json({ id: key, rows: activitiesById.get(key) ?? [] });
 });
 
 app.get("/api/peptide/:id", (req, res) => {
