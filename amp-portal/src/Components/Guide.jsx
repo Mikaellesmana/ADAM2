@@ -42,16 +42,16 @@ const guideSteps = [
 ];
 
 const teachingAssistants = [
-  { id: "11357033", name: "張艾可", email: "11357033@mail.ntou.edu.tw" },
-  { id: "11457076", name: "蕭鍇安", email: "11457076@mail.ntou.edu.tw" },
+  { name: "張艾可", email: "11357033@mail.ntou.edu.tw" },
+  { name: "蕭鍇安", email: "11457076@mail.ntou.edu.tw" },
 ];
 
 const teamMembers = [
-  { id: "01257176", name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
-  { id: "01257174", name: "林偉翔", email: "sjjsjsjjjsjj@gmail.com" },
-  { id: "01257175", name: "陳科宇", email: "tanky01110111@gmail.com" },
-  { id: "01257171", name: "林承濬", email: "kaelanmcgowin@gmail.com" },
-  { id: "01257066", name: "劉玉蕃", email: "mikaelesmana27@gmail.com" },
+  { name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
+  { name: "林偉翔", email: "sjjsjsjjjsjj@gmail.com" },
+  { name: "陳科宇", email: "tanky01110111@gmail.com" },
+  { name: "林承濬", email: "kaelanmcgowin@gmail.com" },
+  { name: "劉玉蕃", email: "mikaelesmana27@gmail.com" },
 ];
 
 export default function Guide() {
@@ -335,7 +335,6 @@ export default function Guide() {
         }
         .team-person { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
         .team-name { display: flex; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 500; color: #1a1a1a; }
-        .team-id { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--muted); letter-spacing: 0.04em; }
         .team-email { font-size: 12.5px; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
         .team-email:hover { text-decoration: underline; }
 
@@ -494,12 +493,11 @@ export default function Guide() {
                   <p className="info-card-label">Teaching Assistants</p>
                   <ul className="team-list">
                     {teachingAssistants.map((m, i) => (
-                      <li key={m.id} className="team-item">
+                      <li key={m.email} className="team-item">
                         <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
                         <div className="team-person">
                           <span className="team-name">
                             {m.name}
-                            <span className="team-id">{m.id}</span>
                           </span>
                           <a className="team-email" href={`mailto:${m.email}`}>{m.email}</a>
                         </div>
@@ -512,12 +510,11 @@ export default function Guide() {
                   <p className="info-card-label">Team Members</p>
                   <ul className="team-list">
                     {teamMembers.map((m, i) => (
-                      <li key={m.id} className="team-item">
+                      <li key={m.email} className="team-item">
                         <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
                         <div className="team-person">
                           <span className="team-name">
                             {m.name}
-                            <span className="team-id">{m.id}</span>
                           </span>
                           <a className="team-email" href={`mailto:${m.email}`}>{m.email}</a>
                         </div>

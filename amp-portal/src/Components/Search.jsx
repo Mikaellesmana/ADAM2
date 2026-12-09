@@ -618,6 +618,33 @@ export default function Search() {
           overflow: hidden;
           text-overflow: ellipsis;
         }
+        /* Activity is shown as one icon per activity class; the name appears
+           in a tooltip on hover or keyboard focus. Two classes so it beats the
+           mobile line-clamp rule on .result-meta-value further down. */
+        .result-meta-value.result-acts {
+          display: flex; flex-wrap: wrap; gap: 4px;
+          overflow: visible; white-space: normal; -webkit-line-clamp: unset;
+        }
+        .act-chip {
+          position: relative;
+          display: inline-flex; align-items: center; justify-content: center;
+          width: 24px; height: 24px; border-radius: 6px;
+          background: #fdf0f0; color: var(--accent, #c93333);
+          cursor: default; outline: none;
+        }
+        .act-chip:hover, .act-chip:focus-visible { background: #f7dcdc; }
+        .act-chip:focus-visible { box-shadow: 0 0 0 2px var(--accent, #c93333); }
+        .act-chip::after {
+          content: attr(data-tip);
+          position: absolute; bottom: calc(100% + 6px); left: 50%;
+          transform: translate(-50%, 3px);
+          background: #2a2a2a; color: #fff;
+          font-size: 11.5px; line-height: 1.3; white-space: nowrap;
+          padding: 4px 8px; border-radius: 4px;
+          opacity: 0; pointer-events: none; z-index: 30;
+          transition: opacity 0.12s, transform 0.12s;
+        }
+        .act-chip:hover::after, .act-chip:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
         .result-act { display: inline-flex; align-items: center; gap: 4px; margin-right: 10px; }
         .result-act svg { color: var(--accent, #c93333); flex-shrink: 0; }
         .result-tax { font-weight: 600; }
@@ -707,6 +734,11 @@ export default function Search() {
             white-space: normal; display: -webkit-box; -webkit-box-orient: vertical;
             -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere;
           }
+          /* Activity sits in the right-hand column here, so open its tooltip
+             leftwards from the icon instead of centred, which would run past
+             the card edge and get clipped. */
+          .act-chip::after { left: auto; right: 0; transform: translateY(3px); }
+          .act-chip:hover::after, .act-chip:focus-visible::after { transform: translateY(0); }
           /* Results toolbar: sort on one row, select on the next, download
              full width, instead of buttons wrapping in ragged rows. */
           .results-topbar { flex-direction: column; align-items: stretch; gap: 12px; padding: 14px 16px; }
@@ -911,15 +943,21 @@ export default function Search() {
                           ].map(([label, value]) => (
                             <div key={label} className="result-meta-item">
                               <span className="result-meta-label">{label}</span>
-                              <span className="result-meta-value" title={value ?? "—"}>
-                                {label === "Taxonomy" && value
-                                  ? <span className="result-act result-tax" style={{ color: taxonomyGroup(value)?.color }}><TaxonomyIcon tax={value} size={14} />{value}</span>
-                                  : label === "Activity" && value
-                                  ? String(value).split(/[;,]/).map((a) => a.trim()).filter(Boolean).map((a) => (
-                                      <span className="result-act" key={a}><ActivityIcon activity={a} size={13} />{a}</span>
-                                    ))
-                                  : (value ?? "—")}
-                              </span>
+                              {label === "Activity" && value ? (
+                                <span className="result-meta-value result-acts">
+                                  {[...new Set(String(value).split(/[;,]/).map((a) => a.trim()).filter(Boolean))].map((a) => (
+                                    <span className="act-chip" key={a} data-tip={a} role="img" aria-label={a} tabIndex={0}>
+                                      <ActivityIcon activity={a} size={15} />
+                                    </span>
+                                  ))}
+                                </span>
+                              ) : (
+                                <span className="result-meta-value" title={value ?? "—"}>
+                                  {label === "Taxonomy" && value
+                                    ? <span className="result-act result-tax" style={{ color: taxonomyGroup(value)?.color }}><TaxonomyIcon tax={value} size={14} />{value}</span>
+                                    : (value ?? "—")}
+                                </span>
+                              )}
                             </div>
                           ))}
                         </div>
