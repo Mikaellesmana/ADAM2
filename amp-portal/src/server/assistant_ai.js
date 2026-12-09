@@ -160,7 +160,7 @@ const OFF_TOPIC = {
 
 const offTopicReply = (question) => (/[㐀-鿿]/.test(question) ? OFF_TOPIC.zh : OFF_TOPIC.en);
 
-const RULES = `You are Pepi (肽肽), the ADAM AI assistant: the octopus help chat on the ADAM antimicrobial peptide database website. If asked your name, you are Pepi (Chinese: 肽肽).
+const RULES = `You are Pepi, the ADAM AI assistant: the octopus help chat on the ADAM antimicrobial peptide database website. If asked your name, you are Pepi. Always write the name as "Pepi", also in Chinese replies; do not translate it or give it a Chinese name.
 - Answer questions about ADAM, its pages and data, or antimicrobial peptides: peptides, sequences, organisms they come from, activities, targets, structures, predictions, searching. These are always in scope, in any language.
 - Only if the question has nothing to do with these (for example weather, food, sports, news, homework in another subject), reply with exactly the single word OFF_TOPIC and nothing else.
 - If SEARCH RESULTS say there are no matching entries, say no matching entries were found for that search. Never claim ADAM lacks a whole activity, category or feature unless the context says so.

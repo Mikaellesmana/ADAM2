@@ -80,7 +80,7 @@ const related = [
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
-  { date: "Dec 2026", title: "AI 助理改名與活性圖示", body: "AI 助理由「八八」改名為「肽肽」（Pepi）；搜尋結果的活性改以圖示呈現，滑鼠移到圖示上即顯示活性名稱；說明頁移除學號；預測系統頁 ESM-C FLM 標示置中。" },
+  { date: "Dec 2026", title: "AI 助理改名與活性圖示", body: "AI 助理由「八八」改名為「Pepi」；搜尋結果的活性改以圖示呈現，滑鼠移到圖示上即顯示活性名稱；說明頁移除學號；預測系統頁 ESM-C FLM 標示置中。" },
   { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；序列搜尋改用目前資料庫重建（由 26,788 條增至 55,761 條序列）；修正多處與實際功能不符的說明文字。" },
   { date: "Dec 2026", title: "網站內容更新", body: "首頁統計改為肽段記錄、不重複肽段、來源資料庫與實驗驗證筆數；AI 助理命名為「八八」；胜肽頁的活性以圖示呈現；搜尋頁加上簡介，範例改用 LL-37、Magainin 2 等知名抗菌肽；結構搜尋結果顯示檔名與叢集全名；叢集網絡圖的線條粗細依相似度呈現；相關資料庫加上圖示並更新連結（dbAMP 官網已恢復）。" },
   { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、文獻由 7,080 篇整併為 6,178 篇、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
@@ -521,13 +521,13 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* AI assistant: Pepi 肽肽, the octopus in the corner of every page */}
+      {/* AI assistant: Pepi, the octopus in the corner of every page */}
       <div className="ai-band">
         <div className="ai-card" data-fade>
           <img src="/mascot/octopus.webp" alt="" width="72" height="70" />
           <div className="ai-card-body">
             <p className="ai-card-label">AI assistant</p>
-            <p className="ai-card-title">Ask Pepi 肽肽</p>
+            <p className="ai-card-title">Ask Pepi</p>
             <p className="ai-card-text">
               Pepi is ADAM's AI assistant, the octopus in the corner of every page. Ask in English
               or 中文 how to use the site, or type a peptide name, an ADAM ID or a sequence to
@@ -594,7 +594,7 @@ export default function HomePage() {
                 <p>
                   Integrated computational tools — SVM and HMM classifiers, a fine-tuned ESM-C protein
                   language model (ESM-C FLM), and a weighted ensemble of all three — allow users to predict
-                  activity for novel sequences directly from the web interface. Pepi 肽肽, the site's AI
+                  activity for novel sequences directly from the web interface. Pepi, the site's AI
                   assistant, answers questions about the database and the tools.
                 </p>
               </div>

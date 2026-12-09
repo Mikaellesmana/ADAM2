@@ -166,8 +166,8 @@ export default function Assistant() {
   }, [open]);
 
   const greeting = lang === "zh"
-    ? "你好，我是肽肽！可以問我網站的使用方式，或輸入胜肽名稱、ADAM ID 或序列。"
-    : "Hi, I'm Pepi (肽肽)! Ask me how to use the site, or type a peptide name, an ADAM ID or a sequence.";
+    ? "你好，我是 Pepi！可以問我網站的使用方式，或輸入胜肽名稱、ADAM ID 或序列。"
+    : "Hi, I'm Pepi! Ask me how to use the site, or type a peptide name, an ADAM ID or a sequence.";
 
   const openPanel = () => {
     setOpen(true);
@@ -366,7 +366,7 @@ export default function Assistant() {
       {showTip && !open && (
         <div className="asst-tip" role="status">
           {lang === "zh"
-            ? "第一次來嗎？我是 AI 助理肽肽，點右下角的章魚，我可以幫你找資料或說明網站功能。"
+            ? "第一次來嗎？我是 AI 助理 Pepi，點右下角的章魚，我可以幫你找資料或說明網站功能。"
             : "First time here? I'm Pepi, the AI assistant. Click the octopus to ask how the site works or to look up a peptide."}
           <br />
           <button onClick={() => { setShowTip(false); writeTipSeen(); }}>
@@ -390,7 +390,7 @@ export default function Assistant() {
         <div className="asst-panel" role="dialog" aria-label="Pepi, the ADAM AI assistant">
           <div className="asst-head">
             <div className="asst-head-title">
-              Pepi 肽肽 · ADAM AI Assistant
+              Pepi · ADAM AI Assistant
               <div className="asst-head-sub">
                 {lang === "zh" ? "網站導覽與快速查詢" : "Site guide and quick search"}
                 {aiName && <span className="asst-ai-badge">AI · {aiName}</span>}
@@ -484,7 +484,7 @@ export default function Assistant() {
           open ? setOpen(false) : openPanel();
         }}
         onAnimationEnd={(e) => { if (e.animationName === "octo-boing") e.target.classList.remove("boing"); }}
-        aria-label={open ? (lang === "zh" ? "關閉 AI 助理肽肽" : "Close Pepi, the AI assistant") : (lang === "zh" ? "開啟 AI 助理肽肽" : "Open Pepi, the AI assistant")}
+        aria-label={open ? (lang === "zh" ? "關閉 AI 助理 Pepi" : "Close Pepi, the AI assistant") : (lang === "zh" ? "開啟 AI 助理 Pepi" : "Open Pepi, the AI assistant")}
         aria-expanded={open}
       >
         <span className="asst-octo-body">
@@ -492,7 +492,7 @@ export default function Assistant() {
           <img src="/mascot/octopus.webp" alt="" width="240" height="232" />
           <img src="/mascot/octopus-blink.webp" alt="" width="240" height="232" className="blink" />
         </span>
-        {!open && <span className="asst-octo-label">{lang === "zh" ? "問問肽肽 🐙" : "Ask Pepi 🐙"}</span>}
+        {!open && <span className="asst-octo-label">{lang === "zh" ? "問問 Pepi 🐙" : "Ask Pepi 🐙"}</span>}
         {open && (
           <span className="asst-octo-close" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
