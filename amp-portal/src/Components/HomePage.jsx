@@ -67,20 +67,37 @@ const features = [
 
 // Checked 7 Dec 2026. dbAMP 3.0 is online again at ycclab.cuhk.edu.cn/dbAMP/.
 // CAMP moved to camp.bicnirrh.res.in (CAMPR4). DRAMP's https address does not
-// answer, its http one does. Each card shows the database's illustrated logo
-// (public/dblogos, shrunk from the PNGs in public/).
+// answer, its http one does. Each card shows a line icon in the same style as
+// the feature cards above (beige tile, red strokes on a 24x24 grid), picked
+// for what the database is: a database, a lab flask for activity and
+// structure, a stacked collection, a reference book and a repository box.
 const related = [
-  { name: "dbAMP",  desc: "Database of Antimicrobial Peptides (dbAMP 3.0)",   url: "https://ycclab.cuhk.edu.cn/dbAMP/" },
-  { name: "DBAASP", desc: "Database of Antimicrobial Activity and Structure of Peptides", url: "https://dbaasp.org/" },
-  { name: "CAMP",   desc: "Collection of Antimicrobial Peptides (CAMPR4)",    url: "https://camp.bicnirrh.res.in/" },
-  { name: "APD",    desc: "Antimicrobial Peptide Database (APD3, UNMC)",      url: "https://aps.unmc.edu/" },
-  { name: "DRAMP",  desc: "Data Repository of Antimicrobial Peptides",        url: "http://dramp.cpu-bioinfor.org/" },
+  {
+    name: "dbAMP", desc: "Database of Antimicrobial Peptides (dbAMP 3.0)", url: "https://ycclab.cuhk.edu.cn/dbAMP/",
+    icon: <><ellipse cx="12" cy="5.5" rx="7" ry="2.5" /><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13" /><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5" /></>,
+  },
+  {
+    name: "DBAASP", desc: "Database of Antimicrobial Activity and Structure of Peptides", url: "https://dbaasp.org/",
+    icon: <><path d="M9 3h6M10 3v6.5L4.8 18.2A2 2 0 006.5 21h11a2 2 0 001.7-2.8L14 9.5V3" /><path d="M7.2 15h9.6" /></>,
+  },
+  {
+    name: "CAMP", desc: "Collection of Antimicrobial Peptides (CAMPR4)", url: "https://camp.bicnirrh.res.in/",
+    icon: <><path d="M12 3l9 4.5-9 4.5-9-4.5z" /><path d="M3 12l9 4.5 9-4.5" /><path d="M3 16.5l9 4.5 9-4.5" /></>,
+  },
+  {
+    name: "APD", desc: "Antimicrobial Peptide Database (APD3, UNMC)", url: "https://aps.unmc.edu/",
+    icon: <><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z" /><path d="M12 6.5V20" /></>,
+  },
+  {
+    name: "DRAMP", desc: "Data Repository of Antimicrobial Peptides", url: "http://dramp.cpu-bioinfor.org/",
+    icon: <><rect x="3" y="4" width="18" height="5" rx="1" /><path d="M5 9v10a1 1 0 001 1h12a1 1 0 001-1V9" /><path d="M10 13h4" /></>,
+  },
 ];
 
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
-  { date: "Dec 2026", title: "AI 助理改名與活性圖示", body: "AI 助理由「八八」改名為「Pepi」；搜尋結果的活性改以圖示呈現，滑鼠移到圖示上即顯示活性名稱；說明頁移除學號；預測系統頁 ESM-C FLM 標示置中。" },
+  { date: "Dec 2026", title: "AI 助理改名與活性圖示", body: "AI 助理由「八八」改名為「Pepi」；搜尋結果的活性改以圖示呈現，滑鼠移到圖示上即顯示活性名稱；說明頁移除學號；預測系統頁 ESM-C FLM 標示置中；相關資料庫改用與網站一致的線條圖示。" },
   { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；序列搜尋改用目前資料庫重建（由 26,788 條增至 55,761 條序列）；修正多處與實際功能不符的說明文字。" },
   { date: "Dec 2026", title: "網站內容更新", body: "首頁統計改為肽段記錄、不重複肽段、來源資料庫與實驗驗證筆數；AI 助理命名為「八八」；胜肽頁的活性以圖示呈現；搜尋頁加上簡介，範例改用 LL-37、Magainin 2 等知名抗菌肽；結構搜尋結果顯示檔名與叢集全名；叢集網絡圖的線條粗細依相似度呈現；相關資料庫加上圖示並更新連結（dbAMP 官網已恢復）。" },
   { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、文獻由 7,080 篇整併為 6,178 篇、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
@@ -418,10 +435,15 @@ export default function HomePage() {
           text-align: center;
         }
         .related-card:hover { background: #f9f8f5; }
+        /* Same beige tile and red line icon as .feature-icon, a size up. */
         .related-logo {
-          display: block; width: 100%; max-width: 160px; height: 96px;
-          object-fit: contain; margin: 0 auto 12px;
+          width: 56px; height: 56px; margin: 0 auto 14px;
+          background: #eae8e3; border-radius: 10px;
+          display: flex; align-items: center; justify-content: center;
+          color: var(--navy-light);
+          transition: background 0.15s, color 0.15s;
         }
+        .related-card:hover .related-logo { background: #f3dede; color: var(--accent); }
         .related-name {
           font-size: 13px;
           font-weight: 500;
@@ -632,7 +654,11 @@ export default function HomePage() {
                 data-fade
                 data-fade-delay={String(i + 1)}
               >
-                <img className="related-logo" src={`/dblogos/${db.name.toLowerCase()}.webp`} alt="" loading="lazy" />
+                <div className="related-logo" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                    {db.icon}
+                  </svg>
+                </div>
                 <p className="related-name">{db.name}</p>
                 <p className="related-desc">{db.desc}</p>
               </a>
