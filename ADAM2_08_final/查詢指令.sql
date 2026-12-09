@@ -57,7 +57,27 @@ WHERE s.half_life IS NOT NULL
 ORDER BY s.adam_id;
 
 
--- ⑧ 各表筆數
+-- ⑧ 抗癌活性(v4 從 cytotoxicity 分出來的):對腫瘤細胞株的數據
+SELECT r.adam_id, r.peptide_name, b.assay_metric, b.target, b.operator, b.value, b.unit
+FROM bioactivities b JOIN peptide_records r ON r.adam_id = b.adam_id
+WHERE b.activity_type = 'anticancer' AND b.value_flag IS NULL
+ORDER BY b.value LIMIT 50;
+-- 對正常細胞的毒性仍然是 activity_type = 'cytotoxicity'
+
+
+-- ⑨ 抗病毒:依標準化病毒名篩選(原文寫法仍在 target 欄)
+SELECT target_virus, count(*) AS 數據筆數, count(DISTINCT adam_id) AS 記錄數
+FROM bioactivities WHERE activity_type = 'antiviral' AND target_virus IS NOT NULL
+GROUP BY 1 ORDER BY 2 DESC LIMIT 30;
+
+
+-- ⑩ 主鏈頭尾相接的環狀肽(v4 起 Cyclic 只代表主鏈環化,雙硫鍵不算)
+SELECT m.molecule_id, m.sequence, m.n_terminus, r.peptide_name
+FROM molecules m JOIN peptide_records r ON r.molecule_id = m.molecule_id
+WHERE m.linear_cyclic = 'Cyclic' ORDER BY m.molecule_id LIMIT 50;
+
+
+-- ⑪ 各表筆數
 SELECT 'molecules' AS 表, count(*) FROM molecules
 UNION ALL SELECT 'peptide_records', count(*) FROM peptide_records
 UNION ALL SELECT 'bioactivities', count(*) FROM bioactivities

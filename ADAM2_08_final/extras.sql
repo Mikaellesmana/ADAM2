@@ -20,7 +20,9 @@ ALTER TABLE bioactivities VALIDATE CONSTRAINT chk_test_conc_nonneg;
 
 CREATE INDEX ON bioactivities (activity_type);
 CREATE INDEX ON bioactivities (value_flag);
+CREATE INDEX ON bioactivities (target_virus);
 CREATE INDEX ON peptide_records (taxon);
+CREATE INDEX ON molecules (linear_cyclic);
 
 -- 衍生證據等級:不改原本的 evidence_level,另外依實際資料算一個
 CREATE VIEW v_record_evidence AS
