@@ -653,7 +653,52 @@ const statsOverview = (() => {
 
   lengths.sort((a, b) => a - b);
 
-  const topNames = (m, n) => Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([name]) => name);
+  // UpSet plot: which of the six merged databases list each unique peptide.
+  // Counted per molecule (the same unit as uniquePeptides), with the database
+  // names gathered over all of that molecule's records. Each combination is
+  // "exactly these databases and none of the other merged ones".
+  const OVERLAP_SETS = [
+    { key: "dramp",  label: "DRAMP"  },
+    { key: "camp",   label: "CAMP"   },
+    { key: "dbamp3", label: "dbAMP"  },
+    { key: "dbaasp", label: "DBAASP" },
+    { key: "apd",    label: "APD"    },
+    { key: "adam",   label: "ADAM"   },
+  ];
+  const sourceOverlap = (() => {
+    const perMolecule = new Map();
+    peptides.forEach((p, i) => {
+      const molecule = rawRows[i]?.molecule_id;
+      const key = molecule != null ? `m${molecule}` : String(p.Sequence ?? "").trim().toUpperCase() || `r${i}`;
+      let mask = perMolecule.get(key) || 0;
+      for (const part of String(p.Source_Databases ?? "").split(/[;,]/)) {
+        const bit = OVERLAP_SETS.findIndex((s) => s.key === part.trim().toLowerCase());
+        if (bit >= 0) mask |= 1 << bit;
+      }
+      perMolecule.set(key, mask);
+    });
+    const combos = new Map();
+    const totals = OVERLAP_SETS.map(() => 0);
+    let none = 0;
+    for (const mask of perMolecule.values()) {
+      if (!mask) { none++; continue; }
+      combos.set(mask, (combos.get(mask) || 0) + 1);
+      OVERLAP_SETS.forEach((_, b) => { if (mask & (1 << b)) totals[b]++; });
+    }
+    return {
+      peptides: perMolecule.size,
+      none,
+      sets: OVERLAP_SETS.map((s, b) => ({ label: s.label, value: totals[b] })),
+      combos: [...combos.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([mask, value]) => ({
+          sets: OVERLAP_SETS.filter((_, b) => mask & (1 << b)).map((s) => s.label),
+          value,
+        })),
+    };
+  })();
+
+  const topNames =(m, n) => Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([name]) => name);
 
   return {
     summary: {
@@ -692,6 +737,8 @@ const statsOverview = (() => {
     },
     // Column chart: sequence length, binned.
     lengthBins: lengthBin,
+    // UpSet plot: unique peptides per combination of merged source databases.
+    sourceOverlap,
     // Horizontal bars: activity terms are multi-valued per peptide, so these
     // counts overlap and deliberately sum to more than the entry count.
     activity: Object.entries(activity)
