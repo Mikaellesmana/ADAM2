@@ -5,7 +5,7 @@ const CONFIG = {
   eyebrow: "SVM · Support Vector Machine",
   title: <>Binary AMP / non-AMP<br /><em>classification</em></>,
   subtitle: "Classifies peptide sequences using a trained SVM on amino-acid composition and physicochemical features. Submit one or more sequences in FASTA format.",
-  badge: "Recommended · High precision",
+  badge: "Fast · Lightweight",
   iconLabel: "SVM",
   endpoint: "svm",
   valueHeader: "Score",

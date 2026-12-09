@@ -396,6 +396,7 @@ export default function DatabaseStats() {
           <div className="dbs-stat">
             <p className="dbs-stat-key">Source databases</p>
             <p className="dbs-stat-val">{fmt(summary.sourceDatabases)}</p>
+            <p className="dbs-stat-sub">6 merged directly, the rest cited by them</p>
           </div>
           <div className="dbs-stat">
             <p className="dbs-stat-key">Activity terms</p>
@@ -544,8 +545,8 @@ export default function DatabaseStats() {
                   <div
                     className="dbs-unc-row"
                     key={x.label}
-                    onMouseEnter={(e) => showTip(e, x.label, entries(x.value), `${((x.value / x.total) * 100).toFixed(1)}% of all ${x.label} entries`)}
-                    onMouseMove={(e) => showTip(e, x.label, entries(x.value), `${((x.value / x.total) * 100).toFixed(1)}% of all ${x.label} entries`)}
+                    onMouseEnter={(e) => showTip(e, x.label, entries(x.value), `${((x.value / x.total) * 100).toFixed(1)}% of the entries taken from ${x.label}`)}
+                    onMouseMove={(e) => showTip(e, x.label, entries(x.value), `${((x.value / x.total) * 100).toFixed(1)}% of the entries taken from ${x.label}`)}
                   >
                     <div className="dbs-unc-top">
                       <span className="dbs-unc-name">{x.label}</span>
@@ -555,7 +556,7 @@ export default function DatabaseStats() {
                       <span className="dbs-unc-fill" style={{ width: `${(x.value / unc.total) * 100}%` }} />
                     </span>
                     <p className="dbs-unc-share">
-                      {((x.value / x.total) * 100).toFixed(1)}% of all {fmt(x.total)} {x.label} entries
+                      {((x.value / x.total) * 100).toFixed(1)}% of the {fmt(x.total)} entries taken from {x.label}
                     </p>
                   </div>
                 ))}

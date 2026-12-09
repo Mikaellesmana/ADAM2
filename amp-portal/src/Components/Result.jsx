@@ -44,7 +44,7 @@ const SECTIONS = [
       ["Structure description", "Structure_Description"],
       ["Hemolytic activity", "Hemolytic_activity"],
       ["Cytotoxicity", "Cytotoxicity"],
-      ["Binding target", "Binding_Target"],
+      ["Molecular target", "Binding_Target"],
       ["Validation", "Validation"],
     ],
   },
@@ -80,11 +80,15 @@ function renderValue(key, value) {
   }
 
   if (key === "Uniprot") {
-    return (
-      <a href={`https://www.uniprot.org/uniprotkb/${text.trim()}`} target="_blank" rel="noreferrer">
-        {text}
-      </a>
-    );
+    // Some entries list several accessions ("P85881; P84567"); link each one.
+    return text.split(/[;,]/).map((raw) => raw.trim()).filter(Boolean).map((acc, i) => (
+      <span key={acc + i}>
+        {i > 0 && ", "}
+        <a href={`https://www.uniprot.org/uniprotkb/${encodeURIComponent(acc)}`} target="_blank" rel="noreferrer">
+          {acc}
+        </a>
+      </span>
+    ));
   }
 
   if (key === "Tax") return <TaxonomyBadge tax={text} />;
@@ -223,6 +227,7 @@ export default function Result() {
       .res-ref-meta { font-size: 13px; color: var(--muted); line-height: 1.7; }
       .res-ref-meta a { color: var(--accent); text-decoration: none; }
       .res-ref-meta a:hover { text-decoration: underline; }
+      .res-ref-item + .res-ref-item { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.08); }
 
       .res-toggle { margin-top: 22px; text-align: center; }
       .res-toggle button { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 20px; padding: 7px 18px; cursor: pointer; transition: border-color 0.14s, color 0.14s; }
@@ -415,8 +420,32 @@ export default function Result() {
             );
           })()}
 
-          {/* Reference, written as a citation rather than four separate rows. */}
-          {(!isEmpty(data.Title) || !isEmpty(data.Reference) || !isEmpty(data.Pubmed_ID)) && (
+          {/* References, each paper written as its own citation. The database
+              gives one object per paper; the Excel fallback only has the four
+              fields joined with "; ", shown as one block. */}
+          {Array.isArray(data.Publications) && data.Publications.length > 0 ? (
+            <div className="res-ref">
+              <p className="res-ref-label">
+                {data.Publications.length === 1 ? "Reference" : `References (${data.Publications.length})`}
+              </p>
+              {data.Publications.map((p, i) => (
+                <div className="res-ref-item" key={(p.pmid || "") + i}>
+                  {!isEmpty(p.title) && <p className="res-ref-title">{p.title}</p>}
+                  <p className="res-ref-meta">
+                    {!isEmpty(p.authors) && <>{p.authors}<br /></>}
+                    {!isEmpty(p.reference) && <>{p.reference}<br /></>}
+                    {!isEmpty(p.pmid) && (
+                      <>PubMed:{" "}
+                        <a href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(p.pmid)}/`} target="_blank" rel="noreferrer">
+                          {p.pmid}
+                        </a>
+                      </>
+                    )}
+                  </p>
+                </div>
+              ))}
+            </div>
+          ) : (!isEmpty(data.Title) || !isEmpty(data.Reference) || !isEmpty(data.Pubmed_ID)) && (
             <div className="res-ref">
               <p className="res-ref-label">Reference</p>
               {!isEmpty(data.Title) && <p className="res-ref-title">{data.Title}</p>}
@@ -425,9 +454,12 @@ export default function Result() {
                 {!isEmpty(data.Reference) && <>{data.Reference}<br /></>}
                 {!isEmpty(data.Pubmed_ID) && (
                   <>PubMed:{" "}
-                    <a href={`https://pubmed.ncbi.nlm.nih.gov/${data.Pubmed_ID}`} target="_blank" rel="noreferrer">
-                      {data.Pubmed_ID}
-                    </a>
+                    {String(data.Pubmed_ID).split(/[;,]/).map((s) => s.trim()).filter(Boolean).map((id, i) => (
+                      <span key={id + i}>
+                        {i > 0 && ", "}
+                        <a href={`https://pubmed.ncbi.nlm.nih.gov/${encodeURIComponent(id)}/`} target="_blank" rel="noreferrer">{id}</a>
+                      </span>
+                    ))}
                   </>
                 )}
               </p>

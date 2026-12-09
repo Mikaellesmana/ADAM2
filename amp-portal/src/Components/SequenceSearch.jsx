@@ -180,7 +180,7 @@ export default function SequenceSearch() {
           </a>
           <p className="ms-eyebrow" data-fade>MMseqs2 · Sequence Search</p>
           <h1 className="ms-title" data-fade>Sequence similarity<br /><em>search & alignment</em></h1>
-          <p className="ms-sub" data-fade>Sequence Search lines up an amino-acid sequence you paste against every peptide in ADAM, using MMseqs2, and lists the most similar ones. Use it to find known antimicrobial peptides related to a new or designed sequence.</p>
+          <p className="ms-sub" data-fade>Sequence Search lines up an amino-acid sequence you paste against every ADAM peptide written in standard amino-acid letters, using MMseqs2, and lists the most similar ones. Use it to find known antimicrobial peptides related to a new or designed sequence.</p>
           <span className="ms-badge" data-fade>Sequence-based · Fast alignment</span>
         </div>
       </section>

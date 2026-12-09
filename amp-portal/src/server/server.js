@@ -100,6 +100,21 @@ console.log(`Data source: ${DATA_SOURCE}`);
 // unchanged — the same case-insensitive approach common.py takes on the Python
 // side. The API shape it produces is deliberately unchanged, so the frontend
 // and every endpoint below carry on reading the same field names.
+// The molecular target (shown as "Molecular target", kept as Binding_Target in
+// the API) is free text copied from DRAMP and DBAASP. Tidy it for display and
+// search without touching the delivered database: a "Not given" placeholder
+// becomes empty, two misspellings of "membrane" are corrected (so a search for
+// "membrane" finds them), and an all-lower-case first word is capitalised so
+// "membrane" and "Membrane" read the same. Mixed-case names such as "pUL84",
+// "mRNA" or "gp41" are left as they are.
+function cleanTarget(value) {
+  if (value === null || value === undefined) return null;
+  let text = String(value).trim();
+  if (!text || /^not given$/i.test(text)) return null;
+  text = text.replace(/\bmembra(?:nc|bc)e\b/gi, (m) => (m[0] === "M" ? "Membrane" : "membrane"));
+  return text.replace(/^[a-z]+\b/, (w) => w[0].toUpperCase() + w.slice(1));
+}
+
 const peptides = rawRows.map(raw => {
   const r = Object.create(null);
   for (const key of Object.keys(raw)) r[key.trim().toLowerCase()] = raw[key];
@@ -135,11 +150,13 @@ const peptides = rawRows.map(raw => {
     Other_Modifications:     r["other_modifications"]   ?? null,
     Stereochemistry:         r["stereochemistry"]       ?? null,
     Cytotoxicity:            r["cytotoxicity"]          ?? null,
-    Binding_Target:          r["binding_target"]        ?? null,
+    Binding_Target:          cleanTarget(r["binding_target"]),
     Pubmed_ID:               r["pubmed_id"]             ?? null,
     Reference:               r["reference"]             ?? null,
     Author:                  r["author"]                ?? null,
     Title:                   r["reference_title"]       ?? null,
+    // PostgreSQL only: [{ pmid, title, authors, reference }], one per paper.
+    Publications:            Array.isArray(r["publications"]) ? r["publications"] : null,
     Validation:              r["validation"]            ?? null,
   };
 });
@@ -180,32 +197,48 @@ app.get("/api/peptides/count", (req, res) => {
 //   modifications and stereochemistry), so those repeats count once. The
 //   PostgreSQL data names each molecule; the Excel fallback has no molecule
 //   ID, so there it counts distinct sequences.
-// - sourceDatabases: distinct databases the records were collected from.
-// - validated: records with experimental evidence.
+// - sourceDatabases: every database name in the records, including the
+//   original sources the old ADAM cites (YADAMP, HIP, AVP, …).
+// - integratedDatabases: the databases ADAM2 merged directly.
+// - validated: records with experimental evidence; validatedPeptides counts
+//   the molecules behind them, so it shares a unit with uniquePeptides.
+// - pubmedPapers: distinct PubMed IDs cited by the records.
+const INTEGRATED_DATABASES = ["dramp", "camp", "dbamp3", "dbaasp", "apd", "adam"];
 const databaseStats = (() => {
   const molecules = new Set();
+  const validatedMolecules = new Set();
   const databases = new Set();
+  const pmids = new Set();
   let validated = 0;
 
   peptides.forEach((p, i) => {
     const molecule = rawRows[i]?.molecule_id;
     const seq = String(p.Sequence ?? "").trim().toUpperCase();
-    if (molecule != null) molecules.add(`m${molecule}`);
-    else if (seq) molecules.add(seq);
+    const key = molecule != null ? `m${molecule}` : seq;
+    if (key) molecules.add(key);
 
     for (const d of String(p.Source_Databases ?? "").split(/[;,]/)) {
       const t = d.trim();
       if (t) databases.add(t.toLowerCase());
     }
+    for (const id of String(p.Pubmed_ID ?? "").split(/[;,\s]+/)) {
+      if (/^\d+$/.test(id)) pmids.add(id);
+    }
     // Excel writes "Experimentally validated", PostgreSQL "Experimental".
-    if (/experiment/i.test(String(p.Validation ?? ""))) validated++;
+    if (/experiment/i.test(String(p.Validation ?? ""))) {
+      validated++;
+      if (key) validatedMolecules.add(key);
+    }
   });
 
   return {
-    peptideRecords:  peptides.length,
-    uniquePeptides:  molecules.size,
-    sourceDatabases: databases.size,
+    peptideRecords:      peptides.length,
+    uniquePeptides:      molecules.size,
+    sourceDatabases:     databases.size,
+    integratedDatabases: INTEGRATED_DATABASES.filter((d) => databases.has(d)).length,
     validated,
+    validatedPeptides:   validatedMolecules.size,
+    pubmedPapers:        pmids.size,
   };
 })();
 
@@ -1093,8 +1126,8 @@ app.post("/api/search/sequence", (req, res) => {
     label: "seq",
     transform: (hits) => hits.map((h) => {
       const entries = entriesForHit(h);
-      // The index names hits like "Chain_A_Human_Ll-37_Structure_2824"; show
-      // the matching ADAM entry's name, or else the index name made readable.
+      // The index names each sequence by its first ADAM ID ("ADAM2_001794");
+      // show the matching entry's name, or else the index name made readable.
       const targetLabel = entries[0]?.name
         || String(h.target ?? "").replace(/_\d+$/, "").replace(/_/g, " ");
       return { ...h, entries, targetLabel, queryLabel: queryHeaders.get(h.query) || h.query };
@@ -1102,11 +1135,11 @@ app.post("/api/search/sequence", (req, res) => {
   });
 });
 
-// The MMseqs2 index was built from an older export, so the number at the end
-// of a hit's name ("Magainin_2-GGS_20709") is not today's ADAM number. Hits
-// are matched to current entries by their exact sequence instead; when one
-// sequence is stored under several entries, the one whose name appears in
-// the hit name is listed first.
+// The MMseqs2 index (deploy/rebuild_sequence_index.ps1) holds one record per
+// distinct sequence, named by the first ADAM ID that has it. Hits are matched
+// to entries by their exact sequence, so every entry sharing a sequence is
+// listed, and an index older than the database still resolves to current IDs;
+// an entry whose name appears in the hit name is listed first.
 let entriesBySequence = null;
 function entriesForHit(hit) {
   if (!entriesBySequence) {

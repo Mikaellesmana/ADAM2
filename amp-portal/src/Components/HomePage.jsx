@@ -5,11 +5,14 @@ import { API_BASE } from "../api";
 // Headline figures, counted live by the server (/api/stats). Records and
 // unique peptides differ because the same peptide is often reported by more
 // than one database or paper; the note under each figure says so.
+// Every figure counts peptides (or sources of them), so no two numbers on the
+// strip measure the same thing twice. Source entries appear only in a note.
 const STAT_FIELDS = [
-  { key: "peptideRecords",  label: "Peptide Records",          note: "one per source entry" },
-  { key: "uniquePeptides",  label: "Unique Peptides",          note: "repeats across sources counted once" },
-  { key: "sourceDatabases", label: "Source Databases",         note: "public AMP collections merged" },
-  { key: "validated",       label: "Experimentally Validated", note: "records with lab evidence" },
+  { key: "uniquePeptides",      label: "Antimicrobial Peptides",
+    note: (s) => `from ${s.peptideRecords.toLocaleString()} source entries, duplicates merged` },
+  { key: "validatedPeptides",   label: "Experimentally Validated", note: () => "peptides tested in the lab" },
+  { key: "integratedDatabases", label: "Integrated Databases",     note: () => "DRAMP · CAMP · dbAMP · DBAASP · APD · ADAM" },
+  { key: "pubmedPapers",        label: "PubMed Papers",            note: () => "cited as evidence" },
 ];
 
 const features = [
@@ -49,8 +52,8 @@ const features = [
     cta: "Predict",
   },
   {
-    title: "User Guide",
-    desc: "Tutorials and documentation for using ADAM tools effectively",
+    title: "Help",
+    desc: "How to use each tool, database statistics and contact details",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="28" height="28">
         <path d="M4 19.5A2.5 2.5 0 016.5 17H20" strokeLinecap="round" />
@@ -77,8 +80,9 @@ const related = [
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
+  { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；序列搜尋改用目前資料庫重建（由 26,788 條增至 55,761 條序列）；修正多處與實際功能不符的說明文字。" },
   { date: "Dec 2026", title: "網站內容更新", body: "首頁統計改為肽段記錄、不重複肽段、來源資料庫與實驗驗證筆數；AI 助理命名為「八八」；胜肽頁的活性以圖示呈現；搜尋頁加上簡介，範例改用 LL-37、Magainin 2 等知名抗菌肽；結構搜尋結果顯示檔名與叢集全名；叢集網絡圖的線條粗細依相似度呈現；相關資料庫加上圖示並更新連結（dbAMP 官網已恢復）。" },
-  { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、合併 903 筆重複文獻、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
+  { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、文獻由 7,080 篇整併為 6,178 篇、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
   { date: "Dec 2026", title: "更新相關資料庫連結", body: "CAMP 與 DRAMP 改用官方新網址，dbAMP 改連到 dbAMP 3.0 官網。" },
   { date: "Oct 2026", title: "新增資料下載頁面", body: "可直接下載完整資料集（CSV）與所有序列（FASTA），檔案由目前的資料庫即時產生，筆數隨資料庫更新。" },
   { date: "Oct 2026", title: "新版 ADAM2 標誌", body: "全站更換為 ADAM2 標誌，並沿用原標誌的深紅色調；在桌機與手機上皆可清楚顯示。" },
@@ -490,8 +494,9 @@ export default function HomePage() {
             Structure, function &amp; activity of <em>antimicrobial peptides</em>
           </h1>
           <p className="hero-sub">
-            A curated resource providing comprehensive annotations for experimentally
-            characterised AMPs, with integrated prediction and clustering tools.
+            Antimicrobial peptides from six public databases, merged into one curated
+            dataset with structure, activity and literature annotations, plus prediction
+            and clustering tools.
           </p>
           <div className="hero-actions">
             <a href="/search" className="btn-primary">Search AMP</a>
@@ -509,7 +514,7 @@ export default function HomePage() {
                 {stats ? stats[s.key].toLocaleString() : "—"}
               </span>
               <span className="stat-label">{s.label}</span>
-              <span className="stat-note">{s.note}</span>
+              <span className="stat-note">{stats ? s.note(stats) : " "}</span>
             </div>
           ))}
         </div>
@@ -575,8 +580,9 @@ export default function HomePage() {
               <div className="about-body">
                 <p>
                   <strong>ADAM is a curated database of antimicrobial peptides (AMPs)</strong> collected
-                  from published literature and public repositories. Each entry is manually reviewed
-                  and annotated with structural and functional data.
+                  from published literature and public repositories. Entries from six source databases
+                  are merged into one dataset, checked for duplicates and errors, and annotated with
+                  structural and functional data.
                 </p>
                 <p>
                   AMPs are small, naturally occurring or synthetic peptides that exhibit broad-spectrum
@@ -597,11 +603,11 @@ export default function HomePage() {
               <ul className="quick-links">
                 <li><a href="/search">Search by peptide name or ID</a></li>
                 <li><a href="/search/sequence">Search by amino acid sequence</a></li>
-                <li><a href="/search">Browse by activity class</a></li>
-                <li><a href="/cluster">View sequence similarity clusters</a></li>
+                <li><a href="/search">Search by activity</a></li>
+                <li><a href="/cluster">Browse structural fold clusters</a></li>
                 <li><a href="/prediction">Run activity prediction</a></li>
                 <li><a href="/download">Download full dataset</a></li>
-                <li><a href="/guide">Read tutorials &amp; documentation</a></li>
+                <li><a href="/guide">Read the help page</a></li>
               </ul>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import useRevealOnScroll from "../useRevealOnScroll";
 import DatabaseStats from "./DatabaseStats";
 import { API_BASE } from "../api";
@@ -8,7 +8,7 @@ const guideSteps = [
     number: "01",
     title: "Search AMP",
     href: "/search",
-    desc: "Navigate to the Search page to find antimicrobial peptides by ID, sequence, physicochemical properties, or biological activity. Use advanced filters to refine results.",
+    desc: "Navigate to the Search page to find antimicrobial peptides by name, ID, sequence, length, source organism, activity, structure or literature. Combine filters to narrow the results.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="26" height="26">
         <circle cx="11" cy="11" r="7" /><path d="M21 21l-4.35-4.35" strokeLinecap="round" />
@@ -19,7 +19,7 @@ const guideSteps = [
     number: "02",
     title: "Browse Clustering",
     href: "/cluster",
-    desc: "Access clustering results to view peptide grouping based on sequence similarity and functional properties. Explore dendrograms and similarity matrices.",
+    desc: "Browse 136 structural fold clusters. Each shows its representative 3D structure, CATH, SCOP and Pfam classification, a sequence similarity network, and the ADAM peptides that share its structures.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="26" height="26">
         <circle cx="6" cy="12" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="18" cy="18" r="2" />
@@ -41,6 +41,11 @@ const guideSteps = [
   },
 ];
 
+const teachingAssistants = [
+  { id: "11357033", name: "張艾可", email: "11357033@mail.ntou.edu.tw" },
+  { id: "11457076", name: "蕭鍇安", email: "11457076@mail.ntou.edu.tw" },
+];
+
 const teamMembers = [
   { id: "01257176", name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
   { id: "01257174", name: "林偉翔", email: "sjjsjsjjjsjj@gmail.com" },
@@ -53,6 +58,16 @@ export default function Guide() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("");
   const [errorText, setErrorText] = useState("");
+
+  // The footer's Contact link opens /guide#contact; the router does not
+  // scroll to a hash on its own. The statistics above the contact section
+  // load afterwards and push it down, so scroll again once they settle.
+  useEffect(() => {
+    if (window.location.hash !== "#contact") return undefined;
+    const go = () => document.getElementById("contact")?.scrollIntoView({ block: "start" });
+    const timers = [50, 600, 1500].map((ms) => setTimeout(go, ms));
+    return () => timers.forEach(clearTimeout);
+  }, []);
   const [submitting, setSubmitting] = useState(false);
 
   useRevealOnScroll(0.08);
@@ -457,7 +472,7 @@ export default function Guide() {
         <DatabaseStats />
 
         {/* ── Contact & Feedback ── */}
-        <section className="guide-section contact-section">
+        <section className="guide-section contact-section" id="contact">
           <div className="guide-section-inner">
             <p className="section-label" data-fade>Get in touch</p>
             <h2 className="section-title" data-fade>Contact &amp; Feedback</h2>
@@ -473,6 +488,24 @@ export default function Guide() {
                   <p className="info-card-email">
                     <a href="mailto:kchang@ntou.edu.tw">kchang@ntou.edu.tw</a>
                   </p>
+                </div>
+
+                <div className="info-card">
+                  <p className="info-card-label">Teaching Assistants</p>
+                  <ul className="team-list">
+                    {teachingAssistants.map((m, i) => (
+                      <li key={m.id} className="team-item">
+                        <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
+                        <div className="team-person">
+                          <span className="team-name">
+                            {m.name}
+                            <span className="team-id">{m.id}</span>
+                          </span>
+                          <a className="team-email" href={`mailto:${m.email}`}>{m.email}</a>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
                 <div className="info-card">

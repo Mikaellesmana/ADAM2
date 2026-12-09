@@ -99,7 +99,7 @@ export default function ResearchResults() {
     `}</style>
     <div className="research-kicker">ADAM · Data Explorer</div>
     <h1>Research Results</h1>
-    <p className="research-intro">Explore predicted protein structures, model confidence, feature plots, and sequence level analysis. Results are read from the project archives as needed; the large source ZIP files stay intact.</p>
+    <p className="research-intro">Explore this project's predicted protein structures (ESMFold and AlphaFold), their model confidence, feature plots and sequence-level analysis.</p>
     <div className="research-tabs" role="tablist" aria-label="Result collections">
       {[ ["esmfold","ESMFold"],["alphafold","AlphaFold"],["sequence","Sequence analysis"] ].map(([id,label]) => <button key={id} role="tab" aria-selected={tab===id} className={`research-tab${tab===id?" active":""}`} onClick={()=>changeTab(id)}>{label}</button>)}
     </div>
