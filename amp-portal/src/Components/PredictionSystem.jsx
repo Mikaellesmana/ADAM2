@@ -178,6 +178,9 @@ export default function PredictionSystem() {
           font-weight: 400;
           letter-spacing: 0.06em;
           flex-shrink: 0;
+          /* "ESM-C FLM" wraps onto two lines in the 48px box; centre both. */
+          text-align: center;
+          line-height: 1.3;
         }
         .pred-card-badge {
           font-size: 10px;
