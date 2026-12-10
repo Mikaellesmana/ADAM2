@@ -112,21 +112,39 @@ function describe() {
   return `PostgreSQL ${process.env.PGDATABASE || "adam2"} @ ${process.env.PGHOST || "localhost"}:${process.env.PGPORT || 5432}`;
 }
 
-async function fetchRows() {
+// The measured values the curation pulled out of the free text in source_texts:
+// one row per measurement, ordered so a peptide page can list them as they come.
+// raw_text is the sentence each value was read from and is shown next to it, so
+// a reader can check the number against the source without leaving the page.
+// `target_virus` and the anticancer `activity_type` are the standardised columns
+// added in the v4 database; `value_flag` marks a value the curation could not
+// settle (an implausible unit, a duplicate, a contradiction in the source).
+const ACTIVITY_SQL = `
+SELECT adam_id, bioactivity_id, source_field, assay_metric, activity_type,
+       target, target_virus, operator, value, value_max, value_error,
+       unit, test_conc, test_conc_unit, raw_text, value_flag
+FROM bioactivities
+ORDER BY adam_id, activity_type, assay_metric, value NULLS LAST, bioactivity_id`;
+
+async function query(sql) {
   const client = new Client({ ...connectionConfig(), connectionTimeoutMillis: 8000 });
   await client.connect();
   try {
-    const { rows } = await client.query(SQL);
+    const { rows } = await client.query(sql);
     return rows;
   } finally {
     await client.end();
   }
 }
 
+const fetchRows = () => query(SQL);
+const fetchActivities = () => query(ACTIVITY_SQL);
+
 if (require.main === module) {
-  fetchRows()
+  const job = process.argv.includes("--activities") ? fetchActivities : fetchRows;
+  job()
     .then((rows) => process.stdout.write(JSON.stringify(rows)))
     .catch((e) => { process.stderr.write(String(e.message || e)); process.exit(1); });
 }
 
-module.exports = { fetchRows, describe, SQL };
+module.exports = { fetchRows, fetchActivities, describe, SQL, ACTIVITY_SQL };
