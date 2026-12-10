@@ -84,6 +84,7 @@ const related = [
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
+  { date: "Dec 2026", title: "資料庫修正（v5）", body: "逐筆對照各來源資料庫的原始下載檔，修正合併時留下的問題：139 個把不同化合物（D 型位置、兩端修飾不同）併在一起的分子已依來源拆開，D／L 型依 DRAMP、CAMP 原始序列重算；活性數據的實驗對象（菌株、病毒、紅血球物種）依原文位置重新核對並更正錯位；補回 DRAMP 有寫但原本缺漏的活性原文；16 筆完全重複的記錄合併，舊編號會自動轉到保留的記錄。數值本身沒有更動。" },
   { date: "Dec 2026", title: "資料庫修正（v4）", body: "依外部審閱意見修正 ADAM2 資料庫：環狀／線狀的判定改為「只有主鏈頭尾相接才算 Cyclic」，雙硫鍵不再算環狀（Cyclic 由 1,385 個分子修正為 812 個，cyclotide、θ-defensin 等補標回來）；抗腫瘤數據從細胞毒性分出為獨立類別；抗病毒數據加上標準化病毒名；溶血實驗對象補回物種；合成來源的寫法與部分拼字統一。肽段與記錄筆數不變。" },
   { date: "Dec 2026", title: "AI 助理改名與活性圖示", body: "AI 助理由「八八」改名為「Pepi」；搜尋結果的活性改以圖示呈現，滑鼠移到圖示上即顯示活性名稱；說明頁移除學號；預測系統頁 ESM-C FLM 標示置中；相關資料庫圖片重新製作，統一外框與大小並提高解析度；說明頁的資料庫統計加入 UpSet 圖，顯示每個胜肽由哪些來源資料庫收錄。" },
   { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；序列搜尋改用目前資料庫重建（由 26,788 條增至 55,761 條序列）；修正多處與實際功能不符的說明文字。" },

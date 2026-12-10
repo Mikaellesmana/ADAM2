@@ -1,4 +1,4 @@
-// Reads the ADAM2 PostgreSQL database (ADAM2_08_final/schema.sql: molecules,
+// Reads the ADAM2 PostgreSQL database (ADAM2_09_final/schema.sql: molecules,
 // peptide_records, source_texts, bioactivities, publications,
 // record_publications) and returns one row per peptide record, with the same
 // lower-case column names as ADAM2_database_57385.xlsx. server.js maps those
