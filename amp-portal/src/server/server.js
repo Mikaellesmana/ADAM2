@@ -63,7 +63,7 @@ if (fs.existsSync(clusterDetailPath)) {
 }
 
 /* ===========================
-   Load peptide database: PostgreSQL (ADAM2, 08_final) or Excel
+   Load peptide database: PostgreSQL (ADAM2, 09_final) or Excel
 =========================== */
 // DATA_SOURCE=postgres in .env reads the ADAM2 PostgreSQL database through
 // pg_source.js, which returns rows with the Excel file's column names. If the

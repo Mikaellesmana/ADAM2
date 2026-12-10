@@ -65,7 +65,7 @@ echo [4/5] Importing data (import.sql), this takes about 10-30 seconds ...
 "%PSQL%" -d %DBNAME% -v ON_ERROR_STOP=1 -q -f import.sql >nul || goto fail
 
 echo [5/5] Checking row counts ...
-"%PSQL%" -d %DBNAME% -P pager=off -c "SELECT t.table_name, t.rows, t.expected, CASE WHEN t.rows = t.expected THEN 'OK' ELSE 'MISMATCH' END AS status FROM (SELECT 'molecules' AS table_name, (SELECT count(*) FROM molecules) AS rows, 56643 AS expected UNION ALL SELECT 'peptide_records', (SELECT count(*) FROM peptide_records), 57472 UNION ALL SELECT 'bioactivities', (SELECT count(*) FROM bioactivities), 85457 UNION ALL SELECT 'source_texts', (SELECT count(*) FROM source_texts), 21573 UNION ALL SELECT 'publications', (SELECT count(*) FROM publications), 6178 UNION ALL SELECT 'record_publications', (SELECT count(*) FROM record_publications), 32270) t"
+"%PSQL%" -d %DBNAME% -P pager=off -c "SELECT t.table_name, t.rows, t.expected, CASE WHEN t.rows = t.expected THEN 'OK' ELSE 'MISMATCH' END AS status FROM (SELECT 'molecules' AS table_name, (SELECT count(*) FROM molecules) AS rows, 56751 AS expected UNION ALL SELECT 'peptide_records', (SELECT count(*) FROM peptide_records), 57456 UNION ALL SELECT 'bioactivities', (SELECT count(*) FROM bioactivities), 86791 UNION ALL SELECT 'source_texts', (SELECT count(*) FROM source_texts), 21785 UNION ALL SELECT 'publications', (SELECT count(*) FROM publications), 6178 UNION ALL SELECT 'record_publications', (SELECT count(*) FROM record_publications), 32263) t"
 echo.
 echo Done!
 echo In pgAdmin: right-click "Databases" ^> Refresh, then open "%DBNAME%".

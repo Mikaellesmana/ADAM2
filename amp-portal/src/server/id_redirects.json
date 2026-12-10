@@ -1,5 +1,5 @@
 {
-  "_note": "ADAM IDs removed in the delivered database (exact duplicates) -> the record each was merged into. From ADAM2_08_final/修復紀錄/已刪除記錄_對應.csv.",
+  "_note": "ADAM IDs removed in the delivered database (exact duplicates) -> the record each was merged into. From ADAM2_09_final/修復紀錄/已刪除記錄_對應.csv.",
   "redirects": {
     "11225": 10993,
     "11226": 10993,
@@ -9,6 +9,22 @@
     "44625": 44621,
     "44626": 44622,
     "44627": 44623,
-    "44638": 44624
+    "44638": 44624,
+    "2332": 609,
+    "3475": 2314,
+    "3673": 2323,
+    "3629": 2389,
+    "3557": 2396,
+    "4022": 2397,
+    "3392": 2402,
+    "3389": 2403,
+    "3961": 2407,
+    "3674": 2408,
+    "3586": 2560,
+    "3967": 3645,
+    "9629": 9522,
+    "9614": 9523,
+    "9643": 9577,
+    "11399": 11398
   }
 }

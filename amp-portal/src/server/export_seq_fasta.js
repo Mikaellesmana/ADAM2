@@ -30,9 +30,14 @@ if (!outFile) {
     GROUP BY 1 ORDER BY 2`);
   await client.end();
 
+  // DRAMP writes some non-standard residues as a circled X; index them as the
+  // standard unknown residue X so those peptides can still be found.
+  const seen = new Set();
   const records = rows
+    .map(({ seq, id }) => ({ seq: seq.replace(/Ⓧ/g, "X"), id }))
     .filter(({ seq }) => /^[A-Z]+$/.test(seq))
+    .filter(({ seq }) => !seen.has(seq) && seen.add(seq))
     .map(({ seq, id }) => `>ADAM2_${String(id).padStart(6, "0")}\n${seq}`);
   fs.writeFileSync(outFile, records.join("\n") + "\n");
-  console.log(`${rows.length} distinct sequences, ${records.length} written, ${rows.length - records.length} skipped (not plain letters)`);
+  console.log(`${rows.length} distinct sequences, ${records.length} written, ${rows.length - records.length} skipped (not plain letters, or the same sequence after Ⓧ → X)`);
 })().catch((e) => { console.error(e.message || e); process.exit(1); });
