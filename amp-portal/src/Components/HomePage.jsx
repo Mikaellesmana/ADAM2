@@ -66,9 +66,10 @@ const features = [
 ];
 
 // Checked 7 Dec 2026. dbAMP 3.0 is online again at ycclab.cuhk.edu.cn/dbAMP/.
-// CAMP moved to camp.bicnirrh.res.in (CAMPR4). DRAMP's https address does not
-// answer, its http one does. Each card shows the database's illustrated logo
-// (public/dblogos). They are rebuilt from the PNGs in public/ so all five share
+// CAMP moved to camp.bicnirrh.res.in (CAMPR4). DRAMP's site cannot be reached,
+// so its card links to the DRAMP 3.0 paper on PubMed instead. Each card shows
+// the database's illustrated logo (public/dblogos). They are rebuilt from the
+// PNGs in public/ so all five share
 // one 3:2 rounded-oval outline at 600x400 (3x the size shown): each picture is
 // trimmed, fitted with its title whole, and the space it leaves inside the
 // outline filled with a blurred copy of its own colours, which also hides the
@@ -78,7 +79,7 @@ const related = [
   { name: "DBAASP", desc: "Database of Antimicrobial Activity and Structure of Peptides", url: "https://dbaasp.org/" },
   { name: "CAMP",   desc: "Collection of Antimicrobial Peptides (CAMPR4)",    url: "https://camp.bicnirrh.res.in/" },
   { name: "APD",    desc: "Antimicrobial Peptide Database (APD3, UNMC)",      url: "https://aps.unmc.edu/" },
-  { name: "DRAMP",  desc: "Data Repository of Antimicrobial Peptides",        url: "http://dramp.cpu-bioinfor.org/" },
+  { name: "DRAMP",  desc: "Data Repository of Antimicrobial Peptides",        url: "https://pubmed.ncbi.nlm.nih.gov/34390348/" },
 ];
 
 // Newest first. Older entries are left as written: they describe the site as it
