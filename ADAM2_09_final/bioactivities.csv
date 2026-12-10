@@ -2,10 +2,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 1,1,assay_information,MIC,antimicrobial,Staphylococcus aureus (ATCC Strains),=,15.1,,,µM,,,[ATCC Strains]: S. aureus (MIC=15.1 µM),,
 2,1,assay_information,MIC,antimicrobial,Escherichia coli (ATCC Strains),=,60.4,,,µM,,,Escherichia coli (MIC=60.4 µM),,
 3,1,assay_information,MIC,antimicrobial,Klebsiella pneumoniae (ATCC Strains),=,60.4,,,µM,,,Klebsiella pneumoniae (MIC=60.4 µM),,
-4,1,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa (ATCC Strains),=,60.4,,,µM,,,Pseudomonas aeruginosa (MIC=60.4 µM),possible_duplicate,
+4,1,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa (ATCC Strains),=,60.4,,,µM,,,Pseudomonas aeruginosa (MIC=60.4 µM),,
 5,1,assay_information,MIC,antimicrobial,Staphylococcus aureus (Wild Type),=,7.6,,,µM,,,[Wild Type]: S. aureus (MIC=7.6 µM),,
 6,1,assay_information,MIC,antimicrobial,S. agalactiae (Wild Type),=,1.9,,,µM,,,S. agalactiae (MIC=1.9 µM),,
-7,1,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa (Wild Type) (ATCC Strains),=,60.4,,,µM,,,Pseudomonas aeruginosa (MIC=60.4 µM),possible_duplicate,
+7,1,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa (Wild Type) (ATCC Strains),=,60.4,,,µM,,,Pseudomonas aeruginosa (MIC=60.4 µM),,
 8,1,assay_information,MIC,antimicrobial,A. calcoaceticus (Wild Type),=,3.7,,,µM,,,A. calcoaceticus (MIC=3.7 µM),,
 9,1,assay_information,MIC,antimicrobial,Candida albicans (Wild Type),=,15.1,,,µM,,,Fungi: Candida albicans (MIC=15.1 µM),,
 10,2,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,7.9,,,µM,,,"Staphylococcus aureus (MIC=7.9 µM), Enteroc",,
@@ -100,15 +100,15 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 99,16,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,1,2,,µM,,,Staphylococcus aureus (MIC=1-2 µM); Escheri,,
 100,16,assay_information,MIC,antimicrobial,Escherichia coli,=,2,4,,µM,,,Staphylococcus aureus (MIC=1-2 µM); Escherichia coli (MIC=2-4 µM),,
 101,17,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,2,,,µM,,,Staphylococcus aureus (MIC = 2 µM/MBC= 4 µM,,
-102,17,assay_information,MBC,antimicrobial,Staphylococcus aureus,=,4,,,µM,,,"Staphylococcus aureus (MIC = 2 µM/MBC= 4 µM), Staphyl",possible_duplicate,
+102,17,assay_information,MBC,antimicrobial,Staphylococcus aureus,=,4,,,µM,,,"Staphylococcus aureus (MIC = 2 µM/MBC= 4 µM), Staphyl",,
 103,17,assay_information,MIC,antimicrobial,Staphylococcus aureus MRSA,=,4,,,µM,,,"aureus (MIC = 2 µM/MBC= 4 µM), Staphylococcus aureus (MRSA)(MIC = 4 µM/MBC = 4µM",,
-104,17,assay_information,MBC,antimicrobial,Staphylococcus aureus MRSA,=,4,,,µM,,,"= 2 µM/MBC= 4 µM), Staphylococcus aureus (MRSA)(MIC = 4 µM/MBC = 4µM); Gram-ne",possible_duplicate,
+104,17,assay_information,MBC,antimicrobial,Staphylococcus aureus MRSA,=,4,,,µM,,,"= 2 µM/MBC= 4 µM), Staphylococcus aureus (MRSA)(MIC = 4 µM/MBC = 4µM); Gram-ne",,
 105,17,assay_information,MIC,antimicrobial,Escherichia coli,=,8,,,µM,,,RSA)(MIC = 4 µM/MBC = 4µM); Gram-negative: Escherichia coli(MIC = 8 µM/MBC = 8 µ,,
-106,17,assay_information,MBC,antimicrobial,Escherichia coli,=,8,,,µM,,,"4 µM/MBC = 4µM); Gram-negative: Escherichia coli(MIC = 8 µM/MBC = 8 µM), Pseudom",possible_duplicate,
+106,17,assay_information,MBC,antimicrobial,Escherichia coli,=,8,,,µM,,,"4 µM/MBC = 4µM); Gram-negative: Escherichia coli(MIC = 8 µM/MBC = 8 µM), Pseudom",,
 107,17,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,=,32,,,µM,,,"erichia coli(MIC = 8 µM/MBC = 8 µM), Pseudomonas aeruginosa(MIC = 32 µM/MBC = 32µ",,
 108,17,assay_information,MBC,antimicrobial,Pseudomonas aeruginosa,=,32,,,µM,,,"(MIC = 8 µM/MBC = 8 µM), Pseudomonas aeruginosa(MIC = 32 µM/MBC = 32µM); Candida",,
 109,17,assay_information,MIC,antimicrobial,Candida albicans,=,4,,,µM,,,omonas aeruginosa(MIC = 32 µM/MBC = 32µM); Candida albicans(MIC = 4 µM/MBC = 8µM,,
-110,17,assay_information,MBC,antimicrobial,Candida albicans,=,8,,,µM,,,ginosa(MIC = 32 µM/MBC = 32µM); Candida albicans(MIC = 4 µM/MBC = 8µM）,possible_duplicate,
+110,17,assay_information,MBC,antimicrobial,Candida albicans,=,8,,,µM,,,ginosa(MIC = 32 µM/MBC = 32µM); Candida albicans(MIC = 4 µM/MBC = 8µM）,,
 111,18,assay_information,MIC,antimicrobial,Escherichia coli CVCC 245,=,4.2,,0.35,µg/mL,,,1.4 µM); Gram-negative bacterium:Escherichia coli CVCC 245 (MIC=4.2 ± 0.35µg/mL); Staphyl,,
 112,18,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 25923,=,198,,10.1,µg/mL,,,"45 (MIC=4.2 ± 0.35µg/mL); Staphylococcus aureus ATCC 25923 (MIC=198 ± 10.1µg/mL),L. mono.",,
 113,18,assay_information,MIC,antimicrobial,L. mono. CVCC 1599,=,64.5,,3.2,µg/mL,,,"aureus ATCC 25923 (MIC=198 ± 10.1µg/mL),L. mono. CVCC 1599 (MIC=64.5 ± 3.20µg/mL)",,
@@ -676,9 +676,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 677,95,assay_information,IC50,antiviral,SARS-CoV-2:inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,=,0.98,,,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50=0.98 µM); SARS-Co,,SARS-CoV-2
 678,95,assay_information,IC50,antiviral,ihibition of cell-cell fusion in Huh-7 cells,=,0.52,,0.11,µM,,,"µM); SARS-CoV:ihibition of cell-cell fusion in Huh-7 cells(IC50=0.52±0.11	µM),inhibiti",,SARS-CoV
 679,95,assay_information,IC50,antiviral,SARS-CoV:inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,=,2.81,,,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50=2.81	µM); MERS-Co,,SARS-CoV
-680,95,assay_information,IC50,antiviral,MERS-CoV:ihibition of cell-cell fusion in Huh-7 cells,>,5,,,µM,,,µM); MERS-CoV:ihibition of cell-cell fusion in Huh-7 cells(IC50>5 µM); HCoV-OC,possible_duplicate,MERS-CoV
+680,95,assay_information,IC50,antiviral,MERS-CoV:ihibition of cell-cell fusion in Huh-7 cells,>,5,,,µM,,,µM); MERS-CoV:ihibition of cell-cell fusion in Huh-7 cells(IC50>5 µM); HCoV-OC,,MERS-CoV
 681,95,assay_information,IC50,antiviral,HCoV-OC43:ihibition of cell-cell fusion in Huh-7 cells,>,5,,,µM,,,µM); HCoV-OC43:ihibition of cell-cell fusion in Huh-7 cells(IC50>5 µM); HCoV-22,,HCoV-OC43
-682,95,assay_information,IC50,antiviral,HCoV-229E:ihibition of cell-cell fusion in Huh-7 cells,>,5,,,µM,,,µM); HCoV-229E:ihibition of cell-cell fusion in Huh-7 cells(IC50>5 µM); HCoV-NL,possible_duplicate,HCoV-229E
+682,95,assay_information,IC50,antiviral,HCoV-229E:ihibition of cell-cell fusion in Huh-7 cells,>,5,,,µM,,,µM); HCoV-229E:ihibition of cell-cell fusion in Huh-7 cells(IC50>5 µM); HCoV-NL,,HCoV-229E
 683,95,assay_information,IC50,antiviral,HCoV-NL63:ihibition of cell-cell fusion in Huh-7 cells,>,5,,,µM,,,µM); HCoV-NL63:ihibition of cell-cell fusion in Huh-7 cells(IC50>5 µM); CoV-WIV,,HCoV-NL63
 684,95,assay_information,IC50,antiviral,CoV-WIV1:ihibition of cell-cell fusion in 293T/ACE2 cells,=,2.73,,,µM,,,; CoV-WIV1:ihibition of cell-cell fusion in 293T/ACE2 cells(IC50=2.73 µM); CoV-Rs3,,SARS-CoV
 685,95,assay_information,IC50,antiviral,CoV-Rs3367:ihibition of cell-cell fusion in 293T/ACE2 cells,=,3.05,,,µM,,,CoV-Rs3367:ihibition of cell-cell fusion in 293T/ACE2 cells(IC50=3.05 µM),,SARS-CoV
@@ -724,29 +724,29 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 726,101,assay_information,MIC,antimicrobial,Aspergillus fumigatus Af 293,=,20.7,,,µM,,,"IC = 23.4 µM, MFC = 58.5 µM), Aspergillus fumigatus Af 293 (MIC = 20.7 µM, MFC = 41",,
 727,101,assay_information,MFC,antimicrobial,Aspergillus fumigatus Af 293,=,41.4,,,µM,,,"FC = 58.5 µM), Aspergillus fumigatus Af 293 (MIC = 20.7 µM, MFC = 41.4 µM)",,
 728,102,assay_information,MIC,antimicrobial,Micrococcus luteus,=,0.4,,,µM,,,Micrococcus luteus (MIC=0.4 µM)&(MBC=1.5,,
-729,102,assay_information,MBC,antimicrobial,Micrococcus luteus,=,1.5,,,µM,,,"Micrococcus luteus (MIC=0.4 µM)&(MBC=1.5 µM), Bacillu",possible_duplicate,
+729,102,assay_information,MBC,antimicrobial,Micrococcus luteus,=,1.5,,,µM,,,"Micrococcus luteus (MIC=0.4 µM)&(MBC=1.5 µM), Bacillu",,
 730,102,assay_information,MIC,antimicrobial,Bacillus megaterium,=,0.8,,,µM,,,"ccus luteus (MIC=0.4 µM)&(MBC=1.5 µM), Bacillus megaterium (MIC=0.8 µM)&(MBC=1.5",,
-731,102,assay_information,MBC,antimicrobial,Bacillus megaterium,=,1.5,,,µM,,,"MIC=0.4 µM)&(MBC=1.5 µM), Bacillus megaterium (MIC=0.8 µM)&(MBC=1.5 µM), Staphyl",possible_duplicate,
+731,102,assay_information,MBC,antimicrobial,Bacillus megaterium,=,1.5,,,µM,,,"MIC=0.4 µM)&(MBC=1.5 µM), Bacillus megaterium (MIC=0.8 µM)&(MBC=1.5 µM), Staphyl",,
 732,102,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,0.6,,,µM,,,"egaterium (MIC=0.8 µM)&(MBC=1.5 µM), Staphylococcus aureus (MIC=0.6 µM)&(MBC=1.2",,
-733,102,assay_information,MBC,antimicrobial,Staphylococcus aureus,=,1.2,,,µM,,,"C=0.8 µM)&(MBC=1.5 µM), Staphylococcus aureus (MIC=0.6 µM)&(MBC=1.2 µM), Staphyl",possible_duplicate,
+733,102,assay_information,MBC,antimicrobial,Staphylococcus aureus,=,1.2,,,µM,,,"C=0.8 µM)&(MBC=1.5 µM), Staphylococcus aureus (MIC=0.6 µM)&(MBC=1.2 µM), Staphyl",,
 734,102,assay_information,MIC,antimicrobial,Staphylococcus epidermidis,=,3.1,,,µM,,,"reus (MIC=0.6 µM)&(MBC=1.2 µM), Staphylococcus epidermidis (MIC=3.1 µM)&(MBC=6.2",,
 735,102,assay_information,MBC,antimicrobial,Staphylococcus epidermidis,=,6.2,,,µM,,,"µM)&(MBC=1.2 µM), Staphylococcus epidermidis (MIC=3.1 µM)&(MBC=6.2 µM), Enteroc",,
 736,102,assay_information,MIC,antimicrobial,Enterococcus fecalis,=,0.6,,,µM,,,"pidermidis (MIC=3.1 µM)&(MBC=6.2 µM), Enterococcus fecalis (MIC=0.6 µM)&(MBC=1.2",,
-737,102,assay_information,MBC,antimicrobial,Enterococcus fecalis,=,1.2,,,µM,,,"IC=3.1 µM)&(MBC=6.2 µM), Enterococcus fecalis (MIC=0.6 µM)&(MBC=1.2 µM), Aerococ",possible_duplicate,
+737,102,assay_information,MBC,antimicrobial,Enterococcus fecalis,=,1.2,,,µM,,,"IC=3.1 µM)&(MBC=6.2 µM), Enterococcus fecalis (MIC=0.6 µM)&(MBC=1.2 µM), Aerococ",,
 738,102,assay_information,MIC,antimicrobial,Aerococcus viridans,=,0.4,,,µM,,,"cus fecalis (MIC=0.6 µM)&(MBC=1.2 µM), Aerococcus viridans (MIC=0.4 µM)&(MBC=1.5",,
-739,102,assay_information,MBC,antimicrobial,Aerococcus viridans,=,1.5,,,µM,,,"MIC=0.6 µM)&(MBC=1.2 µM), Aerococcus viridans (MIC=0.4 µM)&(MBC=1.5 µM); Escheri",possible_duplicate,
+739,102,assay_information,MBC,antimicrobial,Aerococcus viridans,=,1.5,,,µM,,,"MIC=0.6 µM)&(MBC=1.2 µM), Aerococcus viridans (MIC=0.4 µM)&(MBC=1.5 µM); Escheri",,
 740,102,assay_information,MIC,antimicrobial,Escherichia coli D31,=,1.2,,,µM,,,s viridans (MIC=0.4 µM)&(MBC=1.5 µM); Escherichia coli D31 (MIC=1.2 µM)&(MBC=1.2,,
-741,102,assay_information,MBC,antimicrobial,Escherichia coli D31,=,1.2,,,µM,,,"IC=0.4 µM)&(MBC=1.5 µM); Escherichia coli D31 (MIC=1.2 µM)&(MBC=1.2 µM), Escheri",possible_duplicate,
+741,102,assay_information,MBC,antimicrobial,Escherichia coli D31,=,1.2,,,µM,,,"IC=0.4 µM)&(MBC=1.5 µM); Escherichia coli D31 (MIC=1.2 µM)&(MBC=1.2 µM), Escheri",,
 742,102,assay_information,MIC,antimicrobial,Escherichia coli 363,=,1.2,,,µM,,,"a coli D31 (MIC=1.2 µM)&(MBC=1.2 µM), Escherichia coli 363 (MIC=1.2 µM)&(MBC=1.2",,
-743,102,assay_information,MBC,antimicrobial,Escherichia coli 363,=,1.2,,,µM,,,"IC=1.2 µM)&(MBC=1.2 µM), Escherichia coli 363 (MIC=1.2 µM)&(MBC=1.2 µM), Salmone",possible_duplicate,
+743,102,assay_information,MBC,antimicrobial,Escherichia coli 363,=,1.2,,,µM,,,"IC=1.2 µM)&(MBC=1.2 µM), Escherichia coli 363 (MIC=1.2 µM)&(MBC=1.2 µM), Salmone",,
 744,102,assay_information,MIC,antimicrobial,Salmonella newport,>,100,,,µM,,,"hia coli 363 (MIC=1.2 µM)&(MBC=1.2 µM), Salmonella newport (MIC>100 µM)&(MBC>100",,
-745,102,assay_information,MBC,antimicrobial,Salmonella newport,>,100,,,µM,,,"(MIC=1.2 µM)&(MBC=1.2 µM), Salmonella newport (MIC>100 µM)&(MBC>100 µM), Vibrio",possible_duplicate,
+745,102,assay_information,MBC,antimicrobial,Salmonella newport,>,100,,,µM,,,"(MIC=1.2 µM)&(MBC=1.2 µM), Salmonella newport (MIC>100 µM)&(MBC>100 µM), Vibrio",,
 746,102,assay_information,MIC,antimicrobial,Vibrio alginolyticus,=,50,,,µM,,,"la newport (MIC>100 µM)&(MBC>100 µM), Vibrio alginolyticus (MIC=50 µM)&(MBC>100",,
-747,102,assay_information,MBC,antimicrobial,Vibrio alginolyticus,>,100,,,µM,,,"MIC>100 µM)&(MBC>100 µM), Vibrio alginolyticus (MIC=50 µM)&(MBC>100 µM), Vibrio",possible_duplicate,
+747,102,assay_information,MBC,antimicrobial,Vibrio alginolyticus,>,100,,,µM,,,"MIC>100 µM)&(MBC>100 µM), Vibrio alginolyticus (MIC=50 µM)&(MBC>100 µM), Vibrio",,
 748,102,assay_information,MIC,antimicrobial,Vibrio harveyi,=,50,,,µM,,,"rio alginolyticus (MIC=50 µM)&(MBC>100 µM), Vibrio harveyi (MIC=50 µM)&(MBC=100",,
 749,102,assay_information,MBC,antimicrobial,Vibrio harveyi,=,100,,,µM,,,"ticus (MIC=50 µM)&(MBC>100 µM), Vibrio harveyi (MIC=50 µM)&(MBC=100 µM), Vibrio",,
 750,102,assay_information,MIC,antimicrobial,Vibrio metshnikovii,>,100,,,µM,,,"brio harveyi (MIC=50 µM)&(MBC=100 µM), Vibrio metshnikovii (MIC>100 µM)&(MBC>100",,
-751,102,assay_information,MBC,antimicrobial,Vibrio metshnikovii,>,100,,,µM,,,"(MIC=50 µM)&(MBC=100 µM), Vibrio metshnikovii (MIC>100 µM)&(MBC>100 µM); NOTE: M",possible_duplicate,
+751,102,assay_information,MBC,antimicrobial,Vibrio metshnikovii,>,100,,,µM,,,"(MIC=50 µM)&(MBC=100 µM), Vibrio metshnikovii (MIC>100 µM)&(MBC>100 µM); NOTE: M",,
 752,103,assay_information,MIC,antimicrobial,Edwardsiella tarda,=,0.5,,,µg/mL,,,"Edwardsiella tarda(MIC = 0.5 µg/mL), Aeromon",,
 753,103,assay_information,MIC,antimicrobial,Aeromonas veronii,=,2,,,µg/mL,,,"Edwardsiella tarda(MIC = 0.5 µg/mL), Aeromonas veronii(MIC = 2 µg/mL), Escheri",,
 754,103,assay_information,MIC,antimicrobial,Escherichia coli CVCC195,=,0.06,,,µg/mL,,,"Aeromonas veronii(MIC = 2 µg/mL), Escherichia coli CVCC195(MIC = 0.06 µg/mL), Escheri",,
@@ -1047,8 +1047,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 1050,137,assay_information,MIC,antimicrobial,Escherichia coli Rifampin-resistant strain,=,8,,,µM,,,"gCl2,MIC=64 µM); Escherichia coli(Rifampin-resistant strain,MIC=8 µM)",,
 1051,138,assay_information,IC50,antiviral,SARS-CoV-2:ihibition of cell-cell fusion in 293T/ACE2 cells,=,0.022,,0.005,µM,,,"SARS-CoV-2:ihibition of cell-cell fusion in 293T/ACE2 cells(IC50=0.022±0.005 µM),inhibiti",,SARS-CoV-2
 1052,138,assay_information,IC50,antiviral,SARS-CoV-2:inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,=,33.74,,11.827,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50=33.74±11.827 µM); SARS-Co,,SARS-CoV-2
-1053,138,assay_information,IC50,antiviral,SARS-CoV: inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,>,50,,,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50>50 µM); Vesicul,possible_duplicate,SARS-CoV
-1054,138,assay_information,IC50,antiviral,Vesicular Stomatitis Virus (VSV):inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,>,50,,,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50>50 µM); SARS-Co,possible_duplicate,Vesicular stomatitis virus
+1053,138,assay_information,IC50,antiviral,SARS-CoV: inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,>,50,,,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50>50 µM); Vesicul,,SARS-CoV
+1054,138,assay_information,IC50,antiviral,Vesicular Stomatitis Virus (VSV):inhibition of Pseudovirus PsV infection in 293T/ACE2 cells,>,50,,,µM,,,nhibition of Pseudovirus (PsV) infection in 293T/ACE2 cells(IC50>50 µM); SARS-Co,,Vesicular stomatitis virus
 1055,138,assay_information,EC50,antiviral,SARS-CoV: Inhibition of virus entry in VERO-E6 cells,=,0.005,,,µM,,,50 µM); SARS-CoV:Inhibition of virus entry in VERO-E6 cells(EC50=0.005 µM); SARS-Co,,SARS-CoV
 1056,138,assay_information,EC50,antiviral,SARS-CoV: inhibition of PsV entry in Vero-E6 cells,=,0.34,,,µM,,,005 µM); SARS-CoV: inhibition of PsV entry in Vero-E6 cells(EC50=0.34 µM),,SARS-CoV
 1057,139,assay_information,MIC,antimicrobial,Escherichia coli K12 RM148,=,0.19,0.39,,µM,,,"Escherichia coli K12 RM148 (MIC=0.19-0.39 µM), Escheri",,
@@ -1359,12 +1359,12 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 1362,186,assay_information,IC90,antiviral,SARS-CoV-2:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"V-2:ihibition of cell-cell fusion in 293T cells(IC50>650 nM,IC90>1000 nM),inhibiti",,SARS-CoV-2
 1363,186,assay_information,IC50,antiviral,SARS-CoV-2:inhibition of infection in Vero E6 cells,~,36,,,nM,,,"0 nM,IC90>1000 nM),inhibition of infection in Vero E6 cells(IC50~ 36 nM); SARS-Co",,SARS-CoV-2
 1364,186,assay_information,IC50,antiviral,SARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells,=,1000,,,nM,,,"ARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells(IC50=1000 nM,IC90>1000",,SARS-CoV-2
-1365,186,assay_information,IC90,antiviral,SARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"4G:ihibition of cell-cell fusion in 293T cells(IC50=1000 nM,IC90>1000 nM); SARS-Co",possible_duplicate,SARS-CoV-2
+1365,186,assay_information,IC90,antiviral,SARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"4G:ihibition of cell-cell fusion in 293T cells(IC50=1000 nM,IC90>1000 nM); SARS-Co",,SARS-CoV-2
 1366,186,assay_information,IC90,antiviral,SARS-CoV-2_S943P:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"S943P:ihibition of cell-cell fusion in 293T cells(IC50>1000,IC90>1000 nM); SARS-Co",,SARS-CoV-2
 1367,186,assay_information,IC50,antiviral,SARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells,>,700,,,nM,,,"ARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells(IC50>700 nM,IC90>1000",,SARS-CoV-2
-1368,186,assay_information,IC90,antiviral,SARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"47R:ihibition of cell-cell fusion in 293T cells(IC50>700 nM,IC90>1000 nM); MERS-Co",possible_duplicate,SARS-CoV-2
+1368,186,assay_information,IC90,antiviral,SARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"47R:ihibition of cell-cell fusion in 293T cells(IC50>700 nM,IC90>1000 nM); MERS-Co",,SARS-CoV-2
 1369,186,assay_information,IC50,antiviral,MERS-CoV:ihibition of cell-cell fusion in 293T cells,=,417,,180,nM,,,"0 nM); MERS-CoV:ihibition of cell-cell fusion in 293T cells(IC50=417±180 nM,IC90>1000",,MERS-CoV
-1370,186,assay_information,IC90,antiviral,MERS-CoV:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"ihibition of cell-cell fusion in 293T cells(IC50=417±180 nM,IC90>1000 nM),inhibiti",possible_duplicate,MERS-CoV
+1370,186,assay_information,IC90,antiviral,MERS-CoV:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"ihibition of cell-cell fusion in 293T cells(IC50=417±180 nM,IC90>1000 nM),inhibiti",,MERS-CoV
 1371,186,assay_information,IC50,antiviral,MERS-CoV:inhibition of infection in Vero E6 cells,~,4,,,nM,,,"0 nM,IC90>1000 nM),inhibition of infection in Vero E6 cells(IC50~ 4 nM); SARS-Co",,MERS-CoV
 1372,186,assay_information,IC50,antiviral,SARS-CoV-1:ihibition of cell-cell fusion in 293T cells,=,40,,34,nM,,,"nM); SARS-CoV-1:ihibition of cell-cell fusion in 293T cells(IC50=40±34 nM,IC90>700",,SARS-CoV
 1373,186,assay_information,IC90,antiviral,SARS-CoV-1:ihibition of cell-cell fusion in 293T cells,>,700,,,nM,,,"1:ihibition of cell-cell fusion in 293T cells(IC50=40±34 nM,IC90>700 nM)",,SARS-CoV
@@ -1508,11 +1508,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 1511,204,assay_information,IC50,antiviral,SARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells,=,261,,136,nM,,,"ARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells(IC50=261±136 nM,IC90=892±",,SARS-CoV-2
 1512,204,assay_information,IC90,antiviral,SARS-CoV-2_D614G:ihibition of cell-cell fusion in 293T cells,=,892,,100,nM,,,"ihibition of cell-cell fusion in 293T cells(IC50=261±136 nM,IC90=892±100 nM); SARS-Co",,SARS-CoV-2
 1513,204,assay_information,IC50,antiviral,SARS-CoV-2_S943P:ihibition of cell-cell fusion in 293T cells,=,286,,104,nM,,,"ARS-CoV-2_S943P:ihibition of cell-cell fusion in 293T cells(IC50=286±104 nM,IC90>1000",,SARS-CoV-2
-1514,204,assay_information,IC90,antiviral,SARS-CoV-2_S943P:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"ihibition of cell-cell fusion in 293T cells(IC50=286±104 nM,IC90>1000 nM); SARS-Co",possible_duplicate,SARS-CoV-2
+1514,204,assay_information,IC90,antiviral,SARS-CoV-2_S943P:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"ihibition of cell-cell fusion in 293T cells(IC50=286±104 nM,IC90>1000 nM); SARS-Co",,SARS-CoV-2
 1515,204,assay_information,IC50,antiviral,SARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells,=,194,,107,nM,,,"ARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells(IC50=194±107 nM,IC90=893±",,SARS-CoV-2
 1516,204,assay_information,IC90,antiviral,SARS-CoV-2_S247R:ihibition of cell-cell fusion in 293T cells,=,893,,77,nM,,,"ihibition of cell-cell fusion in 293T cells(IC50=194±107 nM,IC90=893±77 nM); MERS-Co",,SARS-CoV-2
 1517,204,assay_information,IC50,antiviral,MERS-CoV:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"7 nM); MERS-CoV:ihibition of cell-cell fusion in 293T cells(IC50>1000 nM,IC90>1000",,MERS-CoV
-1518,204,assay_information,IC90,antiviral,MERS-CoV:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"oV:ihibition of cell-cell fusion in 293T cells(IC50>1000 nM,IC90>1000 nM),inhibiti",possible_duplicate,MERS-CoV
+1518,204,assay_information,IC90,antiviral,MERS-CoV:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"oV:ihibition of cell-cell fusion in 293T cells(IC50>1000 nM,IC90>1000 nM),inhibiti",,MERS-CoV
 1519,204,assay_information,IC50,antiviral,MERS-CoV:inhibition of infection in Vero E6 cells,~,2,,,nM,,,"0 nM,IC90>1000 nM),inhibition of infection in Vero E6 cells(IC50~ 2 nM); SARS-Co",,MERS-CoV
 1520,204,assay_information,IC50,antiviral,SARS-CoV-1:ihibition of cell-cell fusion in 293T cells,=,36,,5,nM,,,"nM); SARS-CoV-1:ihibition of cell-cell fusion in 293T cells(IC50=36±5 nM,IC90>1000",,SARS-CoV
 1521,204,assay_information,IC90,antiviral,SARS-CoV-1:ihibition of cell-cell fusion in 293T cells,>,1000,,,nM,,,"-1:ihibition of cell-cell fusion in 293T cells(IC50=36±5 nM,IC90>1000 nM)",,SARS-CoV
@@ -4015,8 +4015,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 4027,617,assay_information,MIC,antimicrobial,ATCC 29149,=,75,,,µg/mL,,,"CC 29174) (MIC=32.5 µg/mL), R. gnavus (strain: ATCC 29149) (MIC=75 µg/mL), Clostri",,
 4028,617,assay_information,MIC,antimicrobial,CpA,=,75,,,µg/mL,,,"149) (MIC=75 µg/mL), Clostridium perfringens (strain: CpA) (MIC=75 µg/mL), Clostri",,
 4029,617,assay_information,MIC,antimicrobial,B-1,=,75,,,µg/mL,,,"75 µg/mL), Clostridium difficile serogroup A (strain: B-1) (MIC=75 µg/mL), C. diff",,
-4030,617,assay_information,MIC,antimicrobial,C. difficile serogroup C strain: C253,=,75,,,µg/mL,,,"1) (MIC=75 µg/mL), C. difficile serogroup C (strain: C253) (MIC=75 µg/mL), C. diff",possible_duplicate,
-4031,617,assay_information,MIC,antimicrobial,C. difficile serogroup S3 strain: 79685,=,75,,,µg/mL,,,"(MIC=75 µg/mL), C. difficile serogroup S3 (strain: 79685) (MIC=75 µg/mL), C. botu",possible_duplicate,
+4030,617,assay_information,MIC,antimicrobial,C. difficile serogroup C strain: C253,=,75,,,µg/mL,,,"1) (MIC=75 µg/mL), C. difficile serogroup C (strain: C253) (MIC=75 µg/mL), C. diff",,
+4031,617,assay_information,MIC,antimicrobial,C. difficile serogroup S3 strain: 79685,=,75,,,µg/mL,,,"(MIC=75 µg/mL), C. difficile serogroup S3 (strain: 79685) (MIC=75 µg/mL), C. botu",,
 4032,617,assay_information,MIC,antimicrobial,CIP 38,=,75,,,µg/mL,,,"9685) (MIC=75 µg/mL), C. botulinum type A (strain: CIP 38) (MIC=75 µg/mL), C. botu",,
 4033,617,assay_information,MIC,antimicrobial,NCTC 7273,=,75,,,µg/mL,,,"8) (MIC=75 µg/mL), C. botulinum type B (strain: NCTC 7273) (MIC=75 µg/mL), C. botu",,
 4034,617,assay_information,MIC,antimicrobial,NCTC 8266,=,75,,,µg/mL,,,"3) (MIC=75 µg/mL), C. botulinum type E (strain: NCTC 8266) (MIC=75 µg/mL), C. bife",,
@@ -4031,13 +4031,13 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 4043,618,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa MDRPA CCARM 2095,=,16,,,µM,,,"1926)(MIC=4 µM), Pseudomonas aeruginosa (MDRPA)(CCARM 2095)(MIC=16 µM)",,
 4044,619,assay_information,MIC,antimicrobial,Bacillus megaterium BmII,=,0.3,,,µM,,,"Gram-postive bacterium:Bacillus megaterium BmII (MIC=0.3 µM), Staphyl",,
 4045,619,assay_information,MIC,antimicrobial,Staphylococcus aureus Cowan1,=,1.7,,,µM,,,"megaterium BmII (MIC=0.3 µM), Staphylococcus aureus Cowan1 (MIC=1.7 µM); Gram-ne",,
-4046,619,assay_information,MIC,antimicrobial,Neisseria meningitidis 118V C (59% inhibition),=,20,,,µg/mL,,,"ive bacterium:59% inhibition Neisseria meningitidis 118V C (MIC=20 µg/mL), 99% inh",possible_duplicate,
-4047,619,assay_information,MIC,antimicrobial,Neisseria meningitidis 15240 IAI (99% inhibition),=,20,,,µg/mL,,,"20 µg/mL), 99% inhibition Neisseria meningitidis 15240 IAI (MIC=20 µg/mL), 99% inh",possible_duplicate,
-4048,619,assay_information,MIC,antimicrobial,Neisseria meningitidis 126E IC1 (99% inhibition),=,20,,,µg/mL,,,"=20 µg/mL), 99% inhibition Neisseria meningitidis 126E IC1 (MIC=20 µg/mL), 99% inh",possible_duplicate,
-4049,619,assay_information,MIC,antimicrobial,Neisseria gonorrhoeoe F62 (99% inhibition),=,20,,,µg/mL,,,"1 (MIC=20 µg/mL), 99% inhibition Neisseria gonorrhoeoe F62 (MIC=20 µg/mL), 97% inh",possible_duplicate,
-4050,619,assay_information,MIC,antimicrobial,Staphylococcus aureus Cowan1,=,20,,,µg/mL,,,"62 (MIC=20 µg/mL), 97% inhibitionNeisseria Iactamica 15323 (MIC=20 µg/mL), 100% in",possible_duplicate,
-4051,619,assay_information,MIC,antimicrobial,Neisseria Iactamica 15215A (100% inhibition),=,20,,,µg/mL,,,"(MIC=20 µg/mL), 100% inhibition Neisseria Iactamica 15215A (MIC=20 µg/mL), 97% inh",possible_duplicate,
-4052,619,assay_information,MIC,antimicrobial,Neisseria cinerea 15461 (97% inhibition),=,20,,,µg/mL,,,"15A (MIC=20 µg/mL), 97% inhibition Neisseria cinerea 15461 (MIC=20 µg/mL), Escheri",possible_duplicate,
+4046,619,assay_information,MIC,antimicrobial,Neisseria meningitidis 118V C (59% inhibition),=,20,,,µg/mL,,,"ive bacterium:59% inhibition Neisseria meningitidis 118V C (MIC=20 µg/mL), 99% inh",,
+4047,619,assay_information,MIC,antimicrobial,Neisseria meningitidis 15240 IAI (99% inhibition),=,20,,,µg/mL,,,"20 µg/mL), 99% inhibition Neisseria meningitidis 15240 IAI (MIC=20 µg/mL), 99% inh",,
+4048,619,assay_information,MIC,antimicrobial,Neisseria meningitidis 126E IC1 (99% inhibition),=,20,,,µg/mL,,,"=20 µg/mL), 99% inhibition Neisseria meningitidis 126E IC1 (MIC=20 µg/mL), 99% inh",,
+4049,619,assay_information,MIC,antimicrobial,Neisseria gonorrhoeoe F62 (99% inhibition),=,20,,,µg/mL,,,"1 (MIC=20 µg/mL), 99% inhibition Neisseria gonorrhoeoe F62 (MIC=20 µg/mL), 97% inh",,
+4050,619,assay_information,MIC,antimicrobial,Staphylococcus aureus Cowan1,=,20,,,µg/mL,,,"62 (MIC=20 µg/mL), 97% inhibitionNeisseria Iactamica 15323 (MIC=20 µg/mL), 100% in",,
+4051,619,assay_information,MIC,antimicrobial,Neisseria Iactamica 15215A (100% inhibition),=,20,,,µg/mL,,,"(MIC=20 µg/mL), 100% inhibition Neisseria Iactamica 15215A (MIC=20 µg/mL), 97% inh",,
+4052,619,assay_information,MIC,antimicrobial,Neisseria cinerea 15461 (97% inhibition),=,20,,,µg/mL,,,"15A (MIC=20 µg/mL), 97% inhibition Neisseria cinerea 15461 (MIC=20 µg/mL), Escheri",,
 4053,619,assay_information,MIC,antimicrobial,Escherichia coli D21,=,1.7,,,µM,,,"isseria cinerea 15461 (MIC=20 µg/mL), Escherichia coli D21 (MIC=1.7 µM), Escheri",,
 4054,619,assay_information,MIC,antimicrobial,Escherichia coli D22,=,1.5,,,µM,,,"), Escherichia coli D21 (MIC=1.7 µM), Escherichia coli D22 (MIC=1.5 µM), Yersini",,
 4055,619,assay_information,MIC,antimicrobial,Yersinia pseudotubercolosis,=,0.6,,,µM,,,"erichia coli D22 (MIC=1.5 µM), Yersinia pseudotubercolosis (MIC=0.6 µM), Pseudom",,
@@ -4060,13 +4060,13 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 4072,622,assay_information,MIC,antimicrobial,Candida albicans,=,1,,,µg/mL,,,"MIC=1 µg/mL), Serratia sp. (MIC=4 µg/mL); Candida albicans (MIC=1 µg/mL), Cryptoc",,
 4073,622,assay_information,MIC,antimicrobial,Cryptococcus neoformans,=,1,,,µg/mL,,,"); Candida albicans (MIC=1 µg/mL), Cryptococcus neoformans (MIC=1 µg/mL), Sacchar",,
 4074,622,assay_information,MIC,antimicrobial,Saccharomyces cerevisiae,=,1,,,µg/mL,,,"ococcus neoformans (MIC=1 µg/mL), Saccharomyces cerevisiae (MIC=1 µg/mL)",,
-4075,623,assay_information,MIC,antimicrobial,Neisseria meningitidis 118V C (58% inhibition),=,20,,,µg/mL,,,"ve bacterium: 58% inhibition Neisseria meningitidis 118V C (MIC=20 µg/mL), 98% inh",possible_duplicate,
-4076,623,assay_information,MIC,antimicrobial,Neisseria meningitidis 15240 IAI (98% inhibition),=,20,,,µg/mL,,,"20 µg/mL), 98% inhibition Neisseria meningitidis 15240 IAI (MIC=20 µg/mL), 98% inh",possible_duplicate,
-4077,623,assay_information,MIC,antimicrobial,Neisseria meningitidis 126E IC1 (98% inhibition),=,20,,,µg/mL,,,"=20 µg/mL), 98% inhibition Neisseria meningitidis 126E IC1 (MIC=20 µg/mL), 97% inh",possible_duplicate,
-4078,623,assay_information,MIC,antimicrobial,Neisseria gonorrhoeoe F62 (97% inhibition),=,20,,,µg/mL,,,"1 (MIC=20 µg/mL), 97% inhibition Neisseria gonorrhoeoe F62 (MIC=20 µg/mL), 99% inh",possible_duplicate,
-4079,623,assay_information,MIC,antimicrobial,Neisseria Iactamica 15323 (99% inhibition),=,20,,,µg/mL,,,"2 (MIC=20 µg/mL), 99% inhibition Neisseria Iactamica 15323 (MIC=20 µg/mL), 100% in",possible_duplicate,
-4080,623,assay_information,MIC,antimicrobial,Neisseria Iactamica 15215A (100% inhibition),=,20,,,µg/mL,,,"(MIC=20 µg/mL), 100% inhibition Neisseria Iactamica 15215A (MIC=20 µg/mL), 95% inh",possible_duplicate,
-4081,623,assay_information,MIC,antimicrobial,Neisseria cinerea 15461 (95% inhibition),=,20,,,µg/mL,,,"15A (MIC=20 µg/mL), 95% inhibition Neisseria cinerea 15461 (MIC=20 µg/mL)",possible_duplicate,
+4075,623,assay_information,MIC,antimicrobial,Neisseria meningitidis 118V C (58% inhibition),=,20,,,µg/mL,,,"ve bacterium: 58% inhibition Neisseria meningitidis 118V C (MIC=20 µg/mL), 98% inh",,
+4076,623,assay_information,MIC,antimicrobial,Neisseria meningitidis 15240 IAI (98% inhibition),=,20,,,µg/mL,,,"20 µg/mL), 98% inhibition Neisseria meningitidis 15240 IAI (MIC=20 µg/mL), 98% inh",,
+4077,623,assay_information,MIC,antimicrobial,Neisseria meningitidis 126E IC1 (98% inhibition),=,20,,,µg/mL,,,"=20 µg/mL), 98% inhibition Neisseria meningitidis 126E IC1 (MIC=20 µg/mL), 97% inh",,
+4078,623,assay_information,MIC,antimicrobial,Neisseria gonorrhoeoe F62 (97% inhibition),=,20,,,µg/mL,,,"1 (MIC=20 µg/mL), 97% inhibition Neisseria gonorrhoeoe F62 (MIC=20 µg/mL), 99% inh",,
+4079,623,assay_information,MIC,antimicrobial,Neisseria Iactamica 15323 (99% inhibition),=,20,,,µg/mL,,,"2 (MIC=20 µg/mL), 99% inhibition Neisseria Iactamica 15323 (MIC=20 µg/mL), 100% in",,
+4080,623,assay_information,MIC,antimicrobial,Neisseria Iactamica 15215A (100% inhibition),=,20,,,µg/mL,,,"(MIC=20 µg/mL), 100% inhibition Neisseria Iactamica 15215A (MIC=20 µg/mL), 95% inh",,
+4081,623,assay_information,MIC,antimicrobial,Neisseria cinerea 15461 (95% inhibition),=,20,,,µg/mL,,,"15A (MIC=20 µg/mL), 95% inhibition Neisseria cinerea 15461 (MIC=20 µg/mL)",,
 4082,624,assay_information,MIC,antimicrobial,Escherichia coli,=,6.25,,,µM,,,"Escherichia coli (MIC=6.25 µM), Klebsie",,
 4083,624,assay_information,MIC,antimicrobial,Klebsiella pneumoniae,=,25,,,µM,,,"Escherichia coli (MIC=6.25 µM), Klebsiella pneumoniae (MIC=25 µM), Enterob",,
 4084,624,assay_information,MIC,antimicrobial,Enterobacter cloacae,=,6.25,,,µM,,,"), Klebsiella pneumoniae (MIC=25 µM), Enterobacter cloacae (MIC=6.25 µM), Pseudom",,
@@ -6990,8 +6990,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 7044,1258,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.5,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.5 µg/mL), Klebsie",,
 7045,1258,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,2,,,µg/mL,,,"(MIC=0.5 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=2 µg/mL), Klebsie",,
 7046,1258,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,8,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=8 µg/mL), Acineto",,
-7047,1258,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.5,,,µg/mL,,,"XDR; PmxR)(MIC=8 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.5 µg/mL), Acineto",possible_duplicate,
-7048,1258,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.5,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.5 µg/mL), Pseudom",possible_duplicate,
+7047,1258,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.5,,,µg/mL,,,"XDR; PmxR)(MIC=8 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.5 µg/mL), Acineto",,
+7048,1258,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.5,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.5 µg/mL), Pseudom",,
 7049,1258,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,1,,,µg/mL,,,"DR; PmxR)(MIC=0.5 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=1 µg/mL), Pseudom",,
 7050,1258,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,4,,,µg/mL,,,"7853(MIC=1 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida",,
 7051,1258,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -7024,8 +7024,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 7078,1270,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.25,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.25 µg/mL), Klebsie",,
 7079,1270,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.5,,,µg/mL,,,"MIC=0.25 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.5 µg/mL), Klebsie",,
 7080,1270,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,4,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=4 µg/mL), Acineto",,
-7081,1270,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"XDR; PmxR)(MIC=4 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",possible_duplicate,
-7082,1270,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",possible_duplicate,
+7081,1270,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"XDR; PmxR)(MIC=4 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",,
+7082,1270,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",,
 7083,1270,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.5,,,µg/mL,,,"R; PmxR)(MIC=0.25 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.5 µg/mL), Pseudom",,
 7084,1270,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,2,,,µg/mL,,,"53(MIC=0.5 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida",,
 7085,1270,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,>,16,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida albicans ATCC 90028(MIC>16 µg/mL), Cryptoc",,
@@ -7043,12 +7043,12 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 7097,1271,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,2,,,µg/mL,,,"53(MIC=0.5 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida",,
 7098,1271,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
 7099,1271,assay_information,MIC,antimicrobial,Cryptococcus neoformans ATCC 208821,=,0.5,,,µg/mL,,,"TCC 90028(MIC=8 µg/mL), Cryptococcus neoformans ATCC 208821(MIC=0.5 µg/mL)",,
-7100,1272,assay_information,%inhibition,antiviral,NDV: Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"NDV:Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",possible_duplicate,Newcastle disease virus
-7101,1272,assay_information,%inhibition,antiviral,IBV:Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"hibition at 25 µM); IBV:Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",possible_duplicate,IBV
+7100,1272,assay_information,%inhibition,antiviral,NDV: Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"NDV:Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",,Newcastle disease virus
+7101,1272,assay_information,%inhibition,antiviral,IBV:Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"hibition at 25 µM); IBV:Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",,IBV
 7103,1274,assay_information,EC50,antiviral,PEDV,=,10.6,,0.5,µg/mL,,,PEDV: EC50 10.6 ± 0.5 µg/mL,,PEDV
-7104,1275,assay_information,IC50,antiviral,HIV-1 IIIB: inhibition of virus infection in MT-2 cells,=,0.6,,0.1,nM,,,HIV-1 IIIB:inhibition of virus infection in MT-2 cells(IC50=0.6±0.1 nM); inhibit,possible_duplicate,HIV-1
+7104,1275,assay_information,IC50,antiviral,HIV-1 IIIB: inhibition of virus infection in MT-2 cells,=,0.6,,0.1,nM,,,HIV-1 IIIB:inhibition of virus infection in MT-2 cells(IC50=0.6±0.1 nM); inhibit,,HIV-1
 7105,1275,assay_information,IC50,antiviral,inhibition of peptide against cell-cell fusion between H9/HIV-1 IIIB cells and MT-2 cells,=,1.2,,0.2,nM,,,cell-cell fusion between H9/HIV-1 IIIB cells and MT-2 cells(IC50=1.2± 0.2 nM); HIV-1 B,,HIV-1
-7106,1275,assay_information,IC50,antiviral,HIV-1 Bal: inhibition of virus infection in MT-2 cells,=,0.6,,0.1,nM,,,nM); HIV-1 Bal:inhibition of virus infection in MT-2 cells(IC50=0.6 ±0.1 nM); HIV-1 c,possible_duplicate,HIV-1
+7106,1275,assay_information,IC50,antiviral,HIV-1 Bal: inhibition of virus infection in MT-2 cells,=,0.6,,0.1,nM,,,nM); HIV-1 Bal:inhibition of virus infection in MT-2 cells(IC50=0.6 ±0.1 nM); HIV-1 c,,HIV-1
 7107,1275,assay_information,IC50,antiviral,HIV-1 clinical isolates(8 clinical isolates): inhibition of virus infection in MT-2 cells,=,0.5,15.1,,nM,,,nical isolates):inhibition of virus infection in MT-2 cells(IC50=0.5-15.1 nM); HIV-1 p,,HIV-1
 7108,1275,assay_information,IC50,antiviral,HIV-1 pseudoviruses(7 pseudoviruses): inhibition of pseudoviruses infection in MT-2 cells,=,0.1,9,,nM,,,iruses):inhibition of pseudoviruses infection in MT-2 cells(IC50=0.1-9.0 nM); HIV-1 T,,HIV-1
 7109,1275,assay_information,IC50,antiviral,HIV-1 T20-resistant strains(5 strains): inhibition of virus infection in MT-2 cells,=,0.1,4.4,,nM,,,ains(5 strains):inhibition of virus infection in MT-2 cells(IC50=0.1-4.4 nM); HIV-1 T,,HIV-1
@@ -7084,8 +7084,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 7139,1283,assay_information,IC50,antiviral,HIV-1 T2635-resistant strain(6 strains): inhibition of virus infection in MT-2 cells,=,8.5,61.4,,nM,,,rain(6 strains):inhibition of virus infection in MT-2 cells(IC50=8.5-61.4 nM),,HIV-1
 7140,1284,assay_information,%inhibition,antiparasitic,P. berghei ookinetes 62.1%±,=,1,,,%,10,µM,"protozoon:P. berghei ookinetes (62.1%±1.0% inhibition at 10 µM , 71.5%±1",,
 7141,1285,assay_information,EC50,antiviral,PEDV,=,11.4,,0.7,µg/mL,,,PEDV; EC50 11.4 ± 0.7 µg/mL,,PEDV
-7142,1287,assay_information,%inhibition,antiviral,NDV: Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"NDV : Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",possible_duplicate,Newcastle disease virus
-7143,1287,assay_information,%inhibition,antiviral,IBV:Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"hibition at 25 µM); IBV:Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",possible_duplicate,IBV
+7142,1287,assay_information,%inhibition,antiviral,NDV: Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"NDV : Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",,Newcastle disease virus
+7143,1287,assay_information,%inhibition,antiviral,IBV:Inhibition by NOVEL-1 and NOVEL-2,=,90,,,%,5,µM,"hibition at 25 µM); IBV:Inhibition by NOVEL-1 and NOVEL-2 (~90% inhibition at 5 µM, plaque f",,IBV
 7144,1288,assay_information,%inhibition,antiviral,Hepatitis C virus(HCV): inhibition of activation of NS3-6K protease 50 nM,=,19,,,%,3,µM,rus(HCV):inhibition of activation of NS3-6K protease(50 nM)(19% inhibition at 3 µM),,Hepatitis C virus
 7145,1289,assay_information,%inhibition,antiviral,Hepatitis C virus(HCV): inhibition of activation of NS3-6K protease 50 nM,=,1,,,%,3,µM,rus(HCV):inhibition of activation of NS3-6K protease(50 nM)(1% inhibition at 3 µM),,Hepatitis C virus
 7146,1290,assay_information,%inhibition,antiviral,Hepatitis C virus(HCV): inhibition of activation of NS3-6K protease 50 nM,=,8,,,%,3,µM,rus(HCV):inhibition of activation of NS3-6K protease(50 nM)(8% inhibition at 3 µM),,Hepatitis C virus
@@ -7094,11 +7094,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 7149,1293,assay_information,%inhibition,antiviral,Hepatitis C virus(HCV): inhibition of activation of NS3-6K protease 50 nM,=,12,,,%,3,µM,rus(HCV):inhibition of activation of NS3-6K protease(50 nM)(12% inhibition at 3 µM),,Hepatitis C virus
 7150,1294,assay_information,%inhibition,antiviral,Hepatitis C virus(HCV): inhibition of activation of NS3-6K protease 50 nM,=,4,,,%,3,µM,rus(HCV):inhibition of activation of NS3-6K protease(50 nM)(4% inhibition at 3 µM),,Hepatitis C virus
 7151,1295,assay_information,%inhibition,antiviral,Hepatitis C virus(HCV): inhibition of activation of NS3-6K protease 50 nM,=,5,,,%,3,µM,rus(HCV):inhibition of activation of NS3-6K protease(50 nM)(5% inhibition at 3 µM),,Hepatitis C virus
-7152,1296,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,65,,,%,40,µM,"rus entry in HUVECs(human umbilical vein endothelial cells)(65 ± 6% inhibition at 40 µM,55± 12% i",possible_duplicate,Dengue virus
+7152,1296,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,65,,,%,40,µM,"rus entry in HUVECs(human umbilical vein endothelial cells)(65 ± 6% inhibition at 40 µM,55± 12% i",,Dengue virus
 7153,1296,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,55,,,%,20,µM,"bilical vein endothelial cells)(65 ± 6% inhibition at 40 µM,55± 12% inhibition at 20 µM,41± 13% i",,Dengue virus
 7154,1296,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,41,,,%,10,µM,"ls)(65 ± 6% inhibition at 40 µM,55± 12% inhibition at 20 µM,41± 13% inhibition at 10 µM,IC50=12.8",,Dengue virus
 7155,1296,assay_information,IC50,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,12.86,,5.96,µM,,,"µM,55± 12% inhibition at 20 µM,41± 13% inhibition at 10 µM,IC50=12.86±5.96µM); DENV-1(",,Dengue virus
-7156,1296,assay_information,%inhibition,antiviral,DENV-1(dengue virus serotype 1):inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,65,,,%,40,µM,rus entry in HUVECs(human umbilical vein endothelial cells)(65 ± 12% inhibition at 40 µM),possible_duplicate,Dengue virus
+7156,1296,assay_information,%inhibition,antiviral,DENV-1(dengue virus serotype 1):inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,65,,,%,40,µM,rus entry in HUVECs(human umbilical vein endothelial cells)(65 ± 12% inhibition at 40 µM),,Dengue virus
 7157,1297,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,70,,,%,40,µM,"rus entry in HUVECs(human umbilical vein endothelial cells)(70 ± 9% inhibition at 40 µM,44 ± 10%",,Dengue virus
 7158,1297,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,44,,,%,20,µM,"bilical vein endothelial cells)(70 ± 9% inhibition at 40 µM,44 ± 10% inhibition at 20 µM,40± 6% in",,Dengue virus
 7159,1297,assay_information,%inhibition,antiviral,DENV-2(dengue virus serotype 2): inhibition of virus entry in HUVECs human umbilical vein endothelial cells,=,40,,,%,10,µM,"s)(70 ± 9% inhibition at 40 µM,44 ± 10% inhibition at 20 µM,40± 6% inhibition at 10 µM,IC50=19.0",,Dengue virus
@@ -8609,20 +8609,20 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 8666,1819,assay_information,MIC,antimicrobial,Candida albicans ATCC 2002,=,50,,,µg/mL,,,tilis (ATCC 6633)(MIC=3µg/mL); Candida albicans (ATCC 2002)(MIC=50µg/mL),,
 8667,1820,assay_information,MIC,antimicrobial,Escherichia coli ML35p,=,0.3,,0.1,µM,,,Escherichia coli (ML35p)(MIC=0.3 ± 0.1µM without N,,
 8668,1820,assay_information,MIC,antimicrobial,Escherichia coli ML35p (100 mM NaCl),=,1.5,,0.2,µM,,,Escherichia coli (ML35p)(MIC=0.3 ± 0.1µM without NaCl; MIC=1.5 ± 0.2µM 100 mM Na,,
-8669,1820,assay_information,MIC,antimicrobial,Escherichia coli ML35p (Broth microdilution assay),=,1,,,µM,,,(MIC=0.3 ± 0.1µM without NaCl; MIC=1.5 ± 0.2µM 100 mM NaCl; MIC=1µM Broth mic,possible_duplicate,
+8669,1820,assay_information,MIC,antimicrobial,Escherichia coli ML35p (Broth microdilution assay),=,1,,,µM,,,(MIC=0.3 ± 0.1µM without NaCl; MIC=1.5 ± 0.2µM 100 mM NaCl; MIC=1µM Broth mic,,
 8670,1820,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (without NaCl),=,0.6,,0.1,µM,,,M Broth microdilution assay); Escherichia coli (ATCC 25922)(MIC=0.6 ± 0.1µM without N,,
 8671,1820,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (100 mM NaCl),=,0.9,,0.2,µM,,,Escherichia coli (ATCC 25922)(MIC=0.6 ± 0.1µM without NaCl; MIC=0.9 ± 0.2µM 100 mM Na,,
-8672,1820,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (Broth microdilution assay),=,2,,,µM,,,(MIC=0.6 ± 0.1µM without NaCl; MIC=0.9 ± 0.2µM 100 mM NaCl; MIC=2µM Broth mic,possible_duplicate,
+8672,1820,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (Broth microdilution assay),=,2,,,µM,,,(MIC=0.6 ± 0.1µM without NaCl; MIC=0.9 ± 0.2µM 100 mM NaCl; MIC=2µM Broth mic,,
 8673,1820,assay_information,MIC,antimicrobial,Escherichia coli M17 (without NaCl),=,0.5,,0.1,µM,,,MIC=2µM Broth microdilution assay); Escherichia coli (M17)(MIC=0.5 ± 0.1µM without N,,
 8674,1820,assay_information,MIC,antimicrobial,Escherichia coli M17 (100 mM NaCl),=,0.8,,0.1,µM,,,ssay); Escherichia coli (M17)(MIC=0.5 ± 0.1µM without NaCl; MIC=0.8 ± 0.1µM 100 mM Na,,
 8675,1820,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853 (without NaCl),=,1.1,,0.4,µM,,,.8 ± 0.1µM 100 mM NaCl; Pseudomonas aeruginosa (ATCC 27853)(MIC=1.1 ± 0.4µM without N,,
 8676,1820,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853 (100 mM NaCl),=,3.7,,1.2,µM,,,monas aeruginosa (ATCC 27853)(MIC=1.1 ± 0.4µM without NaCl; MIC=3.7 ± 1.2µM 100 mM Na,,
-8677,1820,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa clinical isolate (Broth microdilution assay),=,2,,,µM,,,1.2µM 100 mM NaCl; Pseudomonas aeruginosa clinical isolate(MIC=2µM Broth mic,possible_duplicate,
+8677,1820,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa clinical isolate (Broth microdilution assay),=,2,,,µM,,,1.2µM 100 mM NaCl; Pseudomonas aeruginosa clinical isolate(MIC=2µM Broth mic,,
 8678,1820,assay_information,MIC,antimicrobial,Klebsiella spp. clinical isolate (Broth microdilution assay),=,4,,,µM,,,roth microdilution assay); Klebsiella spp. clinical isolate(MIC=4µM Broth mic,,
 8679,1820,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate (Broth microdilution assay),=,2,,,µM,,,rodilution assay); Acinetobacter baumannii clinical isolate(MIC=2µM Broth mic,,
 8680,1820,assay_information,MIC,antimicrobial,Listeria monocytogenes EGD (without NaCl),=,0.2,,0.1,µM,,,µM Broth microdilution assay); Listeria monocytogenes (EGD)(MIC=0.2 ± 0.1µM without N,,
-8681,1820,assay_information,MIC,antimicrobial,Listeria monocytogenes EGD (100 mM NaCl),=,1,,0.2,µM,,,Listeria monocytogenes (EGD)(MIC=0.2 ± 0.1µM without NaCl; MIC=1.0 ± 0.2µM 100 mM Na,possible_duplicate,
-8682,1820,assay_information,MIC,antimicrobial,Micrococcus luteus CIP A270 (Broth microdilution assay),=,1,,,µM,,,l; MIC=1.0 ± 0.2µM 100 mM NaCl; Micrococcus luteus CIP A270(MIC=1µM Broth mic,possible_duplicate,
+8681,1820,assay_information,MIC,antimicrobial,Listeria monocytogenes EGD (100 mM NaCl),=,1,,0.2,µM,,,Listeria monocytogenes (EGD)(MIC=0.2 ± 0.1µM without NaCl; MIC=1.0 ± 0.2µM 100 mM Na,,
+8682,1820,assay_information,MIC,antimicrobial,Micrococcus luteus CIP A270 (Broth microdilution assay),=,1,,,µM,,,l; MIC=1.0 ± 0.2µM 100 mM NaCl; Micrococcus luteus CIP A270(MIC=1µM Broth mic,,
 8683,1820,assay_information,MIC,antimicrobial,Staphylococcus aureus 710A (without NaCl),=,0.7,,0.2,µM,,,µM Broth microdilution assay); Staphylococcus aureus (710A)(MIC=0.7 ± 0.2µM without N,,
 8684,1820,assay_information,MIC,antimicrobial,Staphylococcus aureus 710A (100 mM NaCl),>,50,,,µM,,,Staphylococcus aureus (710A)(MIC=0.7 ± 0.2µM without NaCl; MIC> 50µM 100 mM Na,,
 8685,1820,assay_information,MIC,antimicrobial,Staphylococcus aureus 710A (Broth microdilution assay),>,64,,,µM,,,(710A)(MIC=0.7 ± 0.2µM without NaCl; MIC> 50µM 100 mM NaCl; MIC>64µM Broth mic,,
@@ -8634,15 +8634,15 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 8691,1820,assay_information,MIC,antimicrobial,Candida parapsilosis clinical isolate (Broth microdilution assay),>,64,,,µM,,,microdilution assay); Candida parapsilosis clinical isolate(MIC>64µM Broth mic,,
 8692,1821,assay_information,MIC,antimicrobial,Escherichia coli ML35p,=,0.3,,0.1,µM,,,Escherichia coli (ML35p)(MIC=0.3 ± 0.1µM without N,,
 8693,1821,assay_information,MIC,antimicrobial,Escherichia coli ML35p (100 mM NaCl),=,1.4,,0.2,µM,,,Escherichia coli (ML35p)(MIC=0.3 ± 0.1µM without NaCl; MIC=1.4 ± 0.2µM 100 mM Na,,
-8694,1821,assay_information,MIC,antimicrobial,Escherichia coli ML35p (Broth microdilution assay),=,1,,,µM,,,(MIC=0.3 ± 0.1µM without NaCl; MIC=1.4 ± 0.2µM 100 mM NaCl; MIC=1µM Broth mic,possible_duplicate,
+8694,1821,assay_information,MIC,antimicrobial,Escherichia coli ML35p (Broth microdilution assay),=,1,,,µM,,,(MIC=0.3 ± 0.1µM without NaCl; MIC=1.4 ± 0.2µM 100 mM NaCl; MIC=1µM Broth mic,,
 8695,1821,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (without NaCl),=,0.5,,0.2,µM,,,M Broth microdilution assay); Escherichia coli (ATCC 25922)(MIC=0.5 ± 0.2µM without N,,
 8696,1821,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (100 mM NaCl),=,0.8,,0.2,µM,,,Escherichia coli (ATCC 25922)(MIC=0.5 ± 0.2µM without NaCl; MIC=0.8 ± 0.2µM 100 mM Na,,
-8697,1821,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (Broth microdilution assay),=,2,,,µM,,,(MIC=0.5 ± 0.2µM without NaCl; MIC=0.8 ± 0.2µM 100 mM NaCl; MIC=2µM Broth mic,possible_duplicate,
+8697,1821,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (Broth microdilution assay),=,2,,,µM,,,(MIC=0.5 ± 0.2µM without NaCl; MIC=0.8 ± 0.2µM 100 mM NaCl; MIC=2µM Broth mic,,
 8698,1821,assay_information,MIC,antimicrobial,Escherichia coli M17 (without NaCl),=,0.5,,0.1,µM,,,MIC=2µM Broth microdilution assay); Escherichia coli (M17)(MIC=0.5 ± 0.1µM without N,,
 8699,1821,assay_information,MIC,antimicrobial,Escherichia coli M17 (100 mM NaCl),=,0.9,,0.2,µM,,,ssay); Escherichia coli (M17)(MIC=0.5 ± 0.1µM without NaCl; MIC=0.9 ± 0.2µM 100 mM Na,,
-8700,1821,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853 (without NaCl),=,1,,0.3,µM,,,.9 ± 0.2µM 100 mM NaCl; Pseudomonas aeruginosa (ATCC 27853)(MIC=1.0 ± 0.3µM without N,possible_duplicate,
+8700,1821,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853 (without NaCl),=,1,,0.3,µM,,,.9 ± 0.2µM 100 mM NaCl; Pseudomonas aeruginosa (ATCC 27853)(MIC=1.0 ± 0.3µM without N,,
 8701,1821,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853 (100 mM NaCl),=,3.2,,0.8,µM,,,monas aeruginosa (ATCC 27853)(MIC=1.0 ± 0.3µM without NaCl; MIC=3.2 ± 0.8µM 100 mM Na,,
-8702,1821,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa clinical isolate (Broth microdilution assay),=,2,,,µM,,,0.8µM 100 mM NaCl; Pseudomonas aeruginosa clinical isolate(MIC=2µM Broth mic,possible_duplicate,
+8702,1821,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa clinical isolate (Broth microdilution assay),=,2,,,µM,,,0.8µM 100 mM NaCl; Pseudomonas aeruginosa clinical isolate(MIC=2µM Broth mic,,
 8703,1821,assay_information,MIC,antimicrobial,Klebsiella spp. clinical isolate (Broth microdilution assay),=,4,,,µM,,,roth microdilution assay); Klebsiella spp. clinical isolate(MIC=4µM Broth mic,,
 8704,1821,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate (Broth microdilution assay),=,4,,,µM,,,rodilution assay); Acinetobacter baumannii clinical isolate(MIC=4µM Broth mic,,
 8705,1821,assay_information,MIC,antimicrobial,Listeria monocytogenes EGD (without NaCl),=,0.2,,0.1,µM,,,µM Broth microdilution assay); Listeria monocytogenes (EGD)(MIC=0.2 ± 0.1µM without N,,
@@ -8823,9 +8823,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 8880,1854,assay_information,EC50,antimicrobial,Pseudomonas aeruginosa PAO1,=,38.6,,,µg/mL,,,"i ATCC 51659 (EC50=2.51µg/mL), Pseudomonas aeruginosa PAO1 (EC50=38.6µg/mL), Acineto",,
 8881,1854,assay_information,EC50,antimicrobial,Acinetobacter baumannii ATCC 9955,=,24,,,µg/mL,,,"a PAO1 (EC50=38.6µg/mL), Acinetobacter baumannii ATCC 9955 (EC50=24.0µg/mL), Acineto",,
 8882,1854,assay_information,EC50,antimicrobial,Acinetobacter baumannii ATCC BAA-1794,=,2.36,,,µg/mL,,,"55 (EC50=24.0µg/mL), Acinetobacter baumannii ATCC BAA-1794 (EC50=2.36µg/mL)",,
-8883,1859,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,enda virus(HeV):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,possible_duplicate,Hendra virus
+8883,1859,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,enda virus(HeV):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,,Hendra virus
 8884,1859,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of fusion in HeLa cells,>,1000,,,nM,,,La cells(IC50>10000 nM); inhibition of fusion in HeLa cells(IC50>1000 nM); human p,,Hendra virus
-8885,1859,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,virus 3 (HPIV3):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,possible_duplicate,Human parainfluenza virus 3
+8885,1859,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,virus 3 (HPIV3):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,,Human parainfluenza virus 3
 8886,1859,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of fusion in HeLa cells,>,10000,,,nM,,,La cells(IC50>10000 nM); inhibition of fusion in HeLa cells(IC50>10000 nM),,Human parainfluenza virus 3
 8887,1860,assay_information,EC50,antiviral,inhibition of SARS-CoV infection in Vero 118 cells,=,17,,3,µM,,,RS-CoV: inhibition of SARS-CoV infection in Vero 118 cells (EC50=17±3.0µM),,SARS-CoV
 8888,1861,assay_information,EC50,antiviral,inhibition of SARS-CoV infection in Vero 118 cells,>,50,,,µM,,,RS-CoV: inhibition of SARS-CoV infection in Vero 118 cells (EC50>50µM),,SARS-CoV
@@ -8879,9 +8879,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 8936,1873,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of fusion in HeLa cells,>,1000,,,nM,,,La cells(IC50>10000 nM); inhibition of fusion in HeLa cells(IC50>1000 nM); human p,,Hendra virus
 8937,1873,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of virus infection in HeLa cells,=,1100,,,nM,,,virus 3 (HPIV3):inhibition of virus infection in HeLa cells(IC50=1100 nM); inhibit,,Human parainfluenza virus 3
 8938,1873,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of fusion in HeLa cells,=,750,,,nM,,,eLa cells(IC50=1100 nM); inhibition of fusion in HeLa cells(IC50=750 nM),,Human parainfluenza virus 3
-8939,1874,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,enda virus(HeV):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,possible_duplicate,Hendra virus
+8939,1874,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,enda virus(HeV):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,,Hendra virus
 8940,1874,assay_information,IC50,antiviral,Henda virus(HeV): inhibition of fusion in HeLa cells,>,1000,,,nM,,,La cells(IC50>10000 nM); inhibition of fusion in HeLa cells(IC50>1000 nM); human p,,Hendra virus
-8941,1874,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,virus 3 (HPIV3):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,possible_duplicate,Human parainfluenza virus 3
+8941,1874,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of virus infection in HeLa cells,>,10000,,,nM,,,virus 3 (HPIV3):inhibition of virus infection in HeLa cells(IC50>10000 nM); inhibit,,Human parainfluenza virus 3
 8942,1874,assay_information,IC50,antiviral,human parainfluenza virus 3 (HPIV3): inhibition of fusion in HeLa cells,>,10000,,,nM,,,La cells(IC50>10000 nM); inhibition of fusion in HeLa cells(IC50>10000 nM),,Human parainfluenza virus 3
 8943,1875,assay_information,EC50,antiviral,inhibition of SARS-CoV infection in Vero 118 cells,=,24,,2.8,µM,,,RS-CoV: inhibition of SARS-CoV infection in Vero 118 cells (EC50=24±2.8µM),,SARS-CoV
 8944,1876,assay_information,EC50,antiviral,SARS-CoV: inhibition of virus infection in Vero cells,>,50,,,µM,,,SARS-CoV:inhibition of virus infection in Vero cells(EC50>50 µM),,SARS-CoV
@@ -9327,11 +9327,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 9385,1995,assay_information,MIC,antimicrobial,Listeria monocytogenes 19115,=,0.8,,,µM,,,"ruginosa 27853 (MIC=3.18 µM); Listeria monocytogenes 19115 (MIC=0.80 µM), Staphyl",,
 9386,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus 25923,=,0.8,,,µM,,,"cytogenes 19115 (MIC=0.80 µM), Staphylococcus aureus 25923 (MIC=0.80 µM), Staphyl",possible_duplicate,
 9387,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus Staphylococcus aureus MRSA BAA-39,=,0.4,,,µM,,,"taphylococcus aureus (Staphylococcus aureus (MRSA)) BAA-39 (MIC=0.40 µM), Staphyl",,
-9388,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus Staphylococcus aureus MRSA 43300 (100mM NaCl),=,0.4,,,µM,,,Staphylococcus aureus (Staphylococcus aureus (MRSA)) 43300 (MIC=0.40 µM); [100mM,possible_duplicate,
+9388,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus Staphylococcus aureus MRSA 43300 (100mM NaCl),=,0.4,,,µM,,,Staphylococcus aureus (Staphylococcus aureus (MRSA)) 43300 (MIC=0.40 µM); [100mM,,
 9389,1995,assay_information,MIC,antimicrobial,Listeria monocytogenes 19115 (100mM NaCl),=,1.59,,,µM,,,"00 (MIC=0.40 µM); [100mM NaCl]Listeria monocytogenes 19115 (MIC=1.59 µM), Staphyl",,
 9390,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus 25923,=,0.8,,,µM,,,"cytogenes 19115 (MIC=1.59 µM), Staphylococcus aureus 25923 (MIC=0.80 µM), Staphyl",possible_duplicate,
 9391,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus Staphylococcus aureus MRSA BAA-39,=,0.8,,,µM,,,"taphylococcus aureus (Staphylococcus aureus (MRSA)) BAA-39 (MIC=0.80 µM), Staphyl",,
-9392,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus Staphylococcus aureus MRSA 43300,=,0.4,,,µM,,,Staphylococcus aureus (Staphylococcus aureus (MRSA)) 43300 (MIC=0.40 µM),possible_duplicate,
+9392,1995,assay_information,MIC,antimicrobial,Staphylococcus aureus Staphylococcus aureus MRSA 43300,=,0.4,,,µM,,,Staphylococcus aureus (Staphylococcus aureus (MRSA)) 43300 (MIC=0.40 µM),,
 9393,1998,assay_information,MIC,antimicrobial,Micrococcus luteus,=,100,,,mg/L,,,"Micrococcus luteus(MIC=100 mg/L), Staphyl",,
 9394,1998,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,50,,,mg/L,,,"Micrococcus luteus(MIC=100 mg/L), Staphylococcus aureus(MIC=50 mg/L), Strepto",,
 9395,1998,assay_information,MIC,antimicrobial,Streptococcus pneumoniae,=,100,,,mg/L,,,"taphylococcus aureus(MIC=50 mg/L), Streptococcus pneumoniae(MIC=100 mg/L), Strepto",,
@@ -9342,9 +9342,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 9400,1998,assay_information,MIC,antimicrobial,Vibrio vulnificus,=,100,,,mg/L,,,"IC=50 mg/L), Vibrio harveyi(MIC=50 mg/L), Vibrio vulnificus(MIC=100 mg/L)",,
 9401,1999,assay_information,IC50,antiviral,Herpes simplex virus type 1:inhibition of HSV-1 ribonucleotide reductase activity,=,190,,,µM,,,ype 1:inhibition of HSV-1 ribonucleotide reductase activity(IC50=190 µM),,HSV-1
 9402,2000,assay_information,IC50,antiviral,Herpes simplex virus type 1:inhibition of HSV-1 ribonucleotide reductase activity,=,760,,,µM,,,ype 1:inhibition of HSV-1 ribonucleotide reductase activity(IC50=760 µM),,HSV-1
-9403,2001,assay_information,MIC,antimicrobial,Fusarium oxysporum (20% growth inhibition),=,15.6,,,µM,,,20% growth inhibition Fusarium oxysporum (MIC=15.6 µM); 45% gro,possible_duplicate,
-9404,2001,assay_information,MIC,antimicrobial,Mycosphaerella arachidicola (45% growth inhibition),=,15.6,,,µM,,,5.6 µM); 45% growth inhibition Mycosphaerella arachidicola (MIC=15.6 µM); 63% gro,possible_duplicate,
-9405,2001,assay_information,MIC,antimicrobial,Physalospora piricola (63% growth inhibition),=,15.6,,,µM,,,(MIC=15.6 µM); 63% growth inhibition Physalospora piricola (MIC=15.6 µM),possible_duplicate,
+9403,2001,assay_information,MIC,antimicrobial,Fusarium oxysporum (20% growth inhibition),=,15.6,,,µM,,,20% growth inhibition Fusarium oxysporum (MIC=15.6 µM); 45% gro,,
+9404,2001,assay_information,MIC,antimicrobial,Mycosphaerella arachidicola (45% growth inhibition),=,15.6,,,µM,,,5.6 µM); 45% growth inhibition Mycosphaerella arachidicola (MIC=15.6 µM); 63% gro,,
+9405,2001,assay_information,MIC,antimicrobial,Physalospora piricola (63% growth inhibition),=,15.6,,,µM,,,(MIC=15.6 µM); 63% growth inhibition Physalospora piricola (MIC=15.6 µM),,
 9406,2004,assay_information,%inhibition,antiviral,IC50=inhibition of activation of NS3-6K protease 50 nM,=,0.1,,,%,3,µM,HCV:IC50=inhibition of activation of NS3-6K protease(50 nM)(0.1% inhibition at 3 µM),,Hepatitis C virus
 9407,2005,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 25923,=,32,,,µM,,,Gram-positive bacterium: Staphylococcus aureus ATCC 25923 (MIC=32 µM); Gram-ne,,
 9408,2005,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25726,=,16,,,µM,,,µM); Gram-negative bacterium: Escherichia coli ATCC 25726 (MIC=16 µM),,
@@ -9945,8 +9945,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10008,2179,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.125,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.125 µg/mL), Klebsie",,
 10009,2179,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.125,,,µg/mL,,,"IC=0.125 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.125 µg/mL), Klebsie",,
 10010,2179,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,2,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=2 µg/mL), Acineto",,
-10011,2179,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.125,,,µg/mL,,,"XDR; PmxR)(MIC=2 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.125 µg/mL), Acineto",possible_duplicate,
-10012,2179,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.125,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.125 µg/mL), Pseudom",possible_duplicate,
+10011,2179,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.125,,,µg/mL,,,"XDR; PmxR)(MIC=2 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.125 µg/mL), Acineto",,
+10012,2179,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.125,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.125 µg/mL), Pseudom",,
 10013,2179,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.25,,,µg/mL,,,"; PmxR)(MIC=0.125 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.25 µg/mL), Pseudom",,
 10014,2179,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,0.5,,,µg/mL,,,"3(MIC=0.25 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=0.5 µg/mL); Candida",,
 10015,2179,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"DDIFA070 (PmxR)(MIC=0.5 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -10050,10 +10050,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10121,2236,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,4,,,µg/mL,,,"s aureus (MRSA))(MIC>16 µg/mL); Escherichia coli ATCC 25922(MIC=4 µg/mL), Klebsie",,
 10122,2236,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 13883,=,16,,,µg/mL,,,"i ATCC 25922(MIC=4 µg/mL), Klebsiella pneumoniae ATCC 13883(MIC=16 µg/mL), Klebsie",,
 10123,2236,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,16,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=16 µg/mL), Klebsie",,
-10124,2236,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC=16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",possible_duplicate,
-10125,2236,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",possible_duplicate,
-10126,2236,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,16,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC>16 µg/mL), Acineto",possible_duplicate,
-10127,2236,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,>,16,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC>16 µg/mL), Pseudom",possible_duplicate,
+10124,2236,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC=16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",,
+10125,2236,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",,
+10126,2236,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,16,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC>16 µg/mL), Acineto",,
+10127,2236,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,>,16,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC>16 µg/mL), Pseudom",,
 10128,2236,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,>,16,,,µg/mL,,,"XDR; PmxR)(MIC>16 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC>16 µg/mL), Pseudom",,
 10129,2236,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,>,16,,,µg/mL,,,"853(MIC>16 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC>16 µg/mL); Candida",,
 10130,2236,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,>,16,,,µg/mL,,,"ADDIFA070 (PmxR)(MIC>16 µg/mL); Candida albicans ATCC 90028(MIC>16 µg/mL), Cryptoc",,
@@ -10065,8 +10065,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10136,2237,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.5,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.5 µg/mL), Klebsie",,
 10137,2237,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.5,,,µg/mL,,,"(MIC=0.5 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.5 µg/mL), Klebsie",,
 10138,2237,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=16 µg/mL), Acineto",,
-10139,2237,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.5,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.5 µg/mL), Acineto",possible_duplicate,
-10140,2237,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.5,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.5 µg/mL), Pseudom",possible_duplicate,
+10139,2237,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.5,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.5 µg/mL), Acineto",,
+10140,2237,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.5,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.5 µg/mL), Pseudom",,
 10141,2237,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.5,,,µg/mL,,,"DR; PmxR)(MIC=0.5 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.5 µg/mL), Pseudom",,
 10142,2237,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,2,,,µg/mL,,,"53(MIC=0.5 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida",,
 10143,2237,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -10076,8 +10076,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10147,2238,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,0.5,,,µg/mL,,,"s aureus (MRSA))(MIC>16 µg/mL); Escherichia coli ATCC 25922(MIC=0.5 µg/mL), Klebsie",,
 10148,2238,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 13883,>,16,,,µg/mL,,,"ATCC 25922(MIC=0.5 µg/mL), Klebsiella pneumoniae ATCC 13883(MIC>16 µg/mL), Klebsie",,
 10149,2238,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,16,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=16 µg/mL), Klebsie",,
-10150,2238,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC=16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",possible_duplicate,
-10151,2238,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",possible_duplicate,
+10150,2238,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC=16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",,
+10151,2238,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",,
 10152,2238,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,16,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=16 µg/mL), Acineto",,
 10153,2238,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,16,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC>16 µg/mL), Pseudom",,
 10154,2238,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,>,16,,,µg/mL,,,"XDR; PmxR)(MIC>16 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC>16 µg/mL), Pseudom",,
@@ -10104,8 +10104,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10175,2240,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,4,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=4 µg/mL), Klebsie",,
 10176,2240,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,2,,,µg/mL,,,"t)(MIC=4 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=2 µg/mL), Klebsie",,
 10177,2240,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=16 µg/mL), Acineto",,
-10178,2240,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",possible_duplicate,
-10179,2240,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",possible_duplicate,
+10178,2240,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",,
+10179,2240,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",,
 10180,2240,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,2,,,µg/mL,,,"R; PmxR)(MIC=0.25 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=2 µg/mL), Pseudom",,
 10181,2240,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,4,,,µg/mL,,,"7853(MIC=2 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida",,
 10182,2240,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -10148,8 +10148,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10219,2245,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.25,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.25 µg/mL), Klebsie",,
 10220,2245,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.25,,,µg/mL,,,"MIC=0.25 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.25 µg/mL), Klebsie",,
 10221,2245,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,4,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=4 µg/mL), Acineto",,
-10222,2245,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.6,,,µg/mL,,,"XDR; PmxR)(MIC=4 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.6 µg/mL), Acineto",possible_duplicate,
-10223,2245,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.6,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.6 µg/mL), Pseudom",possible_duplicate,
+10222,2245,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.6,,,µg/mL,,,"XDR; PmxR)(MIC=4 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.6 µg/mL), Acineto",,
+10223,2245,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.6,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.6 µg/mL), Pseudom",,
 10224,2245,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=0.6 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.25 µg/mL), Pseudom",,
 10225,2245,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,0.5,,,µg/mL,,,"3(MIC=0.25 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=0.5 µg/mL); Candida",,
 10226,2245,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,2,,,µg/mL,,,"DDIFA070 (PmxR)(MIC=0.5 µg/mL); Candida albicans ATCC 90028(MIC=2 µg/mL), Cryptoc",,
@@ -10161,8 +10161,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10232,2246,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.5,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.5 µg/mL), Klebsie",,
 10233,2246,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.25,,,µg/mL,,,"(MIC=0.5 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.25 µg/mL), Klebsie",,
 10234,2246,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,8,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=8 µg/mL), Acineto",,
-10235,2246,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"XDR; PmxR)(MIC=8 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",possible_duplicate,
-10236,2246,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",possible_duplicate,
+10235,2246,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"XDR; PmxR)(MIC=8 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",,
+10236,2246,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",,
 10237,2246,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.25,,,µg/mL,,,"R; PmxR)(MIC=0.25 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.25 µg/mL), Pseudom",,
 10238,2246,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,1,,,µg/mL,,,"3(MIC=0.25 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=1 µg/mL); Candida",,
 10239,2246,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,2,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=1 µg/mL); Candida albicans ATCC 90028(MIC=2 µg/mL), Cryptoc",,
@@ -10200,8 +10200,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10271,2249,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.5,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.5 µg/mL), Klebsie",,
 10272,2249,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.25,,,µg/mL,,,"(MIC=0.5 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.25 µg/mL), Klebsie",,
 10273,2249,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,1,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=1 µg/mL), Acineto",,
-10274,2249,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.125,,,µg/mL,,,"XDR; PmxR)(MIC=1 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.125 µg/mL), Acineto",possible_duplicate,
-10275,2249,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.125,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.125 µg/mL), Pseudom",possible_duplicate,
+10274,2249,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.125,,,µg/mL,,,"XDR; PmxR)(MIC=1 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.125 µg/mL), Acineto",,
+10275,2249,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.125,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.125 µg/mL), Pseudom",,
 10276,2249,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.125,,,µg/mL,,,"; PmxR)(MIC=0.125 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.125 µg/mL), Pseudom",,
 10277,2249,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,0.25,,,µg/mL,,,"(MIC=0.125 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=0.25 µg/mL); Candida",,
 10278,2249,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"DIFA070 (PmxR)(MIC=0.25 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -10213,8 +10213,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10284,2250,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,2,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=2 µg/mL), Klebsie",,
 10285,2250,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,1,,,µg/mL,,,"t)(MIC=2 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=1 µg/mL), Klebsie",,
 10286,2250,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=16 µg/mL), Acineto",,
-10287,2250,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",possible_duplicate,
-10288,2250,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",possible_duplicate,
+10287,2250,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",,
+10288,2250,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",,
 10289,2250,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,4,,,µg/mL,,,"R; PmxR)(MIC=0.25 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=4 µg/mL), Pseudom",,
 10290,2250,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,4,,,µg/mL,,,"7853(MIC=4 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida",,
 10291,2250,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,2,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida albicans ATCC 90028(MIC=2 µg/mL), Cryptoc",,
@@ -10226,8 +10226,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10297,2251,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,1,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=1 µg/mL), Klebsie",,
 10298,2251,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,1,,,µg/mL,,,"t)(MIC=1 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=1 µg/mL), Klebsie",,
 10299,2251,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",,
-10300,2251,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.5,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.5 µg/mL), Acineto",possible_duplicate,
-10301,2251,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.5,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.5 µg/mL), Pseudom",possible_duplicate,
+10300,2251,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.5,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.5 µg/mL), Acineto",,
+10301,2251,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.5,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.5 µg/mL), Pseudom",,
 10302,2251,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.5,,,µg/mL,,,"DR; PmxR)(MIC=0.5 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.5 µg/mL), Pseudom",,
 10303,2251,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,4,,,µg/mL,,,"53(MIC=0.5 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida",,
 10304,2251,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -10252,8 +10252,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10323,2253,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,2,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=2 µg/mL), Klebsie",,
 10324,2253,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,1,,,µg/mL,,,"t)(MIC=2 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=1 µg/mL), Klebsie",,
 10325,2253,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=16 µg/mL), Acineto",,
-10326,2253,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",possible_duplicate,
-10327,2253,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",possible_duplicate,
+10326,2253,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",,
+10327,2253,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",,
 10328,2253,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,1,,,µg/mL,,,"R; PmxR)(MIC=0.25 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=1 µg/mL), Pseudom",,
 10329,2253,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,4,,,µg/mL,,,"7853(MIC=1 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida",,
 10330,2253,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,4,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=4 µg/mL); Candida albicans ATCC 90028(MIC=4 µg/mL), Cryptoc",,
@@ -10265,8 +10265,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10336,2254,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,0.25,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=0.25 µg/mL), Klebsie",,
 10337,2254,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,0.25,,,µg/mL,,,"MIC=0.25 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=0.25 µg/mL), Klebsie",,
 10338,2254,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,4,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=4 µg/mL), Acineto",,
-10339,2254,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.125,,,µg/mL,,,"XDR; PmxR)(MIC=4 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.125 µg/mL), Acineto",possible_duplicate,
-10340,2254,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.125,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.125 µg/mL), Pseudom",possible_duplicate,
+10339,2254,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.125,,,µg/mL,,,"XDR; PmxR)(MIC=4 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.125 µg/mL), Acineto",,
+10340,2254,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.125,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.125 µg/mL), Pseudom",,
 10341,2254,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,0.25,,,µg/mL,,,"; PmxR)(MIC=0.125 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=0.25 µg/mL), Pseudom",,
 10342,2254,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,0.5,,,µg/mL,,,"3(MIC=0.25 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=0.5 µg/mL); Candida",,
 10343,2254,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,4,,,µg/mL,,,"DDIFA070 (PmxR)(MIC=0.5 µg/mL); Candida albicans ATCC 90028(MIC=4 µg/mL), Cryptoc",,
@@ -10278,8 +10278,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10349,2255,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,2,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=2 µg/mL), Klebsie",,
 10350,2255,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,1,,,µg/mL,,,"t)(MIC=2 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=1 µg/mL), Klebsie",,
 10351,2255,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC=16 µg/mL), Acineto",,
-10352,2255,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",possible_duplicate,
-10353,2255,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",possible_duplicate,
+10352,2255,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,0.25,,,µg/mL,,,"DR; PmxR)(MIC=16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=0.25 µg/mL), Acineto",,
+10353,2255,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,0.25,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=0.25 µg/mL), Pseudom",,
 10354,2255,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,=,1,,,µg/mL,,,"R; PmxR)(MIC=0.25 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC=1 µg/mL), Pseudom",,
 10355,2255,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,=,2,,,µg/mL,,,"7853(MIC=1 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida",,
 10356,2255,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,=,8,,,µg/mL,,,"FADDIFA070 (PmxR)(MIC=2 µg/mL); Candida albicans ATCC 90028(MIC=8 µg/mL), Cryptoc",,
@@ -10291,8 +10291,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10362,2256,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,=,16,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC=16 µg/mL), Klebsie",,
 10363,2256,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,=,16,,,µg/mL,,,")(MIC=16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC=16 µg/mL), Klebsie",,
 10364,2256,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",,
-10365,2256,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,4,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=4 µg/mL), Acineto",possible_duplicate,
-10366,2256,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,4,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=4 µg/mL), Pseudom",possible_duplicate,
+10365,2256,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,4,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=4 µg/mL), Acineto",,
+10366,2256,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,=,4,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC=4 µg/mL), Pseudom",,
 10367,2256,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,>,16,,,µg/mL,,,"(XDR; PmxR)(MIC=4 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC>16 µg/mL), Pseudom",,
 10368,2256,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,>,16,,,µg/mL,,,"853(MIC>16 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC>16 µg/mL); Candida",,
 10369,2256,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,>,16,,,µg/mL,,,"ADDIFA070 (PmxR)(MIC>16 µg/mL); Candida albicans ATCC 90028(MIC>16 µg/mL), Cryptoc",,
@@ -10439,8 +10439,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10510,2271,assay_information,IC90,antiviral,HCoV-229E:inhibition of replication in Vero cells,>,50,,,µM,,,"-229E:inhibition of replication in Vero cells(IC50>50.00 µM,IC90>50.00 µM); HCoV-OC",,HCoV-229E
 10511,2271,assay_information,IC50,antiviral,HCoV-OC43:inhibition of replication in Vero cells,>,50,,,µM,,,"0.00 µM); HCoV-OC43:inhibition of replication in Vero cells(IC50>50.00 µM,IC90>50.0",,HCoV-OC43
 10512,2271,assay_information,IC90,antiviral,HCoV-OC43:inhibition of replication in Vero cells,>,50,,,µM,,,"-OC43:inhibition of replication in Vero cells(IC50>50.00 µM,IC90>50.00 µM)",,HCoV-OC43
-10513,2272,assay_information,%inhibition,antiviral,Dengue virus 2(DENV2): inhibition of viral infection in Huh7 cells,=,50,,,%,10,µM,virus 2(DENV2):inhibition of viral infection in Huh7 cells(50% inhibition at 10 µM); HSV:inh,possible_duplicate,Dengue virus
-10514,2272,assay_information,%inhibition,antiviral,HSV:inhibition of viral infection in Huh7 cells,=,50,,,%,10,µM,at 10 µM); HSV:inhibition of viral infection in Huh7 cells(50% inhibition at 10 µM); SARS-Co,possible_duplicate,HSV
+10513,2272,assay_information,%inhibition,antiviral,Dengue virus 2(DENV2): inhibition of viral infection in Huh7 cells,=,50,,,%,10,µM,virus 2(DENV2):inhibition of viral infection in Huh7 cells(50% inhibition at 10 µM); HSV:inh,,Dengue virus
+10514,2272,assay_information,%inhibition,antiviral,HSV:inhibition of viral infection in Huh7 cells,=,50,,,%,10,µM,at 10 µM); HSV:inhibition of viral infection in Huh7 cells(50% inhibition at 10 µM); SARS-Co,,HSV
 10515,2272,assay_information,%inhibition,antiviral,SARS-CoV-2:inhibition of viral infection in Huh7 cells,=,80,,,%,10,µM,µM); SARS-CoV-2:inhibition of viral infection in Huh7 cells(80% inhibition at 10 µM),,SARS-CoV-2
 10516,2273,assay_information,EC50,antiviral,HIV-1:inhibition of cytopathic effect,=,0.87,,,µM,,,HIV-1:inhibition of cytopathic effect(EC50=0.87 µM),,HIV-1
 10517,2274,assay_information,IC50,antiviral,HSV-1:inhibition of HSV-1 replication in Vero cells,=,3.65,,,µM,,,"HSV-1:inhibition of HSV-1 replication in Vero cells(IC50=3.65 µM,IC90=12.8",,HSV-1
@@ -10511,10 +10511,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10582,2281,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,8,,,µg/mL,,,"s aureus (MRSA))(MIC>16 µg/mL); Escherichia coli ATCC 25922(MIC=8 µg/mL), Klebsie",,
 10583,2281,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 13883,>,16,,,µg/mL,,,"i ATCC 25922(MIC=8 µg/mL), Klebsiella pneumoniae ATCC 13883(MIC>16 µg/mL), Klebsie",,
 10584,2281,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,>,16,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC>16 µg/mL), Klebsie",,
-10585,2281,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC>16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",possible_duplicate,
-10586,2281,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",possible_duplicate,
-10587,2281,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,16,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC>16 µg/mL), Acineto",possible_duplicate,
-10588,2281,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,>,16,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC>16 µg/mL), Pseudom",possible_duplicate,
+10585,2281,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC>16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",,
+10586,2281,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",,
+10587,2281,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,16,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC>16 µg/mL), Acineto",,
+10588,2281,assay_information,MIC,antimicrobial,Acinetobacter baumannii clinical isolate 100734512 : 2 XDR; PmxR,>,16,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC>16 µg/mL), Pseudom",,
 10589,2281,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,>,16,,,µg/mL,,,"XDR; PmxR)(MIC>16 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC>16 µg/mL), Pseudom",,
 10590,2281,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa FADDIFA070 PmxR,>,16,,,µg/mL,,,"853(MIC>16 µg/mL), Pseudomonas aeruginosa FADDIFA070 (PmxR)(MIC>16 µg/mL); Candida",,
 10591,2281,assay_information,MIC,antimicrobial,Candida albicans ATCC 90028,>,16,,,µg/mL,,,"ADDIFA070 (PmxR)(MIC>16 µg/mL); Candida albicans ATCC 90028(MIC>16 µg/mL), Cryptoc",,
@@ -10614,8 +10614,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 10685,2301,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,8,,,µg/mL,,,"s aureus (MRSA))(MIC>16 µg/mL); Escherichia coli ATCC 25922(MIC=8 µg/mL), Klebsie",,
 10686,2301,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 13883,>,16,,,µg/mL,,,"i ATCC 25922(MIC=8 µg/mL), Klebsiella pneumoniae ATCC 13883(MIC>16 µg/mL), Klebsie",,
 10687,2301,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603 multidrug-resistant,>,16,,,µg/mL,,,"L), Klebsiella pneumoniae ATCC 700603 (multidrug-resistant)(MIC>16 µg/mL), Klebsie",,
-10688,2301,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC>16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",possible_duplicate,
-10689,2301,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",possible_duplicate,
+10688,2301,assay_information,MIC,antimicrobial,Klebsiella pneumoniae BAA 2146 NDM-1 pos,>,16,,,µg/mL,,,")(MIC>16 µg/mL), Klebsiella pneumoniae BAA 2146 (NDM-1 pos)(MIC>16 µg/mL), Klebsie",,
+10689,2301,assay_information,MIC,antimicrobial,Klebsiella pneumoniae clinical isolate 100650661 : 1 XDR; PmxR,>,16,,,µg/mL,,,"iella pneumoniae clinical isolate 100650661 : 1 (XDR; PmxR)(MIC>16 µg/mL), Acineto",,
 10690,2301,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,16,,,µg/mL,,,"DR; PmxR)(MIC>16 µg/mL), Acinetobacter baumannii ATCC 19606(MIC=16 µg/mL), Acineto",,
 10691,2301,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,16,,,µg/mL,,,"bacter baumannii clinical isolate 100734512 : 2 (XDR; PmxR)(MIC>16 µg/mL), Pseudom",,
 10692,2301,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa ATCC 27853,>,16,,,µg/mL,,,"XDR; PmxR)(MIC>16 µg/mL), Pseudomonas aeruginosa ATCC 27853(MIC>16 µg/mL), Pseudom",,
@@ -11016,13 +11016,13 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 11092,2434,assay_information,IC50,antiviral,dengue virus 2(DENV2): inhibition of the activity of NS2B-NS3 protease,=,57.4,,,µM,,,us 2(DENV2):inhibition of the activity of NS2B-NS3 protease(IC50= 57.4 µM),,Dengue virus
 11093,2435,assay_information,IC50,antiviral,dengue virus 2(DENV2): inhibition of the activity of NS2B-NS3 protease,=,18.4,,,µM,,,us 2(DENV2):inhibition of the activity of NS2B-NS3 protease(IC50= 18.4 µM),,Dengue virus
 11094,2436,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,708,,145,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=708±145 nM); HIV-1V3,,HIV-1
-11095,2436,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11096,2436,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11097,2436,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11095,2436,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11096,2436,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11097,2436,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11098,2437,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,362,,114,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=362± 114 nM); HIV-1V3,,HIV-1
-11099,2437,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11100,2437,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11101,2437,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11099,2437,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11100,2437,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11101,2437,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11102,2438,assay_information,EC50,antiviral,HIV-1 NL4-3:inhibition of virus replication in HeLa cells,=,2,,0.4,nM,,,HIV-1 NL4-3:inhibition of virus replication in HeLa cells(EC50=2.0± 0.4 nM); HIV-1(N,,HIV-1
 11103,2438,assay_information,EC50,antiviral,HIV-1(NL4-3V38A): inhibition of virus replication in HeLa cells,=,1.7,,0.3,nM,,,-1(NL4-3V38A):inhibition of virus replication in HeLa cells(EC50=1.7± 0.3 nM); HIV-1(N,,HIV-1
 11104,2438,assay_information,EC50,antiviral,HIV-1(NL4-3N43D): inhibition of virus replication in HeLa cells,=,2,,0.6,nM,,,-1(NL4-3N43D):inhibition of virus replication in HeLa cells(EC50=2.0 ±0.6 nM); HIV-1(N,,HIV-1
@@ -11032,9 +11032,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 11108,2439,assay_information,EC50,antiviral,HIV-1(NL4-3N43D): inhibition of virus replication in HeLa cells,=,0.5,,0.2,nM,,,-1(NL4-3N43D):inhibition of virus replication in HeLa cells(EC50=0.5 ±0.2 nM); HIV-1(N,,HIV-1
 11109,2439,assay_information,EC50,antiviral,HIV-1(NL4-3N43D/S138A): inhibition of virus replication in HeLa cells,=,0.4,,0.2,nM,,,-3N43D/S138A):inhibition of virus replication in HeLa cells(EC50=0.4±0.2 nM),,HIV-1
 11110,2440,assay_information,EC50,antiviral,HIV-1 NL4-3:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,HIV-1 NL4-3:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1(N,,HIV-1
-11111,2440,assay_information,EC50,antiviral,HIV-1(NL4-3V38A):inhibition of virus replication in HeLa cells,>,1000,,,nM,,,-1(NL4-3V38A):inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1(N,possible_duplicate,HIV-1
-11112,2440,assay_information,EC50,antiviral,HIV-1(NL4-3N43D):inhibition of virus replication in HeLa cells,>,1000,,,nM,,,-1(NL4-3N43D):inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1(N,possible_duplicate,HIV-1
-11113,2440,assay_information,EC50,antiviral,HIV-1(NL4-3N43D/S138A):inhibition of virus replication in HeLa cells,>,1000,,,nM,,,-3N43D/S138A):inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11111,2440,assay_information,EC50,antiviral,HIV-1(NL4-3V38A):inhibition of virus replication in HeLa cells,>,1000,,,nM,,,-1(NL4-3V38A):inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1(N,,HIV-1
+11112,2440,assay_information,EC50,antiviral,HIV-1(NL4-3N43D):inhibition of virus replication in HeLa cells,>,1000,,,nM,,,-1(NL4-3N43D):inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1(N,,HIV-1
+11113,2440,assay_information,EC50,antiviral,HIV-1(NL4-3N43D/S138A):inhibition of virus replication in HeLa cells,>,1000,,,nM,,,-3N43D/S138A):inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11114,2441,assay_information,EC50,antiviral,HIV-1 NL4-3:inhibition of virus replication in HeLa cells,=,46,,11,nM,,,HIV-1 NL4-3:inhibition of virus replication in HeLa cells(EC50=46±11 nM); HIV-1(N,,HIV-1
 11115,2441,assay_information,EC50,antiviral,HIV-1(NL4-3V38A): inhibition of virus replication in HeLa cells,=,436,,125,nM,,,-1(NL4-3V38A):inhibition of virus replication in HeLa cells(EC50=436± 125 nM); HIV-1(N,,HIV-1
 11116,2441,assay_information,EC50,antiviral,HIV-1(NL4-3N43D): inhibition of virus replication in HeLa cells,=,250,,80,nM,,,-1(NL4-3N43D):inhibition of virus replication in HeLa cells(EC50=250 ± 80 nM); HIV-1(N,,HIV-1
@@ -11045,9 +11045,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 11121,2442,assay_information,IC50,antiviral,HIV 098-T1249:inhibition of virus infection on CEM4 cells,=,0.037,,,µg/mL,,,; HIV 098-T1249:inhibition of virus infection on CEM4 cells(IC50=0.037 µg/mL); HIV 098,,HIV
 11122,2442,assay_information,IC50,antiviral,HIV 098-T651:inhibition of virus infection on CEM4 cells,=,0.167,,,µg/mL,,,); HIV 098-T651:inhibition of virus infection on CEM4 cells(IC50=0.167 µg/mL),,HIV
 11123,2443,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,34,,11,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=34± 11 nM); HIV-1V3,,HIV-1
-11124,2443,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11125,2443,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11126,2443,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11124,2443,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11125,2443,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11126,2443,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11127,2444,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,1.3,,0.5,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=1.3± 0.5 nM); HIV-1V3,,HIV-1
 11128,2444,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,=,65,,8.8,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50=65± 8.8 nM); HIV-1N4,,HIV-1
 11129,2444,assay_information,EC50,antiviral,HIV-1N43D: inhibition of virus replication in HeLa cells,=,141,,26,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50=141±26 nM); HIV-1N4,,HIV-1
@@ -11067,22 +11067,22 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 11143,2446,assay_information,MIC,antimicrobial,S. mitis,=,1,,,µg/mL,,,"Streptococcus pyogenes ATCC 19615 (MIC=8 µg/mL), S. mitis (MIC=1 µg/mL), Strepto",,
 11144,2446,assay_information,MIC,antimicrobial,Streptococcus pneumoniae ATCC 49619,>,64,,,µg/mL,,,". mitis (MIC=1 µg/mL), Streptococcus pneumoniae ATCC 49619 (MIC>64 µg/mL)",,
 11145,2447,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,210,,94,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=210± 94 nM); HIV-1V3,,HIV-1
-11146,2447,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11147,2447,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11148,2447,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11146,2447,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11147,2447,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11148,2447,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11149,2448,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,283,,80,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=283± 80 nM); HIV-1V3,,HIV-1
-11150,2448,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11151,2448,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11152,2448,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11150,2448,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11151,2448,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11152,2448,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11153,2449,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,210,,85,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=210± 85 nM); HIV-1V3,,HIV-1
-11154,2449,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11155,2449,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11156,2449,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11154,2449,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11155,2449,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11156,2449,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11157,2450,assay_information,IC50,antiviral,dengue virus serotype 2(DENV-2): inhibition the cytopathic effect CPE and plaque formation in Vero cells,=,77,91,,µM,,,e cytopathic effect(CPE) and plaque formation in Vero cells(IC50=77-91 µmol/L),,Dengue virus
 11158,2451,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,446,,167,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=446± 167 nM); HIV-1V3,,HIV-1
-11159,2451,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11160,2451,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11161,2451,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11159,2451,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11160,2451,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11161,2451,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11162,2452,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,0.9,,0.2,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=0.9± 0.2 nM); HIV-1V3,,HIV-1
 11163,2452,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,=,39,,8.5,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50=39± 8.5 nM); HIV-1N4,,HIV-1
 11164,2452,assay_information,EC50,antiviral,HIV-1N43D: inhibition of virus replication in HeLa cells,=,161,,35,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50=161±35 nM); HIV-1N4,,HIV-1
@@ -11097,16 +11097,16 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 11173,2454,assay_information,EC50,antiviral,HIV-1N43D/S138A: inhibition of virus replication in HeLa cells,=,478,,116,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50=478 ± 116 nM),,HIV-1
 11174,2455,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,25,,9,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=25 ±9nM); HIV-1V3,,HIV-1
 11175,2455,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,=,516,,223,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50=516 ±223 nM); HIV-1N4,,HIV-1
-11176,2455,assay_information,EC50,antiviral,HIV-1N43D: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11177,2455,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11176,2455,assay_information,EC50,antiviral,HIV-1N43D: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11177,2455,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11178,2456,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,29,,14,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=29± 14 nM); HIV-1V3,,HIV-1
-11179,2456,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11180,2456,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11181,2456,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11179,2456,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11180,2456,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11181,2456,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11182,2457,assay_information,EC50,antiviral,HIV-1WT: inhibition of virus replication in HeLa cells,=,19,,4,nM,,,HIV-1WT:inhibition of virus replication in HeLa cells(EC50=19± 4 nM); HIV-1V3,,HIV-1
-11183,2457,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11184,2457,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,possible_duplicate,HIV-1
-11185,2457,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),possible_duplicate,HIV-1
+11183,2457,assay_information,EC50,antiviral,HIV-1V38A: inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1V38A:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11184,2457,assay_information,EC50,antiviral,HIV-1N43D:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,M); HIV-1N43D:inhibition of virus replication in HeLa cells(EC50>1000 nM); HIV-1N4,,HIV-1
+11185,2457,assay_information,EC50,antiviral,HIV-1N43D/S138A:inhibition of virus replication in HeLa cells,>,1000,,,nM,,,V-1N43D/S138A:inhibition of virus replication in HeLa cells(EC50>1000 nM),,HIV-1
 11186,2458,assay_information,%inhibition,antiviral,Herpes simplex virus-1(HSV-1): inhibition of HSV-1 infection in MelJuSo MJS cells,=,75.9,,,%,150,µg/mL,(HSV-1):inhibition of HSV-1 infection in MelJuSo(MJS) cells(75.9 ± 5.7% inhibition at 150 µg/mL); Hepatit,,HSV-1
 11187,2458,assay_information,%inhibition,antiviral,HIV-1:inhibition of virus infection in LC5-RIC reporter cells,=,82.7,,,%,100,µg/mL,V-1:inhibition of virus infection in LC5-RIC reporter cells(82.7 ± 4.9% inhibition at 100 µg/mL); inhibit,,HIV-1
 11188,2458,assay_information,%inhibition,antiviral,HIV-1: inhibition of virus replication in LC5-RIC reporter cells,=,62.2,,,%,100,µg/mL,; inhibition of virus replication in LC5-RIC reporter cells(62.2 ± 2.4% inhibition at 100 µg/mL); Rift Va,,HIV-1
@@ -11336,8 +11336,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 11415,2589,assay_information,EC50,antiviral,HIV-1 Bal: inhibition of virus replication in PM1-CCR5 cells,>,10,,,µM,,,HIV-1 Bal:inhibition of virus replication in PM1-CCR5 cells(EC50>10 µM),,HIV-1
 11416,2590,assay_information,EC50,antiviral,HIV-1 IIIB: inhibition of virus replication in PM1-CCR5 cells,=,0.37,,0.09,µM,,,IV-1 IIIB:inhibition of virus replication in PM1-CCR5 cells(EC50=0.37±0.09 µM); HIV-1 B,,HIV-1
 11417,2590,assay_information,EC50,antiviral,HIV-1 Bal: inhibition of virus replication in PM1-CCR5 cells,>,10,,,µM,,,HIV-1 Bal:inhibition of virus replication in PM1-CCR5 cells(EC50>10 µM),,HIV-1
-11418,2591,assay_information,EC50,antiviral,HIV-1 IIIB: inhibition of virus replication in PM1-CCR5 cells,>,10,,,µM,,,IV-1 IIIB:inhibition of virus replication in PM1-CCR5 cells(EC50>10 µM); HIV-1 B,possible_duplicate,HIV-1
-11419,2591,assay_information,EC50,antiviral,HIV-1 Bal:inhibition of virus replication in PM1-CCR5 cells,>,10,,,µM,,,HIV-1 Bal:inhibition of virus replication in PM1-CCR5 cells(EC50>10 µM),possible_duplicate,HIV-1
+11418,2591,assay_information,EC50,antiviral,HIV-1 IIIB: inhibition of virus replication in PM1-CCR5 cells,>,10,,,µM,,,IV-1 IIIB:inhibition of virus replication in PM1-CCR5 cells(EC50>10 µM); HIV-1 B,,HIV-1
+11419,2591,assay_information,EC50,antiviral,HIV-1 Bal:inhibition of virus replication in PM1-CCR5 cells,>,10,,,µM,,,HIV-1 Bal:inhibition of virus replication in PM1-CCR5 cells(EC50>10 µM),,HIV-1
 11420,2592,assay_information,IC50,antiviral,ZIKV,=,1.75,,0.13,µM,,,ZIKV: IC50=1.75±0.13 µM in BHK21,,Zika virus
 11421,2592,assay_information,IC50,antimicrobial,plaque assay,=,2.61,,0.46,µM,,,"µM in BHK21 cells, 3.69±0.27 µM in Vero cells; plaque assay IC50=2.61±0.46 µM; 3.69±0.2",,
 11422,2593,assay_information,Kd,antiviral,Effective substrate analogue of EV-71 2A pro,=,9.6,,,µM,,,LQTM peptide:Effective substrate analogue of EV-71 2A(pro) (Kd=9.6 µM); Inhibit,,Enterovirus A71
@@ -12315,8 +12315,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 12411,3064,assay_information,IC50,antiviral,Porcine reproductive and respiratory syndrome virus(PRRSV): inhibition of PRRSV replication in MARC-145 cells,=,716.4193,,,µM,,,us(PRRSV):inhibition of PRRSV replication in MARC-145 cells(IC50=716.4193 µM),,PRRSV
 12412,3065,assay_information,IC90,antiviral,Dengue 1 virus(DENV1): inhibition of infection in BHK-21 cells,=,1.5,,,µM,,,ngue 1 virus(DENV1):inhibition of infection in BHK-21 cells(IC90=1.5 µM); Dengue,,Dengue virus
 12413,3065,assay_information,IC90,antiviral,Dengue 2 virus(DENV2):inhibition of infection in BHK-21 cells,=,2,,,µM,,,ngue 2 virus(DENV2):inhibition of infection in BHK-21 cells(IC90=2 µM); Dengue,,Dengue virus
-12414,3065,assay_information,IC90,antiviral,Dengue 3 virus(DENV3): inhibition of infection in BHK-21 cells,>,6,,,µM,,,ngue 3 virus(DENV3):inhibition of infection in BHK-21 cells(IC90>6 µM); Dengue,possible_duplicate,Dengue virus
-12415,3065,assay_information,IC90,antiviral,Dengue 4 virus(DENV4):inhibition of infection in BHK-21 cells,>,6,,,µM,,,ngue 4 virus(DENV4):inhibition of infection in BHK-21 cells(IC90>6 µM),possible_duplicate,Dengue virus
+12414,3065,assay_information,IC90,antiviral,Dengue 3 virus(DENV3): inhibition of infection in BHK-21 cells,>,6,,,µM,,,ngue 3 virus(DENV3):inhibition of infection in BHK-21 cells(IC90>6 µM); Dengue,,Dengue virus
+12415,3065,assay_information,IC90,antiviral,Dengue 4 virus(DENV4):inhibition of infection in BHK-21 cells,>,6,,,µM,,,ngue 4 virus(DENV4):inhibition of infection in BHK-21 cells(IC90>6 µM),,Dengue virus
 12416,3066,assay_information,EC50,antiviral,HIV‐luc/SARS Pseudotyped inhibition of viral-entry in Vero E3 cells,=,1.16,,,µM,,,SARS Pseudotyped inhibition of viral-entry in Vero E3 cells(EC50=1.16 µM),,HIV
 12417,3067,assay_information,EC50,antiviral,HIV‐luc/SARS Pseudotyped inhibition of viral-entry in Vero E3 cells,=,2.15,,,µM,,,SARS Pseudotyped inhibition of viral-entry in Vero E3 cells(EC50=2.15 µM),,HIV
 12418,3068,assay_information,IC90,antiviral,Dengue 1 virus(DENV1): inhibition of infection in BHK-21 cells,<,0.1,,,µM,,,ngue 1 virus(DENV1):inhibition of infection in BHK-21 cells(IC90<0.1 µM); Dengue,,Dengue virus
@@ -12324,9 +12324,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 12420,3068,assay_information,IC90,antiviral,Dengue 3 virus(DENV3): inhibition of infection in BHK-21 cells,=,4,,,µM,,,ngue 3 virus(DENV3):inhibition of infection in BHK-21 cells(IC90=4 µM); Dengue,,Dengue virus
 12421,3068,assay_information,IC90,antiviral,Dengue 4 virus(DENV4): inhibition of infection in BHK-21 cells,=,1.5,,,µM,,,ngue 4 virus(DENV4):inhibition of infection in BHK-21 cells(IC90=1.5 µM),,Dengue virus
 12422,3069,assay_information,IC90,antiviral,Dengue 1 virus(DENV1): inhibition of infection in BHK-21 cells,=,5,,,µM,,,ngue 1 virus(DENV1):inhibition of infection in BHK-21 cells(IC90=5 µM); Dengue,,Dengue virus
-12423,3069,assay_information,IC90,antiviral,Dengue 2 virus(DENV2): inhibition of infection in BHK-21 cells,=,6,,,µM,,,ngue 2 virus(DENV2):inhibition of infection in BHK-21 cells(IC90=6 µM); Dengue,possible_duplicate,Dengue virus
+12423,3069,assay_information,IC90,antiviral,Dengue 2 virus(DENV2): inhibition of infection in BHK-21 cells,=,6,,,µM,,,ngue 2 virus(DENV2):inhibition of infection in BHK-21 cells(IC90=6 µM); Dengue,,Dengue virus
 12424,3069,assay_information,IC90,antiviral,Dengue 3 virus(DENV3):inhibition of infection in BHK-21 cells,>,6,,,µM,,,ngue 3 virus(DENV3):inhibition of infection in BHK-21 cells(IC90>6 µM); Dengue,,Dengue virus
-12425,3069,assay_information,IC90,antiviral,Dengue 4 virus(DENV4):inhibition of infection in BHK-21 cells,=,6,,,µM,,,ngue 4 virus(DENV4):inhibition of infection in BHK-21 cells(IC90=6 µM),possible_duplicate,Dengue virus
+12425,3069,assay_information,IC90,antiviral,Dengue 4 virus(DENV4):inhibition of infection in BHK-21 cells,=,6,,,µM,,,ngue 4 virus(DENV4):inhibition of infection in BHK-21 cells(IC90=6 µM),,Dengue virus
 12426,3070,assay_information,IC50,antiviral,Porcine reproductive and respiratory syndrome virus(PRRSV): inhibition of PRRSV replication in MARC-145 cells,=,54.5872,,,µM,,,us(PRRSV):inhibition of PRRSV replication in MARC-145 cells(IC50=54.5872 µM),,PRRSV
 12427,3073,assay_information,IC50,antiviral,Porcine reproductive and respiratory syndrome virus(PRRSV): inhibition of PRRSV replication in MARC-145 cells,=,435.4996,,,µM,,,us(PRRSV):inhibition of PRRSV replication in MARC-145 cells(IC50=435.4996 µM),,PRRSV
 12428,3074,assay_information,IC50,antiviral,Porcine reproductive and respiratory syndrome virus(PRRSV): inhibition of PRRSV replication in MARC-145 cells,=,263.8101,,,µM,,,us(PRRSV):inhibition of PRRSV replication in MARC-145 cells(IC50=263.8101 µM),,PRRSV
@@ -12435,8 +12435,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 12531,3137,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,=,0.09,,0.03,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50=0.09 ± 0.03 µg/mL); FIV-GL8,,FIV
 12532,3137,assay_information,IC50,antiviral,FIV-GL8(Feline immunodeficiency virus GL8): inhibition of virus replication in MBM cells,=,0.38,,0.04,µg/mL,,,ncy virus GL8):inhibition of virus replication in MBM cells(IC50=0.38 ± 0.04 µg/mL); FIV-Pet,,FIV
 12533,3137,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet): inhibition of virus replication in MBM cells,=,0.25,,0.06,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50=0.25 ± 0.06 µg/mL),,FIV
-12534,3138,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-GL8,possible_duplicate,FIV
-12535,3138,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50>50 µg/mL),possible_duplicate,FIV
+12534,3138,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-GL8,,FIV
+12535,3138,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50>50 µg/mL),,FIV
 12536,3141,assay_information,IC50,antiviral,HHV-1 McIntyre strain: inhibition of virus replication in Vero cells,=,147.09,,,µg/mL,,,Intyre strain:inhibition of virus replication in Vero cells(IC50=147.09 µg/mL); inhibit,,HSV-1
 12537,3141,assay_information,IC50,antiviral,HHV-1 McIntyre strain: inhibition of virus replication in Hep-2 cells,=,241.9,,,µg/mL,,,7.09 µg/mL); inhibition of virus replication in Hep-2 cells(IC50=241.90 µg/mL); HHV-1:i,,HSV-1
 12538,3141,assay_information,IC50,antiviral,HHV-1:inhibition of virus replication in Vero cells,=,9.19,,,µg/mL,,,µg/mL); HHV-1:inhibition of virus replication in Vero cells(IC50=9.19 µg/mL); inhibit,,HSV-1
@@ -12482,9 +12482,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 12581,3170,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,=,0.1,,0.02,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50=0.10± 0.02 µg/mL); FIV-GL8,,FIV
 12582,3170,assay_information,IC50,antiviral,FIV-GL8(Feline immunodeficiency virus GL8): inhibition of virus replication in MBM cells,=,0.4,,0.22,µg/mL,,,ncy virus GL8):inhibition of virus replication in MBM cells(IC50=0.40 ± 0.22 µg/mL); FIV-Pet,,FIV
 12583,3170,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet): inhibition of virus replication in MBM cells,=,0.03,,0.06,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50=0.03 ± 0.06 µg/mL),,FIV
-12584,3171,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-GL8,possible_duplicate,FIV
-12585,3171,assay_information,IC50,antiviral,FIV-GL8(Feline immunodeficiency virus GL8):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus GL8):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-Pet,possible_duplicate,FIV
-12586,3171,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50>50 µg/mL),possible_duplicate,FIV
+12584,3171,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-GL8,,FIV
+12585,3171,assay_information,IC50,antiviral,FIV-GL8(Feline immunodeficiency virus GL8):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus GL8):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-Pet,,FIV
+12586,3171,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50>50 µg/mL),,FIV
 12587,3172,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,=,0.07,,0.03,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50=0.07 ± 0.03 µg/mL); FIV-GL8,,FIV
 12588,3172,assay_information,IC50,antiviral,FIV-GL8(Feline immunodeficiency virus GL8): inhibition of virus replication in MBM cells,=,0.54,,0.02,µg/mL,,,ncy virus GL8):inhibition of virus replication in MBM cells(IC50=0.54 ± 0.02 µg/mL); FIV-Pet,,FIV
 12589,3172,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet): inhibition of virus replication in MBM cells,=,0.15,,0.12,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50=0.15 ± 0.12 µg/mL),,FIV
@@ -12497,8 +12497,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 12596,3175,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet): inhibition of virus replication in MBM cells,=,0.05,,0.01,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50=0.05 ± 0.01 µg/mL),,FIV
 12597,3176,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,=,0.15,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50=0.15 µg/mL); FIV-Pet,,FIV
 12598,3176,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet): inhibition of virus replication in MBM cells,=,0.07,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50=0.07 µg/mL),,FIV
-12599,3177,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-Pet,possible_duplicate,FIV
-12600,3177,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50>50 µg/mL),possible_duplicate,FIV
+12599,3177,assay_information,IC50,antiviral,FIV-M2(Feline immunodeficiency virus M2): inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ency virus M2):inhibition of virus replication in MBM cells(IC50>50 µg/mL); FIV-Pet,,FIV
+12600,3177,assay_information,IC50,antiviral,FIV-Pet(Feline immunodeficiency virus Pet):inhibition of virus replication in MBM cells,>,50,,,µg/mL,,,ncy virus Pet):inhibition of virus replication in MBM cells(IC50>50 µg/mL),,FIV
 12601,3178,assay_information,IC50,antiviral,H1N1(A/PR/8/34): inhibition of virus infection in Madin-Darby canine kidney MDCK cells,=,6.5,,,µM,,,of virus infection in Madin-Darby canine kidney(MDCK) cells(IC50=6.5 µM); H3N2(A/,,Influenza A virus
 12602,3178,assay_information,IC50,antiviral,H3N2(A/Aichi/2/68): inhibition of virus infection in Madin-Darby canine kidney MDCK cells,=,68,,,µM,,,of virus infection in Madin-Darby canine kidney(MDCK) cells(IC50=68 µM),,Influenza A virus
 12603,3179,assay_information,IC50,antiviral,H1N1(A/PR/8/34): inhibition of virus infection in Madin-Darby canine kidney MDCK cells,=,53,,,µM,,,of virus infection in Madin-Darby canine kidney(MDCK) cells(IC50=53 µM),,Influenza A virus
@@ -12889,8 +12889,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 12995,3467,assay_information,EC50,antiviral,measles virus(MV): protection of HEp2 cell from viral cytopathic effect CPE,=,90.7,,,µg/mL,,,):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50=90.7 µg/mL),,Measles virus
 12996,3468,assay_information,EC50,antiviral,measles virus(MeV): protection of HEp2 cell from viral cytopathic effect CPE,=,1.5,,,µg/mL,,,):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50=1.5 µg/mL); inhibit,,Measles virus
 12997,3468,assay_information,EC50,antiviral,measles virus(MeV): inhibition of cell-cell fusion in HEp2 cell,=,0.068,,,µg/mL,,,C50=1.5 µg/mL); inhibition of cell-cell fusion in HEp2 cell(EC50=0.068 µg/mL); Human p,,Measles virus
-12998,3468,assay_information,EC50,antiviral,Human parainfluenza virus type 3(HPIV-3): inhibition of cell-cell fusion in HEp2 cell,>,25,,,µg/mL,,,type 3(HPIV-3):inhibition of cell-cell fusion in HEp2 cell(EC50>25 µg/mL); Respira,possible_duplicate,Human parainfluenza virus 3
-12999,3468,assay_information,EC50,antiviral,Respiratory syncytial virus(RSV):inhibition of cell-cell fusion in HEp2 cell,>,25,,,µg/mL,,,tial virus(RSV):inhibition of cell-cell fusion in HEp2 cell(EC50>25 µg/mL); HIV-1 L,possible_duplicate,Respiratory syncytial virus
+12998,3468,assay_information,EC50,antiviral,Human parainfluenza virus type 3(HPIV-3): inhibition of cell-cell fusion in HEp2 cell,>,25,,,µg/mL,,,type 3(HPIV-3):inhibition of cell-cell fusion in HEp2 cell(EC50>25 µg/mL); Respira,,Human parainfluenza virus 3
+12999,3468,assay_information,EC50,antiviral,Respiratory syncytial virus(RSV):inhibition of cell-cell fusion in HEp2 cell,>,25,,,µg/mL,,,tial virus(RSV):inhibition of cell-cell fusion in HEp2 cell(EC50>25 µg/mL); HIV-1 L,,Respiratory syncytial virus
 13000,3468,assay_information,EC50,antiviral,HIV-1 LAI:inhibition of cell-cell fusion in HEp2 cell,>,50,,,µg/mL,,,/mL); HIV-1 LAI:inhibition of cell-cell fusion in HEp2 cell(EC50>50 µg/mL),,HIV-1
 13001,3469,assay_information,EC50,antiviral,measles virus(MV): protection of HEp2 cell from viral cytopathic effect CPE,=,1.7,,,µg/mL,,,):protection of HEp2 cell from viral cytopathic effect(CPE)(EC50=1.7 µg/mL),,Measles virus
 13002,3470,assay_information,IC50,antiviral,SARS-CoV-2:Inhibition of virus entry in HEK293T/ACE2 cells via inhibition of SRBD:ACE2 interaction,=,9,,4,nM,,,"EK293T/ACE2 cells (via inhibition of SRBD:ACE2 interaction)(IC50=9 ± 4 nM, 100% inh",,SARS-CoV-2
@@ -13915,11 +13915,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 14051,3925,assay_information,IC50,antiviral,SARS-CoV-2:inhibition of SARS-CoV-2 S protein-mediated cell-cell fusion,=,102.9,,7.2,nM,,,nhibition of SARS-CoV-2 S protein-mediated cell-cell fusion(IC50=102.9±7.2 nM); inhibit,,SARS-CoV-2
 14052,3925,assay_information,IC50,antiviral,inhibition of SARS-CoV-2 pseudovirus infection in Huh-7 cells,=,5046,,905.2,nM,,,hibition of SARS-CoV-2 pseudovirus infection in Huh-7 cells(IC50=5046±905.2 nM); SARS-Co,,SARS-CoV-2
 14053,3925,assay_information,IC50,antiviral,SARS-CoV-2 D614G: inhibition of S protein-mediated cell-cell fusion,=,79.1,,9.8,nM,,,V-2 D614G:inhibition of S protein-mediated cell-cell fusion(IC50=79.1±9.8 nM); inhibit,,SARS-CoV-2
-14054,3925,assay_information,IC50,antiviral,SARS-CoV-2 D614G: inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,9.8 nM); inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM); SARS-Co,possible_duplicate,SARS-CoV-2
-14055,3925,assay_information,IC50,antiviral,SARS-CoV:inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,SARS-CoV:inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM); MERS-Co,possible_duplicate,SARS-CoV
+14054,3925,assay_information,IC50,antiviral,SARS-CoV-2 D614G: inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,9.8 nM); inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM); SARS-Co,,SARS-CoV-2
+14055,3925,assay_information,IC50,antiviral,SARS-CoV:inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,SARS-CoV:inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM); MERS-Co,,SARS-CoV
 14056,3925,assay_information,IC50,antiviral,MERS-CoV: inhibition of pseudovirus infection in Huh-7 cells,=,82.9,,8.6,nM,,,MERS-CoV:inhibition of pseudovirus infection in Huh-7 cells(IC50=82.9±8.6 nM); HCoV-NL,,MERS-CoV
 14057,3925,assay_information,IC50,antiviral,HCoV-NL63:inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,CoV-NL63:inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM); HCoV-22,,HCoV-NL63
-14058,3925,assay_information,IC50,antiviral,HCoV-229E:inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,CoV-229E:inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM),possible_duplicate,HCoV-229E
+14058,3925,assay_information,IC50,antiviral,HCoV-229E:inhibition of pseudovirus infection in Huh-7 cells,>,25000,,,nM,,,CoV-229E:inhibition of pseudovirus infection in Huh-7 cells(IC50>25000 nM),,HCoV-229E
 14059,3926,assay_information,IC50,antiviral,SARS-CoV-2:inhibition of SARS-CoV-2 S protein-mediated cell-cell fusion,=,4.1,,1,nM,,,nhibition of SARS-CoV-2 S protein-mediated cell-cell fusion(IC50=4.1±1 nM); inhibit,,SARS-CoV-2
 14060,3926,assay_information,IC50,antiviral,inhibition of SARS-CoV-2 pseudovirus infection in Huh-7 cells,=,82.8,,22.1,nM,,,hibition of SARS-CoV-2 pseudovirus infection in Huh-7 cells(IC50=82.8±22.1 nM); SARS-Co,,SARS-CoV-2
 14061,3926,assay_information,IC50,antiviral,SARS-CoV-2 D614G: inhibition of S protein-mediated cell-cell fusion,=,2.4,,0.2,nM,,,V-2 D614G:inhibition of S protein-mediated cell-cell fusion(IC50=2.4±0.2 nM); inhibit,,SARS-CoV-2
@@ -16009,13 +16009,13 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 16269,4931,assay_information,MIC,antimicrobial,Klebsiella pneumoniae,=,6,,,µM,,,"=3µM), Enterobacter cloacae(MIC=6µM), Klebsiella pneumoniae(MIC=6µM); Gram-po",,
 16270,4931,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,25,,,µM,,,ae(MIC=6µM); Gram-positive bacterium: Staphylococcus aureus(MIC=25µM); Yeast:,,
 16271,4931,assay_information,MIC,antimicrobial,Candida albicans,>,100,,,µM,,,m: Staphylococcus aureus(MIC=25µM); Yeast: Candida albicans(MIC>100µM),,
-16274,4934,assay_information,MIC,antimicrobial,Neisseria meningitidis 118V C (82% inhibition),=,20,,,µg/mL,,,"82% inhibition Neisseria meningitidis 118V C (MIC=20 µg/mL), 98% inh",possible_duplicate,
-16275,4934,assay_information,MIC,antimicrobial,Neisseria meningitidis 15240 IAI (98% inhibition),=,20,,,µg/mL,,,"=20 µg/mL), 98% inhibition Neisseria meningitidis 15240 IAI(MIC=20 µg/mL), 85% inh",possible_duplicate,
-16276,4934,assay_information,MIC,antimicrobial,Neisseria meningitidis 126E IC1 (85% inhibition),=,20,,,µg/mL,,,"C=20 µg/mL), 85% inhibition Neisseria meningitidis 126E IC1(MIC=20 µg/mL), 98% inh",possible_duplicate,
-16277,4934,assay_information,MIC,antimicrobial,Neisseria gonorrhoeoe F62 (98% inhibition),=,20,,,µg/mL,,,"C1(MIC=20 µg/mL), 98% inhibition Neisseria gonorrhoeoe F62 (MIC=20 µg/mL), 96% inh",possible_duplicate,
-16278,4934,assay_information,MIC,antimicrobial,Neisseria Iactamica 15323 (96% inhibition),=,20,,,µg/mL,,,"62 (MIC=20 µg/mL), 96% inhibition Neisseria Iactamica 15323(MIC=20 µg/mL), 100% in",possible_duplicate,
-16279,4934,assay_information,MIC,antimicrobial,Neisseria Iactamica 15215A (100% inhibition),=,20,,,µg/mL,,,"3(MIC=20 µg/mL), 100% inhibition Neisseria Iactamica 15215A(MIC=20 µg/mL), 98% inh",possible_duplicate,
-16280,4934,assay_information,MIC,antimicrobial,Neisseria cinerea 15461 (98% inhibition),=,20,,,µg/mL,,,"215A(MIC=20 µg/mL), 98% inhibition Neisseria cinerea 15461 (MIC=20 µg/mL), Bacillu",possible_duplicate,
+16274,4934,assay_information,MIC,antimicrobial,Neisseria meningitidis 118V C (82% inhibition),=,20,,,µg/mL,,,"82% inhibition Neisseria meningitidis 118V C (MIC=20 µg/mL), 98% inh",,
+16275,4934,assay_information,MIC,antimicrobial,Neisseria meningitidis 15240 IAI (98% inhibition),=,20,,,µg/mL,,,"=20 µg/mL), 98% inhibition Neisseria meningitidis 15240 IAI(MIC=20 µg/mL), 85% inh",,
+16276,4934,assay_information,MIC,antimicrobial,Neisseria meningitidis 126E IC1 (85% inhibition),=,20,,,µg/mL,,,"C=20 µg/mL), 85% inhibition Neisseria meningitidis 126E IC1(MIC=20 µg/mL), 98% inh",,
+16277,4934,assay_information,MIC,antimicrobial,Neisseria gonorrhoeoe F62 (98% inhibition),=,20,,,µg/mL,,,"C1(MIC=20 µg/mL), 98% inhibition Neisseria gonorrhoeoe F62 (MIC=20 µg/mL), 96% inh",,
+16278,4934,assay_information,MIC,antimicrobial,Neisseria Iactamica 15323 (96% inhibition),=,20,,,µg/mL,,,"62 (MIC=20 µg/mL), 96% inhibition Neisseria Iactamica 15323(MIC=20 µg/mL), 100% in",,
+16279,4934,assay_information,MIC,antimicrobial,Neisseria Iactamica 15215A (100% inhibition),=,20,,,µg/mL,,,"3(MIC=20 µg/mL), 100% inhibition Neisseria Iactamica 15215A(MIC=20 µg/mL), 98% inh",,
+16280,4934,assay_information,MIC,antimicrobial,Neisseria cinerea 15461 (98% inhibition),=,20,,,µg/mL,,,"215A(MIC=20 µg/mL), 98% inhibition Neisseria cinerea 15461 (MIC=20 µg/mL), Bacillu",,
 16281,4934,assay_information,MIC,antimicrobial,Bacillus megaterium BmII,=,0.3,,,µM,,,"eria cinerea 15461 (MIC=20 µg/mL), Bacillus megaterium BmII(MIC=0.3 µM), Staphyl",,
 16282,4934,assay_information,MIC,antimicrobial,Staphylococcus aureus Cowan1,=,3.4,,,µM,,,"megaterium BmII(MIC=0.3 µM), Staphylococcus aureus Cowan1 (MIC=3.4 µM), Escheri",,
 16283,4934,assay_information,MIC,antimicrobial,Escherichia coli D21,=,1.7,,,µM,,,"ylococcus aureus Cowan1 (MIC=3.4 µM), Escherichia coli D21 (MIC=1.7 µM), Escheri",,
@@ -19754,8 +19754,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 20177,7030,assay_information,MIC,antimicrobial,Bifidobacterium infantis ATCC15697,=,20,,,µM,,,"concentration of 100%), Bifidobacterium infantis ATCC15697 (MIC=20 µM at concen",,
 20178,7030,assay_information,MIC,antimicrobial,Bifidobacterium infantis ATCC15697,=,71,,,µM,,,"rium infantis ATCC15697 (MIC=20 µM at concentration of 10%, MIC=71 µM at concen",,
 20179,7030,assay_information,MIC,antimicrobial,Bifidobacterium longum ATCC15707,=,29,,,µM,,,"t concentration of 100%), Bifidobacterium longum ATCC15707 (MIC=29 µM at concen",,
-20180,7030,assay_information,MIC,antimicrobial,Bifidobacterium longum ATCC15707 (at concentration of 10%),=,81,,,µM,,,"cterium longum ATCC15707 (MIC=29 µM at concentration of 1%, MIC=81 µM at concen",possible_duplicate,
-20181,7030,assay_information,MIC,antimicrobial,Bifidobacterium longum ATCC15707 (at concentration of 100%),=,81,,,µM,,,"at concentration of 1%, MIC=81 µM at concentration of 10%, MIC=81 µM at concen",possible_duplicate,
+20180,7030,assay_information,MIC,antimicrobial,Bifidobacterium longum ATCC15707 (at concentration of 10%),=,81,,,µM,,,"cterium longum ATCC15707 (MIC=29 µM at concentration of 1%, MIC=81 µM at concen",,
+20181,7030,assay_information,MIC,antimicrobial,Bifidobacterium longum ATCC15707 (at concentration of 100%),=,81,,,µM,,,"at concentration of 1%, MIC=81 µM at concentration of 10%, MIC=81 µM at concen",,
 20182,7030,assay_information,MIC,antimicrobial,Clostridium perfringens ATCC13124,=,75,,,µM,,,"concentration of 100%), Clostridium perfringens ATCC13124 (MIC=75 µM at concen",,
 20183,7030,assay_information,MIC,antimicrobial,Corynebacterium pyogenes,=,31,,,µM,,,"=75 µM at concentration of 100%), Corynebacterium pyogenes (MIC=31 µM at concen",,
 20184,7030,assay_information,MIC,antimicrobial,Corynebacterium pyogenes,=,96,,,µM,,,"orynebacterium pyogenes (MIC=31 µM at concentration of 10%, MIC=96 µM at concen",,
@@ -19796,16 +19796,16 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 20219,7033,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,12,,,µg/mL,,,Escherichia coli ATCC 25922 (MIC=12 µg/mL in Murlle,,
 20220,7033,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922 (in Iso-Sensitest),=,50,,,µg/mL,,,"scherichia coli ATCC 25922 (MIC=12 µg/mL in Murller-Hinton, MIC=50 µg/mL in Iso-Se",,
 20221,7033,assay_information,MIC,antimicrobial,"Iso-Sensitest , Salmonella typhimurium LT2",=,12,,,µg/mL,,,"MIC=50 µg/mL in Iso-Sensitest), Salmonella typhimurium LT2 (MIC=12 µg/mL in Murlle",,
-20222,7033,assay_information,MIC,antimicrobial,Salmonella typhimurium LT2 (in Iso-Sensitest),=,200,,,µg/mL,,,"Salmonella typhimurium LT2 (MIC=12 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",possible_duplicate,
+20222,7033,assay_information,MIC,antimicrobial,Salmonella typhimurium LT2 (in Iso-Sensitest),=,200,,,µg/mL,,,"Salmonella typhimurium LT2 (MIC=12 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",,
 20223,7033,assay_information,MIC,antimicrobial,"Iso-Sensitest , Salmonella typhimurium ATCC 14028",=,25,,,µg/mL,,,"µg/mL in Iso-Sensitest), Salmonella typhimurium ATCC 14028 (MIC=25 µg/mL in Murlle",,
 20224,7033,assay_information,MIC,antimicrobial,Salmonella typhimurium ATCC 14028 (in Iso-Sensitest),=,100,,,µg/mL,,,"lla typhimurium ATCC 14028 (MIC=25 µg/mL in Murller-Hinton, MIC=100 µg/mL in Iso-Se",,
 20225,7033,assay_information,MIC,antimicrobial,"Iso-Sensitest , Klebsiella pneumoniae ATCC 13883",=,12,,,µg/mL,,,"µg/mL in Iso-Sensitest), Klebsiella pneumoniae ATCC 13883 (MIC=12 µg/mL in Murlle",,
-20226,7033,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 13883 (in Iso-Sensitest),=,200,,,µg/mL,,,"ella pneumoniae ATCC 13883 (MIC=12 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",possible_duplicate,
+20226,7033,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 13883 (in Iso-Sensitest),=,200,,,µg/mL,,,"ella pneumoniae ATCC 13883 (MIC=12 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",,
 20227,7033,assay_information,MIC,antimicrobial,"Iso-Sensitest , Enterobacter cloacae ATCC 13047",=,25,,,µg/mL,,,"0 µg/mL in Iso-Sensitest), Enterobacter cloacae ATCC 13047 (MIC=25 µg/mL in Murlle",,
-20228,7033,assay_information,MIC,antimicrobial,Enterobacter cloacae ATCC 13047 (in Iso-Sensitest),=,200,,,µg/mL,,,"obacter cloacae ATCC 13047 (MIC=25 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",possible_duplicate,
+20228,7033,assay_information,MIC,antimicrobial,Enterobacter cloacae ATCC 13047 (in Iso-Sensitest),=,200,,,µg/mL,,,"obacter cloacae ATCC 13047 (MIC=25 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",,
 20229,7033,assay_information,MIC,antimicrobial,"Iso-Sensitest , Pseudomonas aeruginosa ATCC 7700",=,50,,,µg/mL,,,"µg/mL in Iso-Sensitest), Pseudomonas aeruginosa ATCC 7700 (MIC=50 µg/mL in Murlle",,
 20230,7033,assay_information,MIC,antimicrobial,Staphylococcus epidermidis ATCC 12228,=,200,,,µg/mL,,,-positive bacterium: Staphylococcus epidermidis ATCC 12228 (MIC=200 µg/mL in Murlle,,
-20231,7033,assay_information,MIC,antimicrobial,Staphylococcus epidermidis ATCC 12228 (in Iso-Sensitest),=,200,,,µg/mL,,,"us epidermidis ATCC 12228 (MIC=200 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",possible_duplicate,
+20231,7033,assay_information,MIC,antimicrobial,Staphylococcus epidermidis ATCC 12228 (in Iso-Sensitest),=,200,,,µg/mL,,,"us epidermidis ATCC 12228 (MIC=200 µg/mL in Murller-Hinton, MIC=200 µg/mL in Iso-Se",,
 20232,7034,assay_information,IC50,anticancer,Hep-G2,=,2.5,,,µM,,,Tumor cells: Hep-G2 (IC50=2.5 µM); MDA-MB-,,
 20233,7034,assay_information,IC50,anticancer,MDA-MB-231,=,3.15,,,µM,,,Tumor cells: Hep-G2 (IC50=2.5 µM); MDA-MB-231 (IC50=3.15 µM); HeLa (I,,
 20234,7034,assay_information,IC50,anticancer,HeLa,=,4.9,,,µM,,,lls: Hep-G2 (IC50=2.5 µM); MDA-MB-231 (IC50=3.15 µM); HeLa (IC50=4.9 µM); DLD-1 (,,
@@ -19992,11 +19992,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 20421,7143,assay_information,MIC,antimicrobial,Bacillus subtilis (No NaCl),=,6,,,µM,,,[No NaCl]: Bacillus subtilis (MIC=6.0 µM),,
 20422,7143,assay_information,MIC,antimicrobial,Staphylococcus aureus (No NaCl),=,2,,,µM,,,Staphylococcus aureus (MIC=2.0 µM),,
 20423,7143,assay_information,MIC,antimicrobial,Micrococcus luteus (No NaCl),=,2,,,µM,,,Micrococcus luteus (MIC=2.0 µM),,
-20424,7143,assay_information,MIC,antimicrobial,Staphylococcus epidermidis (No NaCl),=,1,,,µM,,,Staphylococcus epidermidis (MIC=1.0 µM),possible_duplicate,
+20424,7143,assay_information,MIC,antimicrobial,Staphylococcus epidermidis (No NaCl),=,1,,,µM,,,Staphylococcus epidermidis (MIC=1.0 µM),,
 20425,7143,assay_information,MIC,antimicrobial,Bacillus subtilis (100 mM NaCl),=,4,,,µM,,,[100 mM NaCl]: Bacillus subtilis (MIC=4.0 µM),,
 20426,7143,assay_information,MIC,antimicrobial,Staphylococcus aureus (100 mM NaCl),=,1,,,µM,,,Staphylococcus aureus (MIC=1.0 µM),,
 20427,7143,assay_information,MIC,antimicrobial,Micrococcus luteus (100 mM NaCl),=,1,,,µM,,,Micrococcus luteus (MIC=1.0 µM),,
-20428,7143,assay_information,MIC,antimicrobial,Staphylococcus epidermidis (100 mM NaCl) (No NaCl),=,1,,,µM,,,Staphylococcus epidermidis (MIC=1.0 µM),possible_duplicate,
+20428,7143,assay_information,MIC,antimicrobial,Staphylococcus epidermidis (100 mM NaCl) (No NaCl),=,1,,,µM,,,Staphylococcus epidermidis (MIC=1.0 µM),,
 20429,7143,assay_information,MIC,antimicrobial,Escherichia coli (No NaCl),=,6,,,µM,,,[No NaCl]: Escherichia coli (MIC=6.0 µM),,
 20430,7143,assay_information,MIC,antimicrobial,Salmonella typhimurium (No NaCl),=,2,,,µM,,,Salmonella typhimurium (MIC=2.0 µM),,
 20431,7143,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa (No NaCl),=,12,,,µM,,,Pseudomonas aeruginosa (MIC=12.0 µM),,
@@ -20007,11 +20007,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 20436,7143,assay_information,MIC,antimicrobial,Candida albicans (100 mM NaCl),=,16,,,µM,,,[100 mM NaCl]: Candida albicans (MIC=16.0 µM),,
 20438,7145,assay_information,MIC,antimicrobial,Bacillus subtilis (No NaCl),=,4,,,µM,,,[No NaCl]: Bacillus subtilis (MIC=4.0 µM),,
 20439,7145,assay_information,MIC,antimicrobial,Staphylococcus aureus (No NaCl),=,2,,,µM,,,Staphylococcus aureus (MIC=2.0 µM),,
-20440,7145,assay_information,MIC,antimicrobial,Micrococcus luteus (No NaCl),=,2,,,µM,,,Micrococcus luteus (MIC=2.0 µM),possible_duplicate,
+20440,7145,assay_information,MIC,antimicrobial,Micrococcus luteus (No NaCl),=,2,,,µM,,,Micrococcus luteus (MIC=2.0 µM),,
 20441,7145,assay_information,MIC,antimicrobial,Staphylococcus epidermidis (No NaCl),=,2,,,µM,,,Staphylococcus epidermidis (MIC=2.0 µM),,
 20442,7145,assay_information,MIC,antimicrobial,Bacillus subtilis (100 mM NaCl),=,2,,,µM,,,[100 mM NaCl]: Bacillus subtilis (MIC=2.0 µM),,
 20443,7145,assay_information,MIC,antimicrobial,Staphylococcus aureus (100 mM NaCl),=,1,,,µM,,,Staphylococcus aureus (MIC=1.0 µM),,
-20444,7145,assay_information,MIC,antimicrobial,Micrococcus luteus (100 mM NaCl) (No NaCl),=,2,,,µM,,,Micrococcus luteus (MIC=2.0 µM),possible_duplicate,
+20444,7145,assay_information,MIC,antimicrobial,Micrococcus luteus (100 mM NaCl) (No NaCl),=,2,,,µM,,,Micrococcus luteus (MIC=2.0 µM),,
 20445,7145,assay_information,MIC,antimicrobial,Staphylococcus epidermidis (100 mM NaCl),=,1,,,µM,,,Staphylococcus epidermidis (MIC=1.0 µM),,
 20446,7145,assay_information,MIC,antimicrobial,Escherichia coli (No NaCl),=,4,,,µM,,,[No NaCl]: Escherichia coli (MIC=4.0 µM),,
 20447,7145,assay_information,MIC,antimicrobial,Salmonella typhimurium (No NaCl),=,2,,,µM,,,Salmonella typhimurium (MIC=2.0 µM),,
@@ -23895,9 +23895,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 24381,11621,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,>,32,,,µM,,,"edium: Escherichia coli (MIC=4 µM), Pseudomonas aeruginosa (MIC>32 µM); Staphyl",possible_duplicate,
 24382,11621,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,32,,,µM,,,"Pseudomonas aeruginosa (MIC>32 µM); Staphylococcus aureus (MIC=32 µM), Enteroc",,
 24383,11621,assay_information,MIC,antimicrobial,Enterococcus faecalis,>,32,,,µM,,,"; Staphylococcus aureus (MIC=32 µM), Enterococcus faecalis (MIC>32 µM); In 20%",possible_duplicate,
-24384,11621,assay_information,MIC,antimicrobial,Candida albicans,>,32,,,µM,,,is (MIC>32 µM); In 20% SAB in SPB medium: Candida albicans (MIC>32 µM). In 5% S,possible_duplicate,
-24385,11621,assay_information,MIC,antimicrobial,Candida albicans (in 5% SAB in SPB),>,32,,,µM,,,da albicans (MIC>32 µM). In 5% SAB in SPB Candida albicans (MIC>32 µM). In 20%,possible_duplicate,
-24386,11621,assay_information,MIC,antimicrobial,Candida albicans (in 20% SAB in PIL),>,32,,,µM,,,a albicans (MIC>32 µM). In 20% SAB in PIL Candida albicans (MIC>32 µM); In 5% T,possible_duplicate,
+24384,11621,assay_information,MIC,antimicrobial,Candida albicans,>,32,,,µM,,,is (MIC>32 µM); In 20% SAB in SPB medium: Candida albicans (MIC>32 µM). In 5% S,,
+24385,11621,assay_information,MIC,antimicrobial,Candida albicans (in 5% SAB in SPB),>,32,,,µM,,,da albicans (MIC>32 µM). In 5% SAB in SPB Candida albicans (MIC>32 µM). In 20%,,
+24386,11621,assay_information,MIC,antimicrobial,Candida albicans (in 20% SAB in PIL),>,32,,,µM,,,a albicans (MIC>32 µM). In 20% SAB in PIL Candida albicans (MIC>32 µM); In 5% T,,
 24387,11621,assay_information,MIC,antimicrobial,Escherichia coli (in 5% TSB in SPB),=,1,,,µM,,,"da albicans (MIC>32 µM); In 5% TSB in SPB Escherichia coli (MIC=1 µM), Pseudom",,
 24388,11621,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,=,2,,,µM,,,"in SPB Escherichia coli (MIC=1 µM), Pseudomonas aeruginosa (MIC=2 µM), Staphyl",,
 24389,11621,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,8,16,,µM,,,", Pseudomonas aeruginosa (MIC=2 µM), Staphylococcus aureus (MIC=8-16 µM); In 20%",,
@@ -23905,7 +23905,7 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 24391,11621,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,>,32,,,µM,,,"n PIL Escherichia coli (MIC>32 µM), Pseudomonas aeruginosa (MIC>32 µM); Staphyl",possible_duplicate,
 24392,11621,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,16,,,µM,,,"Pseudomonas aeruginosa (MIC>32 µM); Staphylococcus aureus (MIC=16 µM), Enteroc",,
 24393,11621,assay_information,MIC,antimicrobial,Enterococcus faecalis,>,32,,,µM,,,"; Staphylococcus aureus (MIC=16 µM), Enterococcus faecalis (MIC>32 µM); In 50%",possible_duplicate,
-24394,11621,assay_information,MIC,antimicrobial,Escherichia coli (in 50% MH in SPB medium),>,32,,,µM,,,alis (MIC>32 µM); In 50% MH in SPB medium Escherichia coli (MIC>32 µM),possible_duplicate,
+24394,11621,assay_information,MIC,antimicrobial,Escherichia coli (in 50% MH in SPB medium),>,32,,,µM,,,alis (MIC>32 µM); In 50% MH in SPB medium Escherichia coli (MIC>32 µM),,
 24395,11633,assay_information,MIC,antimicrobial,Active against M. luteus,=,4,,,µM,,,Active against M. luteus (MIC 4 µM),,
 24396,11634,assay_information,MIC,antimicrobial,Staphylococcus epidermidis ATCC 12228,=,7.5,,,µM,,,"Staphylococcus epidermidis ATCC 12228 (MIC 7.5 µM),Staphylo",,
 24397,11634,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,50,,,µM,,,",Staphylococcus aureus (5 µM); Escherichia coli ATCC 25922 (MIC 50 µM), S. ente",,
@@ -23983,19 +23983,19 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 24471,11693,assay_information,MIC,antimicrobial,Candida albicans c.i,>,64,,,µM,,,as aeruginosa ATCC 27853 (MIC=3 µM); Candida albicans c.i. (MIC>64 µM),,
 24473,11695,assay_information,MIC,antimicrobial,Escherichia coli (in 20% TSB in SPB medium),=,2,,,µM,,,"In 20% TSB in SPB medium Escherichia coli (MIC=2 µM), Pseudom",,
 24474,11695,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,=,8,,,µM,,,"medium Escherichia coli (MIC=2 µM), Pseudomonas aeruginosa (MIC=8 µM), Staphyl",,
-24475,11695,assay_information,MIC,antimicrobial,Staphylococcus aureus,>,32,,,µM,,,", Pseudomonas aeruginosa (MIC=8 µM), Staphylococcus aureus (MIC>32 µM), Enteroc",possible_duplicate,
-24476,11695,assay_information,MIC,antimicrobial,Enterococcus faecalis,=,8,,,µM,,,", Staphylococcus aureus (MIC>32 µM), Enterococcus faecalis (MIC=8 µM); In 20%",possible_duplicate,
-24477,11695,assay_information,MIC,antimicrobial,Candida albicans (in 20% SAB in SPB),>,32,,,µM,,,us faecalis (MIC=8 µM); In 20% SAB in SPB Candida albicans (MIC>32 µM). In 5% S,possible_duplicate,
-24478,11695,assay_information,MIC,antimicrobial,Candida albicans (in 5% SAB in SPB),=,8,,,µM,,,da albicans (MIC>32 µM). In 5% SAB in SPB Candida albicans (MIC=8 µM). In 20%,possible_duplicate,
-24479,11695,assay_information,MIC,antimicrobial,Candida albicans (in 20% SAB in PIL),>,32,,,µM,,,da albicans (MIC=8 µM). In 20% SAB in PIL Candida albicans (MIC>32 µM); In 5% T,possible_duplicate,
+24475,11695,assay_information,MIC,antimicrobial,Staphylococcus aureus,>,32,,,µM,,,", Pseudomonas aeruginosa (MIC=8 µM), Staphylococcus aureus (MIC>32 µM), Enteroc",,
+24476,11695,assay_information,MIC,antimicrobial,Enterococcus faecalis,=,8,,,µM,,,", Staphylococcus aureus (MIC>32 µM), Enterococcus faecalis (MIC=8 µM); In 20%",,
+24477,11695,assay_information,MIC,antimicrobial,Candida albicans (in 20% SAB in SPB),>,32,,,µM,,,us faecalis (MIC=8 µM); In 20% SAB in SPB Candida albicans (MIC>32 µM). In 5% S,,
+24478,11695,assay_information,MIC,antimicrobial,Candida albicans (in 5% SAB in SPB),=,8,,,µM,,,da albicans (MIC>32 µM). In 5% SAB in SPB Candida albicans (MIC=8 µM). In 20%,,
+24479,11695,assay_information,MIC,antimicrobial,Candida albicans (in 20% SAB in PIL),>,32,,,µM,,,da albicans (MIC=8 µM). In 20% SAB in PIL Candida albicans (MIC>32 µM); In 5% T,,
 24480,11695,assay_information,MIC,antimicrobial,Escherichia coli (in 5% TSB in SPB),=,1,,,µM,,,"da albicans (MIC>32 µM); In 5% TSB in SPB Escherichia coli (MIC=1 µM), Pseudom",,
 24481,11695,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,=,2,,,µM,,,"in SPB Escherichia coli (MIC=1 µM), Pseudomonas aeruginosa (MIC=2 µM), Staphyl",,
 24482,11695,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,2,,,µM,,,", Pseudomonas aeruginosa (MIC=2 µM), Staphylococcus aureus (MIC=2 µM); In 20%",,
-24483,11695,assay_information,MIC,antimicrobial,Escherichia coli (in 20% TSB in PIL),>,32,,,µM,,,"ccus aureus (MIC=2 µM); In 20% TSB in PIL Escherichia coli (MIC>32 µM), Pseudom",possible_duplicate,
+24483,11695,assay_information,MIC,antimicrobial,Escherichia coli (in 20% TSB in PIL),>,32,,,µM,,,"ccus aureus (MIC=2 µM); In 20% TSB in PIL Escherichia coli (MIC>32 µM), Pseudom",,
 24484,11695,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,=,16,32,,µM,,,"n PIL Escherichia coli (MIC>32 µM), Pseudomonas aeruginosa (MIC=16-32 µM); Staphyl",,
 24485,11695,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,8,16,,µM,,,"eudomonas aeruginosa (MIC=16-32 µM); Staphylococcus aureus (MIC=8-16 µM), Enteroc",,
-24486,11695,assay_information,MIC,antimicrobial,Enterococcus faecalis,>,32,,,µM,,,"Staphylococcus aureus (MIC=8-16 µM), Enterococcus faecalis (MIC>32 µM); In 50%",possible_duplicate,
-24487,11695,assay_information,MIC,antimicrobial,Escherichia coli (in 50% MH in SPB medium),>,32,,,µM,,,alis (MIC>32 µM); In 50% MH in SPB medium Escherichia coli (MIC>32 µM),possible_duplicate,
+24486,11695,assay_information,MIC,antimicrobial,Enterococcus faecalis,>,32,,,µM,,,"Staphylococcus aureus (MIC=8-16 µM), Enterococcus faecalis (MIC>32 µM); In 50%",,
+24487,11695,assay_information,MIC,antimicrobial,Escherichia coli (in 50% MH in SPB medium),>,32,,,µM,,,alis (MIC>32 µM); In 50% MH in SPB medium Escherichia coli (MIC>32 µM),,
 24488,11703,assay_information,MIC,antimicrobial,Listeria monocytogenes,=,1,5,,µM,,,"Listeria monocytogenes (MIC=1-5 µM), Enteroc",,
 24489,11703,assay_information,MIC,antimicrobial,Enterococcus faecalis,=,10,25,,µM,,,"Listeria monocytogenes (MIC=1-5 µM), Enterococcus faecalis (MIC=10-25 µM), Staphyl",,
 24490,11703,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,1,5,,µM,,,"nterococcus faecalis (MIC=10-25 µM), Staphylococcus aureus (MIC=1-5 µM), Escheri",,
@@ -34268,9 +34268,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 34795,13994,assay_information,MIC,antimicrobial,Staphylococcus aureus,=,64,,,µM,,,"= >64 µM), E. Faecalis(MIC = 4 µM), Staphylococcus aureus (MIC = 64 µM), Candida",,
 34796,13994,assay_information,MIC,antimicrobial,Candida albicans,=,64,,,µM,,,"µM), Staphylococcus aureus (MIC = 64 µM), Candida albicans (MIC = 64 µM), A.brasi",,
 34797,13994,assay_information,MIC,antimicrobial,A.brasiliensis,>,64,,,µM,,,"IC = 64 µM), Candida albicans (MIC = 64 µM), A.brasiliensis(MIC = >64 µM)",,
-34799,13996,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,4,,,µg/mL,,,"Acinetobacter baumannii (ATCC 19606) (MIC= 4 µg/mL), MRAB (I",possible_duplicate,
-34800,13996,assay_information,MIC,antimicrobial,MRAB ID: 4367661,=,4,,,µg/mL,,,"baumannii (ATCC 19606) (MIC= 4 µg/mL), MRAB (ID: 4367661) (MIC= 4 µg/mL), PRAB (I",possible_duplicate,
-34801,13996,assay_information,MIC,antimicrobial,PRAB ID: 4367992,=,4,,,µg/mL,,,"mL), MRAB (ID: 4367661) (MIC= 4 µg/mL), PRAB (ID: 4367992) (MIC= 4 µg/mL), Staphyl",possible_duplicate,
+34799,13996,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,=,4,,,µg/mL,,,"Acinetobacter baumannii (ATCC 19606) (MIC= 4 µg/mL), MRAB (I",,
+34800,13996,assay_information,MIC,antimicrobial,MRAB ID: 4367661,=,4,,,µg/mL,,,"baumannii (ATCC 19606) (MIC= 4 µg/mL), MRAB (ID: 4367661) (MIC= 4 µg/mL), PRAB (I",,
+34801,13996,assay_information,MIC,antimicrobial,PRAB ID: 4367992,=,4,,,µg/mL,,,"mL), MRAB (ID: 4367661) (MIC= 4 µg/mL), PRAB (ID: 4367992) (MIC= 4 µg/mL), Staphyl",,
 34802,13996,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 25923,>,256,,,µg/mL,,,"367992) (MIC= 4 µg/mL), Staphylococcus aureus (ATCC 25923) (MIC= >256 µg/mL), Candida",,
 34803,13996,assay_information,MIC,antimicrobial,Candida albicans ATCC 10231,>,256,,,µg/mL,,,"CC 25923) (MIC= >256 µg/mL), Candida albicans (ATCC 10231) (MIC= >256 µg/mL)",,
 34804,13997,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC25923,=,16,,,µg/mL,,,"Staphylococcus aureus ATCC25923 (MIC = 16 µg/mL), Escheri",,
@@ -38161,8 +38161,8 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 38695,14886,assay_information,%killing,antimicrobial,"Cryptocaryon irritans, Cryptocaryon irritans",=,40,50,,%,10,µM,"s[MBC >20 µM], Cryptocaryon irritans, Cryptocaryon irritans[40-50% Killing = 10 µM]",,
 38696,14887,assay_information,MIC,antimicrobial,Aeromonas veronii ACCC 61732,=,8,,,µg/mL,,,Aeromonas veronii ACCC 61732(MIC = 8 µg/mL),,
 38697,14888,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922,=,1.25,,,µM,,,Escherichia coli ATCC 25922(MBC = 1.25 µM 0mM Nacl),,
-38698,14888,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),=,2.5,,,µM,,,"a coli ATCC 25922(MBC = 1.25 µM 0mM Nacl), Escherichia coli(MBC = 2.5 µM 100mM Nac",possible_duplicate,
-38699,14888,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,2.5,,,µM,,,"cl), Escherichia coli(MBC = 2.5 µM 100mM Nacl), B. globigii(MBC = 2.5 µM 0mM Nacl)",possible_duplicate,
+38698,14888,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),=,2.5,,,µM,,,"a coli ATCC 25922(MBC = 1.25 µM 0mM Nacl), Escherichia coli(MBC = 2.5 µM 100mM Nac",,
+38699,14888,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,2.5,,,µM,,,"cl), Escherichia coli(MBC = 2.5 µM 100mM Nacl), B. globigii(MBC = 2.5 µM 0mM Nacl)",,
 38700,14888,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922,=,10,,,µM,,,"00mM Nacl), B. globigii(MBC = 2.5 µM 0mM Nacl), B. globigii(MBC = 10 µM 100mM Nac",,
 38701,14889,assay_information,MIC,antimicrobial,Escherichia coli JW0013,=,4.8,,,µg/mL,,,"Escherichia coli JW0013(MIC = 4.8 µg/mL), Escheri",,
 38702,14889,assay_information,MIC,antimicrobial,Escherichia coli UB1005,=,20,,,µg/mL,,,"ichia coli JW0013(MIC = 4.8 µg/mL), Escherichia coli UB1005(MIC = 20 µg/mL), Pseudom",,
@@ -38944,11 +38944,11 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 39483,15055,assay_information,MIC,antimicrobial,Xanthomonas fragariae,=,3.1,6.2,,µM,,,"icola pv. Pruni ( MIC= 0.8-1.6 µM), Xanthomonas fragariae ( MIC= 3.1-6.2 µM), Xanthon",,
 39484,15055,assay_information,MIC,antimicrobial,Xanthonomas axonopodis pv. vesicatoria,=,6.2,12.5,,µM,,,"MIC= 3.1-6.2 µM), Xanthonomas axonopodis pv. vesicatoria ( MIC= 6.2-12.5 µM)",,
 39485,15056,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO1,=,4.8,,,µM,,,Pseudomonas aeruginosa PAO1 ( MIC= 4.8 µM in MHB me,,
-39486,15056,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO1 (in GTSF-2 medium),=,38.5,,,µM,,,"Pseudomonas aeruginosa PAO1 ( MIC= 4.8 µM in MHB medium), (MIC= 38.5 µM in GTSF-2",possible_duplicate,
+39486,15056,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO1 (in GTSF-2 medium),=,38.5,,,µM,,,"Pseudomonas aeruginosa PAO1 ( MIC= 4.8 µM in MHB medium), (MIC= 38.5 µM in GTSF-2",,
 39487,15056,assay_information,MIC,antimicrobial,"GTSF-2 medium , Pseudomonas aeruginosa AA2",=,9.6,,,µM,,,"IC= 38.5 µM in GTSF-2 medium), Pseudomonas aeruginosa AA2 ( MIC= 9.6 µM in MHB me",,
 39488,15056,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa AA2 (in GTSF-2 medium),=,77,,,µM,,,"Pseudomonas aeruginosa AA2 ( MIC= 9.6 µM in MHB medium), ( MIC=77 µM in GTSF-2",,
 39489,15056,assay_information,MIC,antimicrobial,"GTSF-2 medium , Pseudomonas aeruginosa AA44",=,4.8,,,µM,,,"MIC=77 µM in GTSF-2 medium), Pseudomonas aeruginosa AA44 ( MIC= 4.8 µM in MHB me",,
-39490,15056,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa AA44 (in GTSF-2 medium),=,38.5,,,µM,,,"Pseudomonas aeruginosa AA44 ( MIC= 4.8 µM in MHB medium), ( MIC= 38.5 µM in GTSF-2",possible_duplicate,
+39490,15056,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa AA44 (in GTSF-2 medium),=,38.5,,,µM,,,"Pseudomonas aeruginosa AA44 ( MIC= 4.8 µM in MHB medium), ( MIC= 38.5 µM in GTSF-2",,
 39491,15058,assay_information,MIC,antimicrobial,Escherichia coli DH5a,=,200,,,µg/mL,,,"Escherichia coli DH5a (MIC=200µg/mL), Pseudom",,
 39492,15058,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO,=,3,,,µg/mL,,,"ichia coli DH5a (MIC=200µg/mL), Pseudomonas aeruginosa PAO (MIC=3µg/mL), Z. mobi",,
 39493,15058,assay_information,MIC,antimicrobial,Z. mobilis 10988,=,5,,,µg/mL,,,"Pseudomonas aeruginosa PAO (MIC=3µg/mL), Z. mobilis 10988 (MIC=5µg/mL), M. smeg",,
@@ -44703,14 +44703,14 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 45286,16691,assay_information,MIC,antimicrobial,Clostridium perfringens CVCC 2027,=,0.91,,,µM,,,"s CVCC 52[MIC = 1.81 µM], Clostridium perfringens CVCC 2027[MIC = 0.91 µM], Clostri",,
 45287,16691,assay_information,MIC,antimicrobial,Clostridium perfringens CVCC 2030,=,3.62,,,µM,,,"CVCC 2027[MIC = 0.91 µM], Clostridium perfringens CVCC 2030[MIC = 3.62 µM]",,
 45288,16692,assay_information,IC50,antimicrobial,Candida albicans ATCC 90028 MFC100 = >20 µM PBS,>,20,,,µM,,,"th)), Candida albicans ATCC 90028 (MFC100 = >20 µM (PBS)), (IC50 = >20 µM)",,
-45289,16693,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,256,,,µg/mL,,,"Acinetobacter baumannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (I",possible_duplicate,
-45290,16693,assay_information,MIC,antimicrobial,MRAB ID: 4367661,>,256,,,µg/mL,,,"umannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (I",possible_duplicate,
-45291,16693,assay_information,MIC,antimicrobial,PRAB ID: 4367992,>,256,,,µg/mL,,,", MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (ID: 4367992) (MIC= >256 µg/mL), Staphyl",possible_duplicate,
+45289,16693,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,256,,,µg/mL,,,"Acinetobacter baumannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (I",,
+45290,16693,assay_information,MIC,antimicrobial,MRAB ID: 4367661,>,256,,,µg/mL,,,"umannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (I",,
+45291,16693,assay_information,MIC,antimicrobial,PRAB ID: 4367992,>,256,,,µg/mL,,,", MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (ID: 4367992) (MIC= >256 µg/mL), Staphyl",,
 45292,16693,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 25923,>,256,,,µg/mL,,,"992) (MIC= >256 µg/mL), Staphylococcus aureus (ATCC 25923) (MIC= >256 µg/mL), Candida",,
 45293,16693,assay_information,MIC,antimicrobial,Candida albicans ATCC 10231,>,256,,,µg/mL,,,"CC 25923) (MIC= >256 µg/mL), Candida albicans (ATCC 10231) (MIC= >256 µg/mL)",,
-45294,16694,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,256,,,µg/mL,,,"Acinetobacter baumannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (I",possible_duplicate,
-45295,16694,assay_information,MIC,antimicrobial,MRAB ID: 4367661,>,256,,,µg/mL,,,"umannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (I",possible_duplicate,
-45296,16694,assay_information,MIC,antimicrobial,PRAB ID: 4367992,>,256,,,µg/mL,,,", MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (ID: 4367992) (MIC= >256 µg/mL), Staphyl",possible_duplicate,
+45294,16694,assay_information,MIC,antimicrobial,Acinetobacter baumannii ATCC 19606,>,256,,,µg/mL,,,"Acinetobacter baumannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (I",,
+45295,16694,assay_information,MIC,antimicrobial,MRAB ID: 4367661,>,256,,,µg/mL,,,"umannii (ATCC 19606) (MIC= >256 µg/mL), MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (I",,
+45296,16694,assay_information,MIC,antimicrobial,PRAB ID: 4367992,>,256,,,µg/mL,,,", MRAB (ID: 4367661) (MIC= >256 µg/mL), PRAB (ID: 4367992) (MIC= >256 µg/mL), Staphyl",,
 45297,16694,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 25923,>,256,,,µg/mL,,,"992) (MIC= >256 µg/mL), Staphylococcus aureus (ATCC 25923) (MIC= >256 µg/mL), Candida",,
 45298,16694,assay_information,MIC,antimicrobial,Candida albicans ATCC 10231,>,256,,,µg/mL,,,"CC 25923) (MIC= >256 µg/mL), Candida albicans (ATCC 10231) (MIC= >256 µg/mL)",,
 45299,16695,assay_information,MBC,antimicrobial,Pseudomonas aeruginosa PAO1,=,0.7,,,µM,,,"Monomer: [Pseudomonas aeruginosa PAO1 (MBC= 0.7 µM), Escheri",,
@@ -50742,10 +50742,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 51365,17849,assay_information,MIC,antimicrobial,Escherichia coli NEB5alpha,=,137.5,,,µg/mL,,,"Escherichia coli NEB5alpha[MIC = 137.5 µg/mL], Escheri",,
 51366,17849,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,550,,,µg/mL,,,"i NEB5alpha[MIC = 137.5 µg/mL], Escherichia coli ATCC 25922[MIC = 550 µg/mL], Bacillu",,
 51367,17849,assay_information,MIC,antimicrobial,Bacillus subtilis ATCC 6051,=,68.8,,,µg/mL,,,"li ATCC 25922[MIC = 550 µg/mL], Bacillus subtilis ATCC 6051[MIC = 68.8 µg/mL]",,
-51368,17850,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922 (0mM Nacl),=,10,,,µM,,,Escherichia coli ATCC 25922(MBC = 10 µM 0mM Nacl),possible_duplicate,
-51369,17850,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),>,40,,,µM,,,"hia coli ATCC 25922(MBC = 10 µM 0mM Nacl), Escherichia coli(MBC = >40 µM 100mM Nac",possible_duplicate,
-51370,17850,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,10,,,µM,,,"cl), Escherichia coli(MBC = >40 µM 100mM Nacl), B. globigii(MBC = 10 µM 0mM Nacl)",possible_duplicate,
-51371,17850,assay_information,MBC,antimicrobial,B. globigii (100mM Nacl),>,40,,,µM,,,"100mM Nacl), B. globigii(MBC = 10 µM 0mM Nacl), B. globigii(MBC = >40 µM 100mM Nac",possible_duplicate,
+51368,17850,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922 (0mM Nacl),=,10,,,µM,,,Escherichia coli ATCC 25922(MBC = 10 µM 0mM Nacl),,
+51369,17850,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),>,40,,,µM,,,"hia coli ATCC 25922(MBC = 10 µM 0mM Nacl), Escherichia coli(MBC = >40 µM 100mM Nac",,
+51370,17850,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,10,,,µM,,,"cl), Escherichia coli(MBC = >40 µM 100mM Nacl), B. globigii(MBC = 10 µM 0mM Nacl)",,
+51371,17850,assay_information,MBC,antimicrobial,B. globigii (100mM Nacl),>,40,,,µM,,,"100mM Nacl), B. globigii(MBC = 10 µM 0mM Nacl), B. globigii(MBC = >40 µM 100mM Nac",,
 51372,17851,assay_information,MIC,antimicrobial,Micrococcus luteus,>,50,,,µM,,,Micrococcus luteus(MIC = >50 µM),,
 51373,17852,assay_information,MIC,antimicrobial,Vibrio litoralis H1,=,11,,,µM,,,"Vibrio litoralis H1(MIC = 11 µM), Microco",,
 51374,17852,assay_information,MIC,antimicrobial,Micrococcus luteus,=,3,,,µM,,,"Vibrio litoralis H1(MIC = 11 µM), Micrococcus luteus(MIC = 3 µM), Staphyl",,
@@ -55728,9 +55728,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 56365,18748,assay_information,IC50,antimicrobial,Candida albicans ATCC 10231,=,50,,,µM,,,". cerevisiae spp(IC50 = 25 µM), Candida albicans ATCC 10231(IC50 = 50 µM), B. cine",,
 56366,18748,assay_information,IC50,antimicrobial,B. cinerea 101,=,25,50,,µM,,,", Candida albicans ATCC 10231(IC50 = 50 µM), B. cinerea 101(IC50 = 25-50 µM)",,
 56367,18749,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922,=,5,,,µM,,,Escherichia coli ATCC 25922(MBC = 5 µM 0mM Nacl),,
-56368,18749,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),>,40,,,µM,,,"chia coli ATCC 25922(MBC = 5 µM 0mM Nacl), Escherichia coli(MBC = >40 µM 100mM Nac",possible_duplicate,
+56368,18749,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),>,40,,,µM,,,"chia coli ATCC 25922(MBC = 5 µM 0mM Nacl), Escherichia coli(MBC = >40 µM 100mM Nac",,
 56369,18749,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,20,,,µM,,,"cl), Escherichia coli(MBC = >40 µM 100mM Nacl), B. globigii(MBC = 20 µM 0mM Nacl)",,
-56370,18749,assay_information,MBC,antimicrobial,B. globigii (100mM Nacl),>,40,,,µM,,,"100mM Nacl), B. globigii(MBC = 20 µM 0mM Nacl), B. globigii(MBC = >40 µM 100mM Nac",possible_duplicate,
+56370,18749,assay_information,MBC,antimicrobial,B. globigii (100mM Nacl),>,40,,,µM,,,"100mM Nacl), B. globigii(MBC = 20 µM 0mM Nacl), B. globigii(MBC = >40 µM 100mM Nac",,
 56371,18750,assay_information,MIC,antimicrobial,Streptococcus mutans UA159,=,10.67,,4,µg/mL,,,"Streptococcus mutans UA159(MIC = 10.67+-4.00 µg/mL), S. muta",,
 56372,18751,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 29213,=,4,,,µM,,,"Staphylococcus aureus ATCC 29213(MIC = 4 µM), Klebsie",,
 56373,18751,assay_information,MIC,antimicrobial,Klebsiella pneumoniae ATCC 700603,>,256,,,µM,,,"TCC 29213(MIC = 4 µM), Klebsiella pneumoniae (ATCC 700603) (MIC = >256 µM), Sacchar",,
@@ -66265,10 +66265,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 66930,20551,assay_information,MIC,antimicrobial,Streptococcus uberis,=,100,,,µg/mL,,,"lococcus epidermidis[MIC = 100 µg/mL], Streptococcus uberis[MIC = 100 µg/mL]",,
 66931,20552,assay_information,MIC,antimicrobial,Escherichia coli,=,0.6,,,µg/mL,,,Escherichia coli(MIC = 0.6 µg/mL),,
 66932,20553,assay_information,MIC,antimicrobial,Escherichia coli,=,0.6,,,µg/mL,,,Escherichia coli(MIC = 0.6 µg/mL),,
-66933,20554,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922 (0mM Nacl),=,40,,,µM,,,Escherichia coli ATCC 25922(MBC = 40 µM 0mM Nacl),possible_duplicate,
-66934,20554,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),>,40,,,µM,,,"hia coli ATCC 25922(MBC = 40 µM 0mM Nacl), Escherichia coli(MBC = >40 µM 100mM Nac",possible_duplicate,
-66935,20554,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,40,,,µM,,,"cl), Escherichia coli(MBC = >40 µM 100mM Nacl), B. globigii(MBC = 40 µM 0mM Nacl)",possible_duplicate,
-66936,20554,assay_information,MBC,antimicrobial,B. globigii (100mM Nacl),>,40,,,µM,,,"100mM Nacl), B. globigii(MBC = 40 µM 0mM Nacl), B. globigii(MBC = >40 µM 100mM Nac",possible_duplicate,
+66933,20554,assay_information,MBC,antimicrobial,Escherichia coli ATCC 25922 (0mM Nacl),=,40,,,µM,,,Escherichia coli ATCC 25922(MBC = 40 µM 0mM Nacl),,
+66934,20554,assay_information,MBC,antimicrobial,Escherichia coli (100mM Nacl),>,40,,,µM,,,"hia coli ATCC 25922(MBC = 40 µM 0mM Nacl), Escherichia coli(MBC = >40 µM 100mM Nac",,
+66935,20554,assay_information,MBC,antimicrobial,B. globigii (0mM Nacl),=,40,,,µM,,,"cl), Escherichia coli(MBC = >40 µM 100mM Nacl), B. globigii(MBC = 40 µM 0mM Nacl)",,
+66936,20554,assay_information,MBC,antimicrobial,B. globigii (100mM Nacl),>,40,,,µM,,,"100mM Nacl), B. globigii(MBC = 40 µM 0mM Nacl), B. globigii(MBC = >40 µM 100mM Nac",,
 66937,20555,assay_information,MIC,antimicrobial,Aeromonas caviae IP67-16T,=,2,,,µM,,,"Aeromonas caviae IP67-16T[MIC = 2 µM], Escheri",,
 66938,20555,assay_information,MIC,antimicrobial,Escherichia coli IP76-24,=,2,,,µM,,,"monas caviae IP67-16T[MIC = 2 µM], Escherichia coli IP76-24[MIC = 2 µM], Enteroc",,
 66939,20555,assay_information,MIC,antimicrobial,Enterococcus faecalis IP103214,=,2,,,µM,,,"ia coli IP76-24[MIC = 2 µM], Enterococcus faecalis IP103214[MIC = 2 µM], Staphyl",,
@@ -77072,9 +77072,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 77774,23063,assay_information,MIC,antimicrobial,T. virens,=,32,,,µM,,,"solani ( MIC= 32 µM), T. rubrum ( MIC= 64 µM), T. virens ( MIC= 32 µM), T. viri",,
 77775,23063,assay_information,MIC,antimicrobial,T. viride,=,64,,,µM,,,"rubrum ( MIC= 64 µM), T. virens ( MIC= 32 µM), T. viride ( MIC= 64 µM)",,
 77776,23071,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO1,=,19.25,,,µM,,,Pseudomonas aeruginosa PAO1 ( MIC= 19.25 µM in MHB me,,
-77777,23071,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO1 (in GTSF-2 medium),=,9.6,,,µM,,,"eudomonas aeruginosa PAO1 ( MIC= 19.25 µM in MHB medium), ( MIC= 9.6 µM in GTSF-2",possible_duplicate,
+77777,23071,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa PAO1 (in GTSF-2 medium),=,9.6,,,µM,,,"eudomonas aeruginosa PAO1 ( MIC= 19.25 µM in MHB medium), ( MIC= 9.6 µM in GTSF-2",,
 77778,23071,assay_information,MIC,antimicrobial,"GTSF-2 medium , Pseudomonas aeruginosa AA2",=,38.5,,,µM,,,"MIC= 9.6 µM in GTSF-2 medium), Pseudomonas aeruginosa AA2 ( MIC= 38.5 µM in MHB me",,
-77779,23071,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa AA2 (in GTSF-2 medium),=,9.6,,,µM,,,"Pseudomonas aeruginosa AA2 ( MIC= 38.5 µM in MHB medium), ( MIC= 9.6 µM in GTSF-2",possible_duplicate,
+77779,23071,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa AA2 (in GTSF-2 medium),=,9.6,,,µM,,,"Pseudomonas aeruginosa AA2 ( MIC= 38.5 µM in MHB medium), ( MIC= 9.6 µM in GTSF-2",,
 77780,23071,assay_information,MIC,antimicrobial,"GTSF-2 medium , Pseudomonas aeruginosa AA44",=,9.6,,,µM,,,"IC= 9.6 µM in GTSF-2 medium), Pseudomonas aeruginosa AA44 ( MIC= 9.6 µM in MHB me",,
 77781,23071,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa AA44 (in GTSF-2 medium),=,2.4,,,µM,,,"Pseudomonas aeruginosa AA44 ( MIC= 9.6 µM in MHB medium), ( MIC= 2.4 µM in GTSF-2",,
 77782,23073,assay_information,MIC,antimicrobial,Escherichia coli D22,=,0.4,0.8,,µM,,,"Escherichia coli D22[MIC = 0.4-0.8 µM], Microco",,
@@ -81978,10 +81978,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 82791,1403,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,0,,,%,16,µg/mL,"0% hemolysis at 64 µg/mL against human red blood cells; 0% hemolysis at 16 µg/mL , 2.5% he",,
 82792,1403,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,2.5,,,%,32,µg/mL,"mL against human red blood cells; 0% hemolysis at 16 µg/mL , 2.5% hemolysis at 32 µg/mL , 10% hem",,
 82793,1403,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,10,,,%,64,µg/mL,"lls; 0% hemolysis at 16 µg/mL , 2.5% hemolysis at 32 µg/mL , 10% hemolysis at 64 µg/mL against s",,
-82794,1404,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,0,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against h,possible_duplicate,
-82795,1404,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,0,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against human red blood cells; 0% hemolysis at 64 µg/mL against s,possible_duplicate,
-82796,1407,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,0,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against h,conflicting_values,
-82797,1407,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,10,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against human red blood cells; 10% hemolysis at 64 µg/mL against s,conflicting_values,
+82794,1404,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,0,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against h,,
+82795,1404,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,0,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against human red blood cells; 0% hemolysis at 64 µg/mL against s,,
+82796,1407,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,0,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against h,,
+82797,1407,hemolytic_activity,%hemolysis,hemolysis,sheep red blood cells,=,10,,,%,64,µg/mL,0% hemolysis at 64 µg/mL against human red blood cells; 10% hemolysis at 64 µg/mL against s,,
 82798,1432,hemolytic_activity,HC50,hemolysis,human red cells,>,100,,,µM,,,human red cells:HC50>100 µM,,
 82799,1433,hemolytic_activity,HC50,hemolysis,human red cells,>,100,,,µM,,,human red cells:HC50>100 µM,,
 82800,1434,hemolytic_activity,HC50,hemolysis,human red cells,=,75,,,µM,,,human red cells:HC50=75 µM,,
@@ -82567,9 +82567,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 83415,3670,hemolytic_activity,%hemolysis,hemolysis,mice red blood cells,=,2,,,%,25,µg/mL,"1% hemolysis at 12.5 µg/mL , 2% hemolysis at 25 µg/mL , 1% hemo",,
 83416,3670,hemolytic_activity,%hemolysis,hemolysis,mice red blood cells,=,1,,,%,50,µg/mL,"1% hemolysis at 12.5 µg/mL , 2% hemolysis at 25 µg/mL , 1% hemolysis at 50 µg/mL , 1.5% he",,
 83417,3670,hemolytic_activity,%hemolysis,hemolysis,mice red blood cells,=,1.5,,,%,100,µg/mL,"g/mL , 2% hemolysis at 25 µg/mL , 1% hemolysis at 50 µg/mL , 1.5% hemolysis at 100 µg/mL , 1.5% he",,
-83418,3670,hemolytic_activity,%hemolysis,hemolysis,mice red blood cells,=,1.5,,,%,200,µg/mL,"L , 1% hemolysis at 50 µg/mL , 1.5% hemolysis at 100 µg/mL , 1.5% hemolysis at 200 µg/mL against m",conflicting_values,
+83418,3670,hemolytic_activity,%hemolysis,hemolysis,mice red blood cells,=,1.5,,,%,200,µg/mL,"L , 1% hemolysis at 50 µg/mL , 1.5% hemolysis at 100 µg/mL , 1.5% hemolysis at 200 µg/mL against m",,
 83419,3670,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,3,,,%,100,µg/mL,", 1.5% hemolysis at 200 µg/mL against mice red blood cells; 3% hemolysis at 100µg/mL , 6% hemo",,
-83420,3670,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,6,,,%,200,µg/mL,"/mL against mice red blood cells; 3% hemolysis at 100µg/mL , 6% hemolysis at 200µg/mL , 10% hem",conflicting_values,
+83420,3670,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,6,,,%,200,µg/mL,"/mL against mice red blood cells; 3% hemolysis at 100µg/mL , 6% hemolysis at 200µg/mL , 10% hem",,
 83421,3670,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,10,,,%,300,µg/mL,"cells; 3% hemolysis at 100µg/mL , 6% hemolysis at 200µg/mL , 10% hemolysis at 300µg/mL , 12% hem",,
 83422,3670,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,12,,,%,500,µg/mL,"/mL , 6% hemolysis at 200µg/mL , 10% hemolysis at 300µg/mL , 12% hemolysis at 500µg/mL against h",,
 83423,3686,hemolytic_activity,LC50,hemolysis,Human erythrocytes,>,500,,,µM,,,Human erythrocytes: LC50>500 µM,,
@@ -84030,7 +84030,7 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 85227,1837,cytotoxicity,CC50,cytotoxicity,MDCK cells,=,83.35,,,µg/mL,,,M); HeLa-ACE2 cells:CC50=61.58 µg/mL (30.31 µM); MDCK cells:CC50=83.35 µg/mL (41.03 µM,,
 85229,1844,cytotoxicity,IC50,cytotoxicity,Display cytotoxic against human gastric cells N87 cell,=,1558,,324,µM,,,Display cytotoxic against human gastric cells(N87 cell:IC50=1558 ± 324µM),,
 85231,1865,cytotoxicity,IC50,cytotoxicity,Rat cardiomyocytes,>,0.6,,,g/L,,,IC50 > 0.6 g/L against R,possible_duplicate,
-85232,1865,cytotoxicity,IC50,cytotoxicity,HEK293,>,0.6,,,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 > 0.6g/L against H,possible_duplicate,
+85232,1865,cytotoxicity,IC50,cytotoxicity,HEK293,>,0.6,,,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 > 0.6g/L against H,,
 85233,1865,cytotoxicity,IC50,anticancer,HeLa,>,0.6,,,g/L,,,L against Rat cardiomyocytes; IC50 > 0.6g/L against HEK293; IC50 > 0.6g/L against H,,
 85235,1888,cytotoxicity,CC50,cytotoxicity,Fcwf-4 cell,>,200,,,µM,,,Fcwf-4 cell:CC50>200 µM,,
 85236,1889,cytotoxicity,CC50,cytotoxicity,Fcwf-4 cell,>,200,,,µM,,,Fcwf-4 cell:CC50>200 µM,,
@@ -84040,10 +84040,10 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 85241,1907,cytotoxicity,IC50,cytotoxicity,HEK293,=,0.28,,0.03,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 = 0.28 ± 0.03 g/L against H,,
 85242,1907,cytotoxicity,IC50,anticancer,HeLa,=,0.23,,0.09,g/L,,,Rat cardiomyocytes; IC50 = 0.28 ± 0.03 g/L against HEK293. IC50 = 0.23 ± 0.09 g/L against H,,
 85243,1908,cytotoxicity,IC50,cytotoxicity,Rat cardiomyocytes,>,0.6,,,g/L,,,IC50 > 0.6 g/L against R,possible_duplicate,
-85244,1908,cytotoxicity,IC50,cytotoxicity,HEK293,>,0.6,,,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 > 0.6g/L against H,possible_duplicate,
+85244,1908,cytotoxicity,IC50,cytotoxicity,HEK293,>,0.6,,,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 > 0.6g/L against H,,
 85245,1908,cytotoxicity,IC50,anticancer,HeLa,>,0.6,,,g/L,,,L against Rat cardiomyocytes; IC50 > 0.6g/L against HEK293. IC50 > 0.6g/L against H,,
 85246,1909,cytotoxicity,IC50,cytotoxicity,Rat cardiomyocytes,>,0.6,,,g/L,,,IC50 > 0.6 g/L against R,possible_duplicate,
-85247,1909,cytotoxicity,IC50,cytotoxicity,HEK293,>,0.6,,,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 > 0.6g/L against H,possible_duplicate,
+85247,1909,cytotoxicity,IC50,cytotoxicity,HEK293,>,0.6,,,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 > 0.6g/L against H,,
 85248,1909,cytotoxicity,IC50,anticancer,HeLa,>,0.6,,,g/L,,,L against Rat cardiomyocytes; IC50 > 0.6g/L against HEK293. IC50 > 0.6g/L against H,,
 85249,1910,cytotoxicity,IC50,cytotoxicity,Rat cardiomyocytes,>,0.6,,,g/L,,,IC50 > 0.6 g/L against R,possible_duplicate,
 85250,1910,cytotoxicity,IC50,cytotoxicity,HEK293,=,0.64,,0.05,g/L,,,IC50 > 0.6 g/L against Rat cardiomyocytes; IC50 = 0.64 ± 0.05 g/L against H,,
@@ -84163,19 +84163,19 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 85434,2313,cytotoxicity,CC50,cytotoxicity,L-02 cells,=,103.77,,,µM,,,CC50= 167.82 µM; HepG2 cells: CC50= 154.24 µM; L-02 cells: CC50= 103.77 µM,,
 85435,2320,cytotoxicity,CC50,cytotoxicity,Vero cells,=,316.8,,,µg/mL,,,Vero cells: CC50=316.8 µg/mL,,
 85436,2322,cytotoxicity,IC50,cytotoxicity,NIH 3T3,=,4,,,mM,,,NIH 3T3: IC50=4 mM,,
-85437,2326,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,possible_duplicate,
-85438,2326,cytotoxicity,IC50,cytotoxicity,Hek293,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293",possible_duplicate,
+85437,2326,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,,
+85438,2326,cytotoxicity,IC50,cytotoxicity,Hek293,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293",,
 85439,2326,cytotoxicity,IC50,anticancer,HeLa,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293, IC50>0.6 g/L on HeLa",,
-85440,2327,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,possible_duplicate,
-85441,2327,cytotoxicity,IC50,cytotoxicity,Hek293,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293",possible_duplicate,
+85440,2327,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,,
+85441,2327,cytotoxicity,IC50,cytotoxicity,Hek293,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293",,
 85442,2327,cytotoxicity,IC50,anticancer,HeLa,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293, IC50>0.6 g/L on HeLa",,
 85443,2328,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,,
 85444,2328,cytotoxicity,IC50,cytotoxicity,Hek293,=,0.28,,0.03,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50=0.28±0.03 g/L on Hek293",,
 85445,2328,cytotoxicity,IC50,anticancer,HeLa,=,0.23,,0.09,g/L,,,".6 g/L on rat cardiomyocytes, IC50=0.28±0.03 g/L on Hek293, IC50=0.23±0.09 g/L on HeLa",,
 85446,2333,cytotoxicity,CC50,cytotoxicity,Baby Hamster Kidney cells BHK-21,=,120.2,,2.5,µg/mL,,,Baby Hamster Kidney cells BHK-21:CC50=120.2±2.5 µg/ml,,
 85447,2334,cytotoxicity,CC50,cytotoxicity,Baby Hamster Kidney cells BHK-21,=,39,,1.2,µg/mL,,,Baby Hamster Kidney cells BHK-21:CC50=39.0±1.2 µg/ml,,
-85448,2336,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,possible_duplicate,
-85449,2336,cytotoxicity,IC50,cytotoxicity,Hek293,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293",possible_duplicate,
+85448,2336,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,,
+85449,2336,cytotoxicity,IC50,cytotoxicity,Hek293,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293",,
 85450,2336,cytotoxicity,IC50,anticancer,HeLa,>,0.6,,,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50>0.6 g/L on Hek293, IC50>0.6 g/L on HeLa",,
 85451,2337,cytotoxicity,IC50,cytotoxicity,rat cardiomyocytes,>,0.6,,,g/L,,,IC50>0.6 g/L on rat ca,,
 85452,2337,cytotoxicity,IC50,cytotoxicity,Hek293,=,0.64,,0.05,g/L,,,"IC50>0.6 g/L on rat cardiomyocytes, IC50=0.64±0.05 g/L on Hek293",,
@@ -86036,9 +86036,9 @@ bioactivity_id,adam_id,source_field,assay_metric,activity_type,target,operator,v
 87470,26001,assay_information,MIC,antimicrobial,Salmonella typhimurium,=,50,,,µg/mL,,,Salmonella typhimurium (MIC = 50 µg/mL),,
 87471,26001,assay_information,MIC,antimicrobial,Klebsiella pneumoniae,=,18.8,,,µg/mL,,,Klebsiella pneumoniae (MIC = 18.8 µg/mL),,
 87472,26001,assay_information,MIC,antimicrobial,Pseudomonas aeruginosa,=,12.5,,,µg/mL,,,Pseudomonas aeruginosa (MIC = 12.5 µg/mL),,
-87473,26001,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,1.5,,,%,25,µM,1.5% hemolysis against human red blood cells at 25 µM,,
+87473,26001,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,1.5,,,%,25,µM,1.5% hemolysis against human red blood cells at 25 µM,conflicting_values,
 87474,26001,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,3,,,%,50,µM,3.0% hemolysis at 50 µM,,
-87475,26001,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,3.3,,,%,25,µM,3.3% hemolysis against human red blood cells at 25 µM,,
+87475,26001,hemolytic_activity,%hemolysis,hemolysis,human red blood cells,=,3.3,,,%,25,µM,3.3% hemolysis against human red blood cells at 25 µM,conflicting_values,
 87476,26002,assay_information,MIC,antimicrobial,Staphylococcus aureus ATCC 25923,=,50,,,µg/mL,,,Staphyolococcus aureus ATCC 25923 (MIC = 50 µg/mL),,
 87477,26002,assay_information,MIC,antimicrobial,Bacillus cereus ATCC 14579,=,12.5,,,µg/mL,,,Bacillus cereus ATCC 14579 (MIC = 12.5 µg/mL),,
 87478,26002,assay_information,MIC,antimicrobial,Escherichia coli ATCC 25922,=,1.56,,,µg/mL,,,Escherichia coli ATCC 25922 (MIC = 1.56 µg/mL),,
