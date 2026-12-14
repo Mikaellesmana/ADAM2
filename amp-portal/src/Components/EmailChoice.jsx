@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 
-// NTOU's webmail runs Mail2000. It has no link that opens a new message with
-// the recipient filled in, so that choice copies the address and opens the
-// sign-in page; the visitor pastes it into the To field.
-const MAIL2000 = "https://mail.ntou.edu.tw/";
-
-const gmailCompose = (email) =>
-  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
+// Opens Gmail's compose window with the address, a subject and a greeting
+// filled in. A message with no subject and no text is one of the strongest
+// signs spam filters (NTOU's included) look for, so never start one empty.
+const SUBJECT = "Question about the ADAM2 database";
+const gmailCompose = (email, name) => {
+  const body = `Hello ${name},\n\n\n\nBest regards,\n`;
+  return "https://mail.google.com/mail/?view=cm&fs=1"
+    + `&to=${encodeURIComponent(email)}`
+    + `&su=${encodeURIComponent(SUBJECT)}`
+    + `&body=${encodeURIComponent(body)}`;
+};
 
 async function copyText(text) {
   try {
@@ -29,9 +33,9 @@ async function copyText(text) {
 }
 
 /**
- * A person's name that, when clicked, asks which mail service to write from:
- * Gmail (opens a new message to them) or NTOU Mail2000 (copies the address
- * and opens the NTOU mail sign-in).
+ * A person's name that, when clicked, shows their address with two choices:
+ * write to them in Gmail (a new message with subject and greeting filled in)
+ * or copy the address for any other mail app.
  */
 export default function EmailChoice({ name, email, className = "" }) {
   const [open, setOpen] = useState(false);
@@ -55,11 +59,6 @@ export default function EmailChoice({ name, email, className = "" }) {
   const toggle = () => {
     setNote("");
     setOpen((v) => !v);
-  };
-
-  const pickMail2000 = async () => {
-    const ok = await copyText(email);
-    setNote(ok ? "Address copied. Paste it into the To field." : `Write to ${email}`);
   };
 
   const pickCopy = async () => {
@@ -121,7 +120,7 @@ export default function EmailChoice({ name, email, className = "" }) {
           <a
             className="mailpick-opt"
             role="menuitem"
-            href={gmailCompose(email)}
+            href={gmailCompose(email, name)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setOpen(false)}
@@ -130,21 +129,6 @@ export default function EmailChoice({ name, email, className = "" }) {
             <span>
               Gmail
               <small>Opens a new message to {name}</small>
-            </span>
-          </a>
-
-          <a
-            className="mailpick-opt"
-            role="menuitem"
-            href={MAIL2000}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={pickMail2000}
-          >
-            <span className="mailpick-badge" style={{ background: "#1d5fa8" }}>M</span>
-            <span>
-              NTOU Mail2000
-              <small>Copies the address and opens NTOU mail</small>
             </span>
           </a>
 
