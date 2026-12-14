@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import useRevealOnScroll from "../useRevealOnScroll";
 import DatabaseStats from "./DatabaseStats";
 import CampusMap from "./CampusMap";
+import EmailChoice from "./EmailChoice";
 import { API_BASE } from "../api";
 
 const guideSteps = [
@@ -52,10 +53,6 @@ const teamMembers = [
   { name: "林承濬", email: "01257171@mail.ntou.edu.tw" },
   { name: "劉玉蕃", email: "01257066@mail.ntou.edu.tw" },
 ];
-
-// Opens Gmail's compose window in a new tab with the address filled in.
-const gmailCompose = (email) =>
-  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
 export default function Guide() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -303,7 +300,7 @@ export default function Guide() {
           color: #1a1a1a;
           margin-bottom: 4px;
         }
-        /* Names are the email links: clicking a name opens a new message. */
+        /* Names are the email links: clicking a name offers Gmail or NTOU Mail2000. */
         .info-card-name a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(168,0,0,0.35); }
         .info-card-name a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -479,7 +476,7 @@ export default function Guide() {
                 <div className="info-card">
                   <p className="info-card-label">Principal Investigator</p>
                   <p className="info-card-name">
-                    <a href={gmailCompose("kchang@ntou.edu.tw")} target="_blank" rel="noopener noreferrer" title="Write to kchang@ntou.edu.tw in Gmail">Kuan Y. Chang</a>
+                    <EmailChoice name="Kuan Y. Chang" email="kchang@ntou.edu.tw" />
                   </p>
                 </div>
 
@@ -489,9 +486,7 @@ export default function Guide() {
                     {teamMembers.map((m, i) => (
                       <li key={m.email} className="team-item">
                         <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
-                        <a className="team-name" href={gmailCompose(m.email)} target="_blank" rel="noopener noreferrer" title={`Write to ${m.email} in Gmail`}>
-                          {m.name}
-                        </a>
+                        <EmailChoice className="team-name" name={m.name} email={m.email} />
                       </li>
                     ))}
                   </ul>
