@@ -300,7 +300,7 @@ export default function Guide() {
           color: #1a1a1a;
           margin-bottom: 4px;
         }
-        /* Names are the email links: clicking a name offers Gmail or NTOU Mail2000. */
+        /* Names are the email links: clicking a name offers Gmail or copying the address. */
         .info-card-name a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(168,0,0,0.35); }
         .info-card-name a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
