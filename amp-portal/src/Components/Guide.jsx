@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import useRevealOnScroll from "../useRevealOnScroll";
 import DatabaseStats from "./DatabaseStats";
+import CampusMap from "./CampusMap";
 import { API_BASE } from "../api";
 
 const guideSteps = [
@@ -585,6 +586,8 @@ export default function Guide() {
               </div>
 
             </div>
+
+            <CampusMap />
           </div>
         </section>
 
