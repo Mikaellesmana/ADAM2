@@ -414,7 +414,8 @@ export default function Layout() {
           <div>
             <p className="footer-col-title">Contact</p>
             <address className="footer-address">
-              <strong>National Taiwan Ocean University</strong>
+              <strong>國立台灣海洋大學</strong>
+              National Taiwan Ocean University<br />
               No. 2, Beining Rd., Zhongzheng Dist.<br />
               Keelung City 202301, Taiwan
             </address>
