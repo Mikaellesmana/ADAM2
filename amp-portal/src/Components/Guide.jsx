@@ -42,18 +42,20 @@ const guideSteps = [
   },
 ];
 
-const teachingAssistants = [
+// The two teaching assistants are listed first, as members 1 and 2.
+const teamMembers = [
   { name: "張艾可", email: "11357033@mail.ntou.edu.tw" },
   { name: "蕭鍇安", email: "11457076@mail.ntou.edu.tw" },
-];
-
-const teamMembers = [
   { name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
   { name: "林偉翔", email: "01257174@mail.ntou.edu.tw" },
   { name: "陳科宇", email: "01257175@mail.ntou.edu.tw" },
   { name: "林承濬", email: "01257171@mail.ntou.edu.tw" },
   { name: "劉玉蕃", email: "01257066@mail.ntou.edu.tw" },
 ];
+
+// Opens Gmail's compose window in a new tab with the address filled in.
+const gmailCompose = (email) =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(email)}`;
 
 export default function Guide() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -477,22 +479,8 @@ export default function Guide() {
                 <div className="info-card">
                   <p className="info-card-label">Principal Investigator</p>
                   <p className="info-card-name">
-                    <a href="mailto:kchang@ntou.edu.tw" title="Email kchang@ntou.edu.tw">Kuan Y. Chang</a>
+                    <a href={gmailCompose("kchang@ntou.edu.tw")} target="_blank" rel="noopener noreferrer" title="Write to kchang@ntou.edu.tw in Gmail">Kuan Y. Chang</a>
                   </p>
-                </div>
-
-                <div className="info-card">
-                  <p className="info-card-label">Teaching Assistants</p>
-                  <ul className="team-list">
-                    {teachingAssistants.map((m, i) => (
-                      <li key={m.email} className="team-item">
-                        <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
-                        <a className="team-name" href={`mailto:${m.email}`} title={`Email ${m.email}`}>
-                          {m.name}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
                 <div className="info-card">
@@ -501,7 +489,7 @@ export default function Guide() {
                     {teamMembers.map((m, i) => (
                       <li key={m.email} className="team-item">
                         <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
-                        <a className="team-name" href={`mailto:${m.email}`} title={`Email ${m.email}`}>
+                        <a className="team-name" href={gmailCompose(m.email)} target="_blank" rel="noopener noreferrer" title={`Write to ${m.email} in Gmail`}>
                           {m.name}
                         </a>
                       </li>
