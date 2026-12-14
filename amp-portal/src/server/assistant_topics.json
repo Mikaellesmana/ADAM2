@@ -25,8 +25,8 @@
       "en": ["how to search", "how do i search", "search page", "advanced search", "filter"],
       "zh": ["怎麼搜尋", "如何搜尋", "搜尋方式", "進階搜尋", "篩選", "查詢方式"],
       "reply": {
-        "en": "On the Search page you can look peptides up by name, source organism, taxonomy, UniProt or PDB ID, sequence, length range, activity, target, structure or reference. Fill in any fields (empty ones are ignored) and press Search. You can also type a name, an ADAM ID or a sequence here and I will look it up.",
-        "zh": "在「Search AMP」頁面可以依名稱、來源物種、分類、UniProt 或 PDB ID、序列、長度範圍、活性、作用對象、結構或文獻搜尋。填寫任意欄位（空白欄位會被忽略）後按 Search 即可。你也可以直接在這裡輸入名稱、ADAM ID 或序列，我會幫你查。"
+        "en": "On the Search page you can look peptides up by ADAM ID, name, source organism, taxonomy, UniProt or PDB ID, sequence, length range, activity, target, structure or reference. Fill in any fields (empty ones are ignored) and press Search. You can also type a name, an ADAM ID or a sequence here and I will look it up.",
+        "zh": "在「Search AMP」頁面可以依 ADAM ID、名稱、來源物種、分類、UniProt 或 PDB ID、序列、長度範圍、活性、作用對象、結構或文獻搜尋。填寫任意欄位（空白欄位會被忽略）後按 Search 即可。你也可以直接在這裡輸入名稱、ADAM ID 或序列，我會幫你查。"
       },
       "links": [["Search AMP", "前往搜尋", "/search"]]
     },

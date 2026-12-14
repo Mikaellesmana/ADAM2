@@ -70,7 +70,7 @@ export default function Layout() {
         .header-logo { display: flex; align-items: center; text-decoration: none; gap: 8px; }
         .header-logo img { height: 38px; width: auto; object-fit: contain; display: block; }
         .header-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
-        /* "A Dataset of Antimicrobial Peptides", with the letters that spell
+        /* "A Database of Antimicrobial Peptides", with the letters that spell
            ADAM in the logo's red. */
         .header-logo-name { font-size: 15px; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; white-space: nowrap; }
         .header-logo-name b, .header-logo-sub b { color: #A80000; font-weight: 700; }
@@ -270,7 +270,7 @@ export default function Layout() {
             <img src="/logo.png" alt="ADAM2" />
             <div className="header-divider" />
             <div className="header-logo-text">
-              <span className="header-logo-name"><b>A</b> <b>D</b>ataset of</span>
+              <span className="header-logo-name"><b>A</b> <b>D</b>atabase of</span>
               <span className="header-logo-sub"><b>A</b>nti<b>m</b>icrobial Peptides</span>
             </div>
           </a>
@@ -396,7 +396,7 @@ export default function Layout() {
             <img src="/logo.png" alt="ADAM" />
             <p className="footer-brand-name">AMP Research Portal</p>
             <p className="footer-brand-tagline">
-              A dataset of antimicrobial peptides with integrated search, prediction and clustering tools.
+              A database of antimicrobial peptides with integrated search, prediction and clustering tools.
             </p>
           </div>
           <div>
@@ -414,16 +414,15 @@ export default function Layout() {
           <div>
             <p className="footer-col-title">Contact</p>
             <address className="footer-address">
-              <strong>國立台灣海洋大學</strong>
-              基隆市中正區北寧路2號<br />
-              National Taiwan Ocean University<br />
-              Keelung, Taiwan
+              <strong>National Taiwan Ocean University</strong>
+              No. 2, Beining Rd., Zhongzheng Dist.<br />
+              Keelung City 202301, Taiwan
             </address>
           </div>
         </div>
         <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }}>
           <div className="footer-bottom">
-            <p className="footer-copy">© 2026 ADAM2 — A Dataset of Antimicrobial Peptides · National Taiwan Ocean University</p>
+            <p className="footer-copy">© 2026 ADAM2 — A Database of Antimicrobial Peptides · National Taiwan Ocean University</p>
             <p className="footer-copy"><a href="/guide">Help</a> · <a href="/guide#contact">Contact</a></p>
           </div>
         </div>

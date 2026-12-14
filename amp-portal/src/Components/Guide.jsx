@@ -48,10 +48,10 @@ const teachingAssistants = [
 
 const teamMembers = [
   { name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
-  { name: "林偉翔", email: "sjjsjsjjjsjj@gmail.com" },
-  { name: "陳科宇", email: "tanky01110111@gmail.com" },
-  { name: "林承濬", email: "kaelanmcgowin@gmail.com" },
-  { name: "劉玉蕃", email: "mikaelesmana27@gmail.com" },
+  { name: "林偉翔", email: "01257174@mail.ntou.edu.tw" },
+  { name: "陳科宇", email: "01257175@mail.ntou.edu.tw" },
+  { name: "林承濬", email: "01257171@mail.ntou.edu.tw" },
+  { name: "劉玉蕃", email: "01257066@mail.ntou.edu.tw" },
 ];
 
 export default function Guide() {
@@ -300,15 +300,9 @@ export default function Guide() {
           color: #1a1a1a;
           margin-bottom: 4px;
         }
-        .info-card-email {
-          font-size: 13px;
-          color: var(--muted);
-        }
-        .info-card-email a {
-          color: var(--accent);
-          text-decoration: none;
-        }
-        .info-card-email a:hover { text-decoration: underline; }
+        /* Names are the email links: clicking a name opens a new message. */
+        .info-card-name a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(168,0,0,0.35); }
+        .info-card-name a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
         .team-list {
           list-style: none;
@@ -333,10 +327,8 @@ export default function Guide() {
           width: 18px;
           flex-shrink: 0;
         }
-        .team-person { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-        .team-name { display: flex; align-items: baseline; gap: 10px; font-size: 14px; font-weight: 500; color: #1a1a1a; }
-        .team-email { font-size: 12.5px; color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
-        .team-email:hover { text-decoration: underline; }
+        .team-name { font-size: 14px; font-weight: 500; color: #1a1a1a; text-decoration: none; border-bottom: 1px solid rgba(168,0,0,0.35); }
+        .team-name:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
         /* Feedback form */
         .form-title {
@@ -483,9 +475,8 @@ export default function Guide() {
               <div data-fade>
                 <div className="info-card">
                   <p className="info-card-label">Principal Investigator</p>
-                  <p className="info-card-name">Kuan Y. Chang</p>
-                  <p className="info-card-email">
-                    <a href="mailto:kchang@ntou.edu.tw">kchang@ntou.edu.tw</a>
+                  <p className="info-card-name">
+                    <a href="mailto:kchang@ntou.edu.tw" title="Email kchang@ntou.edu.tw">Kuan Y. Chang</a>
                   </p>
                 </div>
 
@@ -495,12 +486,9 @@ export default function Guide() {
                     {teachingAssistants.map((m, i) => (
                       <li key={m.email} className="team-item">
                         <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
-                        <div className="team-person">
-                          <span className="team-name">
-                            {m.name}
-                          </span>
-                          <a className="team-email" href={`mailto:${m.email}`}>{m.email}</a>
-                        </div>
+                        <a className="team-name" href={`mailto:${m.email}`} title={`Email ${m.email}`}>
+                          {m.name}
+                        </a>
                       </li>
                     ))}
                   </ul>
@@ -512,12 +500,9 @@ export default function Guide() {
                     {teamMembers.map((m, i) => (
                       <li key={m.email} className="team-item">
                         <span className="team-index">{String(i + 1).padStart(2, "0")}</span>
-                        <div className="team-person">
-                          <span className="team-name">
-                            {m.name}
-                          </span>
-                          <a className="team-email" href={`mailto:${m.email}`}>{m.email}</a>
-                        </div>
+                        <a className="team-name" href={`mailto:${m.email}`} title={`Email ${m.email}`}>
+                          {m.name}
+                        </a>
                       </li>
                     ))}
                   </ul>

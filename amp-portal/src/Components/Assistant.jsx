@@ -15,8 +15,8 @@ const PAGE_INTRO = [
     en: ["Structure Search", "Upload a .pdb file and Foldseek finds AMPs with a similar 3D structure."],
     zh: ["結構搜尋", "上傳 .pdb 檔，Foldseek 會找出 3D 結構相似的抗菌胜肽。"] }],
   [/^\/search/, {
-    en: ["Search AMP", "Filter the database by name, sequence, length, activity, organism, structure or reference. Combine fields to narrow it down."],
-    zh: ["搜尋 AMP", "可依名稱、序列、長度、活性、來源生物、結構或文獻篩選資料庫，多個條件可以一起使用。"] }],
+    en: ["Search AMP", "Filter the database by ADAM ID, name, sequence, length, activity, organism, structure or reference. Combine fields to narrow it down."],
+    zh: ["搜尋 AMP", "可依 ADAM ID、名稱、序列、長度、活性、來源生物、結構或文獻篩選資料庫，多個條件可以一起使用。"] }],
   [/^\/(result|cluster\/)/, {
     en: ["Peptide entry", "Everything ADAM knows about this peptide: its sequence, activity, source organism, structure and references."],
     zh: ["胜肽資料", "這裡是這筆胜肽的完整資料：序列、活性、來源生物、結構與參考文獻。"] }],
