@@ -85,21 +85,22 @@ const related = [
 // Newest first. Older entries are left as written: they describe the site as it
 // was at the time, not as it is now.
 const updates = [
-  { date: "Dec 2026", title: "資料庫修正（v5）", body: "逐筆對照各來源資料庫的原始下載檔，修正合併時留下的問題：139 個把不同化合物（D 型位置、兩端修飾不同）併在一起的分子已依來源拆開，D／L 型依 DRAMP、CAMP 原始序列重算；活性數據的實驗對象（菌株、病毒、紅血球物種）依原文位置重新核對並更正錯位；補回 DRAMP 有寫但原本缺漏的活性原文；16 筆完全重複的記錄合併，舊編號會自動轉到保留的記錄。數值本身沒有更動。" },
-  { date: "Dec 2026", title: "資料庫修正（v4）", body: "依外部審閱意見修正 ADAM2 資料庫：環狀／線狀的判定改為「只有主鏈頭尾相接才算 Cyclic」，雙硫鍵不再算環狀（Cyclic 由 1,385 個分子修正為 812 個，cyclotide、θ-defensin 等補標回來）；抗腫瘤數據從細胞毒性分出為獨立類別；抗病毒數據加上標準化病毒名；溶血實驗對象補回物種；合成來源的寫法與部分拼字統一。肽段與記錄筆數不變。" },
-  { date: "Dec 2026", title: "AI 助理改名與活性圖示", body: "AI 助理由「八八」改名為「Pepi」；搜尋結果的活性改以圖示呈現，滑鼠移到圖示上即顯示活性名稱；說明頁移除學號；預測系統頁 ESM-C FLM 標示置中；相關資料庫圖片重新製作，統一外框與大小並提高解析度；說明頁的資料庫統計加入 UpSet 圖，顯示每個胜肽由哪些來源資料庫收錄。" },
-  { date: "Dec 2026", title: "首頁統計與說明文字修正", body: "首頁統計改以胜肽為單位：抗菌肽數、實驗驗證的胜肽數、直接整合的 6 個資料庫與 PubMed 論文數；Binding target 改名為 Molecular target 並整理拼字；UniProt 與 PubMed 編號各自連結；說明頁加入助教聯絡方式；序列搜尋改用目前資料庫重建（由 26,788 條增至 55,761 條序列）；修正多處與實際功能不符的說明文字。" },
-  { date: "Dec 2026", title: "網站內容更新", body: "首頁統計改為肽段記錄、不重複肽段、來源資料庫與實驗驗證筆數；AI 助理命名為「八八」；胜肽頁的活性以圖示呈現；搜尋頁加上簡介，範例改用 LL-37、Magainin 2 等知名抗菌肽；結構搜尋結果顯示檔名與叢集全名；叢集網絡圖的線條粗細依相似度呈現；相關資料庫加上圖示並更新連結（dbAMP 官網已恢復）。" },
-  { date: "Dec 2026", title: "資料庫更新（2026 年 12 月版）", body: "改用重新整理的 ADAM2 資料庫，收錄 57,472 筆肽段。來源分類依 NCBI Taxonomy 重新判定（未知來源由 6,204 筆降至 3,056 筆）、文獻由 7,080 篇整併為 6,178 篇、活性分類整理為 32 類；9 筆完全重複的記錄已併入保留的記錄，舊網址會自動轉到新記錄。" },
-  { date: "Dec 2026", title: "更新相關資料庫連結", body: "CAMP 與 DRAMP 改用官方新網址，dbAMP 改連到 dbAMP 3.0 官網。" },
-  { date: "Oct 2026", title: "新增資料下載頁面", body: "可直接下載完整資料集（CSV）與所有序列（FASTA），檔案由目前的資料庫即時產生，筆數隨資料庫更新。" },
-  { date: "Oct 2026", title: "新版 ADAM2 標誌", body: "全站更換為 ADAM2 標誌，並沿用原標誌的深紅色調；在桌機與手機上皆可清楚顯示。" },
-  { date: "Oct 2026", title: "說明頁新增資料庫統計", body: "新增肽段來源、活性分佈與序列長度圖表，數據皆由即時資料計算，並說明「未分類」條目的組成。" },
-  { date: "Oct 2026", title: "預測模型以平衡資料重新訓練", body: "AMP 與非 AMP 序列各 29,213 筆；SVM、HMM 與 ESM-C FLM 的五折交叉驗證準確率分別為 89.2%、84.5% 與 94.8%。" },
-  { date: "Oct 2026", title: "資料庫擴充至 57,385 筆", body: "網站改用最新版 ADAM2 資料庫，收錄 57,385 筆肽段資料（原為 26,788 筆）。" },
-  { date: "May 2025", title: "系統重建完成", body: "前端採用 React 18 搭配 Vite 全面重建，介面現代化並支援響應式排版，操作體驗大幅提升。" },
-  { date: "May 2025", title: "叢集瀏覽功能上線", body: "新增前 30 個結構叢集瀏覽頁面，整合 RCSB PDB 結構縮圖與序列相似性網絡圖，支援全螢幕檢視。" },
-  { date: "May 2025", title: "預測系統整合完成", body: "SVM 與 HMM 預測管線成功整合至新系統，使用者可直接透過網頁介面提交序列並取得預測結果。" },
+  { date: "Dec 2026", title: "Site revisions", body: "ADAM2 is now described as a database throughout, and the whole site is in English (Pepi still answers in English or Chinese). The search bar finds an entry by its ADAM ID. Each activity icon has its own colour. Team members on the Help page are linked to their email by name. Lactoferrin was added to the examples in Sequence Search and the Prediction System." },
+  { date: "Dec 2026", title: "Database corrections (v5)", body: "Every merged record was checked against the original download files of its source databases, and the problems left by the merge were fixed. 139 molecules that had joined different compounds (different D-residue positions or end modifications) were split by source, and their D/L forms were recalculated from the original DRAMP and CAMP sequences. The test organisms of the activity data (strains, viruses, red-blood-cell species) were checked against the position in the original text and misplaced ones corrected. Activity text that DRAMP records but was missing here was added back. 16 exact duplicate records were merged, and their old IDs now redirect to the kept record. No measured values were changed." },
+  { date: "Dec 2026", title: "Database corrections (v4)", body: "The ADAM2 database was corrected following external review. A peptide now counts as Cyclic only when its backbone is joined head to tail, so disulfide bonds alone no longer make it cyclic (Cyclic molecules went from 1,385 to 812, and cyclotides and θ-defensins are now labelled correctly). Antitumor data were separated from cytotoxicity into a category of their own. Antiviral data now carry standardised virus names. Hemolysis tests have their species restored. The spelling of synthetic sources and some other terms was made consistent. Peptide and record counts are unchanged." },
+  { date: "Dec 2026", title: "AI assistant renamed, activity icons", body: "The AI assistant is now called Pepi. Search results show activities as icons; hover over an icon to see the activity name. Student numbers were removed from the Help page. The ESM-C FLM label on the Prediction System page is centred. The related-database images were remade with the same frame and size at a higher resolution. The database statistics on the Help page gained an UpSet plot showing which source databases list each peptide." },
+  { date: "Dec 2026", title: "Home page figures and text corrections", body: "Home page figures now count peptides: antimicrobial peptides, experimentally validated peptides, the 6 databases integrated directly, and PubMed papers. Binding target was renamed Molecular target and its spelling tidied. UniProt and PubMed IDs each link separately. The Help page lists the teaching assistants' contacts. Sequence Search was rebuilt from the current database (from 26,788 to 55,761 sequences). Several descriptions that did not match what the tools actually do were corrected." },
+  { date: "Dec 2026", title: "Site content update", body: "Home page figures now show peptide records, unique peptides, source databases and validated entries. The AI assistant was given a name. Activities on the peptide page are shown as icons. The search pages gained introductions, and their examples now use well-known AMPs such as LL-37 and Magainin 2. Structure Search results show the file name and the full cluster name. Line widths in the cluster network follow similarity. Related databases have logos and updated links (the dbAMP site is back online)." },
+  { date: "Dec 2026", title: "Database update (December 2026 release)", body: "The site now uses the reorganised ADAM2 database with 57,472 peptide records. Origins were reassigned with NCBI Taxonomy (unknown origins fell from 6,204 to 3,056), references were consolidated from 7,080 to 6,178 papers, and activities were grouped into 32 classes. 9 exact duplicate records were merged into the kept record, and their old URLs redirect to it." },
+  { date: "Dec 2026", title: "Related database links updated", body: "CAMP and DRAMP now use their new official addresses, and dbAMP links to the dbAMP 3.0 site." },
+  { date: "Oct 2026", title: "New download page", body: "The full database (CSV) and all sequences (FASTA) can be downloaded directly. The files are generated from the current database, so their counts follow each update." },
+  { date: "Oct 2026", title: "New ADAM2 logo", body: "The whole site now uses the ADAM2 logo, keeping the deep red of the original. It displays clearly on both desktop and mobile." },
+  { date: "Oct 2026", title: "Database statistics on the Help page", body: "New charts of peptide origins, activity distribution and sequence length, all computed from live data, with an explanation of what the Unclassified entries are." },
+  { date: "Oct 2026", title: "Prediction models retrained on balanced data", body: "29,213 AMP and 29,213 non-AMP sequences. Five-fold cross-validation accuracy is 89.2% for SVM, 84.5% for HMM and 94.8% for ESM-C FLM." },
+  { date: "Oct 2026", title: "Database expanded to 57,385 entries", body: "The site now uses the latest ADAM2 database with 57,385 peptide entries (previously 26,788)." },
+  { date: "May 2025", title: "System rebuilt", body: "The front end was rebuilt with React 18 and Vite, with a modern, responsive interface." },
+  { date: "May 2025", title: "Cluster browsing launched", body: "New pages browse the top 30 structural clusters, with RCSB PDB structure thumbnails and sequence similarity networks that can be viewed full screen." },
+  { date: "May 2025", title: "Prediction system integrated", body: "The SVM and HMM prediction pipelines were integrated into the new system, so sequences can be submitted from the web page and results returned directly." },
 ];
 
 export default function HomePage() {
@@ -501,13 +502,13 @@ export default function HomePage() {
       {/* Hero */}
       <section className="hero">
         <div className="hero-inner">
-          <p className="hero-eyebrow">ADAM2 · A Dataset of Antimicrobial Peptides</p>
+          <p className="hero-eyebrow">ADAM2 · A Database of Antimicrobial Peptides</p>
           <h1 className="hero-title" ref={heroRef}>
             Structure, function &amp; activity of <em>antimicrobial peptides</em>
           </h1>
           <p className="hero-sub">
             Antimicrobial peptides from six public databases, merged into one curated
-            dataset with structure, activity and literature annotations, plus prediction
+            database with structure, activity and literature annotations, plus prediction
             and clustering tools.
           </p>
           <div className="hero-actions">
@@ -593,7 +594,7 @@ export default function HomePage() {
                 <p>
                   <strong>ADAM is a curated database of antimicrobial peptides (AMPs)</strong> collected
                   from published literature and public repositories. Entries from six source databases
-                  are merged into one dataset, checked for duplicates and errors, and annotated with
+                  are merged into one database, checked for duplicates and errors, and annotated with
                   structural and functional data.
                 </p>
                 <p>
@@ -618,7 +619,7 @@ export default function HomePage() {
                 <li><a href="/search">Search by activity</a></li>
                 <li><a href="/cluster">Browse structural fold clusters</a></li>
                 <li><a href="/prediction">Run activity prediction</a></li>
-                <li><a href="/download">Download full dataset</a></li>
+                <li><a href="/download">Download full database</a></li>
                 <li><a href="/guide">Read the help page</a></li>
               </ul>
             </div>

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
-import ActivityIcon from "./ActivityIcon";
+import ActivityIcon, { activityColor } from "./ActivityIcon";
 import TaxonomyBadge, { TaxonomyIcon, taxonomyGroup } from "./TaxonomyBadge";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -629,11 +629,12 @@ export default function Search() {
           position: relative;
           display: inline-flex; align-items: center; justify-content: center;
           width: 24px; height: 24px; border-radius: 6px;
-          background: #fdf0f0; color: var(--accent, #c93333);
+          /* --act is the activity's own colour, set on each chip. */
+          background: color-mix(in srgb, var(--act, #c93333) 11%, #fff); color: var(--act, #c93333);
           cursor: default; outline: none;
         }
-        .act-chip:hover, .act-chip:focus-visible { background: #f7dcdc; }
-        .act-chip:focus-visible { box-shadow: 0 0 0 2px var(--accent, #c93333); }
+        .act-chip:hover, .act-chip:focus-visible { background: color-mix(in srgb, var(--act, #c93333) 22%, #fff); }
+        .act-chip:focus-visible { box-shadow: 0 0 0 2px var(--act, #c93333); }
         .act-chip::after {
           content: attr(data-tip);
           position: absolute; bottom: calc(100% + 6px); left: 50%;
@@ -764,7 +765,7 @@ export default function Search() {
             </div>
             <div>
               <div className="srch-page-title">Search Antimicrobial Peptides</div>
-              <div className="srch-page-desc">Search AMP looks peptides up by what is recorded about them: name, sequence, activity, source organism, structure or paper. Fill in one or more fields and every peptide that matches all of them is listed.</div>
+              <div className="srch-page-desc">Search AMP looks peptides up by what is recorded about them: ADAM ID, name, sequence, activity, source organism, structure or paper. Fill in one or more fields and every peptide that matches all of them is listed.</div>
             </div>
           </div>
         </div>
@@ -783,6 +784,7 @@ export default function Search() {
 
                 {/* Identification */}
                 <SearchSection title="Peptide Identification" tag="ID" open={sections.id} onToggle={() => toggleSection("id")}>
+                  <div className="srch-field"><label>ADAM ID</label><SInput name="Adam_ID" placeholder="e.g. ADAM2_000052, 52, 609" value={filters.Adam_ID} onChange={handleChange} /></div>
                   <div className="srch-field"><label>Peptide Name</label><SInput name="Peptide_Name" placeholder="e.g. LL-37" value={filters.Peptide_Name} onChange={handleChange} /></div>
                   <div className="srch-field"><label>Source</label><SInput name="Source" placeholder="e.g. Homo sapiens" value={filters.Source} onChange={handleChange} /></div>
                   <div className="srch-field"><label>Taxonomy</label><SInput name="Tax" placeholder="e.g. Amphibian, Mammal, Plant" value={filters.Tax} onChange={handleChange} /></div>
@@ -946,7 +948,8 @@ export default function Search() {
                               {label === "Activity" && value ? (
                                 <span className="result-meta-value result-acts">
                                   {[...new Set(String(value).split(/[;,]/).map((a) => a.trim()).filter(Boolean))].map((a) => (
-                                    <span className="act-chip" key={a} data-tip={a} role="img" aria-label={a} tabIndex={0}>
+                                    <span className="act-chip" key={a} data-tip={a} role="img" aria-label={a} tabIndex={0}
+                                      style={{ "--act": activityColor(a) }}>
                                       <ActivityIcon activity={a} size={15} />
                                     </span>
                                   ))}
@@ -1002,7 +1005,7 @@ export default function Search() {
                   </svg>
                 </div>
                 <h2>Search the AMP Database</h2>
-                <p>Use the filters on the left to query peptides by name, sequence, biological activity, structure, or literature references.</p>
+                <p>Use the filters on the left to query peptides by ADAM ID, name, sequence, biological activity, structure, or literature references.</p>
                 <div className="welcome-hints">
                   {[
                     dbCount ? `${dbCount.toLocaleString()} peptide records` : "Curated peptide records",

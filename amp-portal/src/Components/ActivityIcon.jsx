@@ -2,7 +2,8 @@ import React from "react";
 
 // One small line icon per activity class, so a peptide's activities read at a
 // glance (a bacterium for Antibacterial, a mushroom for Antifungal, ...).
-// Drawn on a 24x24 grid with the current text colour. Classes without their
+// Each picture has its own colour (ICON_COLOR), so different activities can be
+// told apart at a glance even before the shape is read. Classes without their
 // own picture fall back to a peptide chain.
 
 export const ICON_STROKE = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" };
@@ -134,13 +135,45 @@ const BY_CLASS = {
   "non-antimicrobial": "noEntry", "non-antibacterial": "noEntry",
 };
 
+// Picture -> colour. Hues are spread so the classes that often appear together
+// (Antibacterial, Gram-positive, Gram-negative, Antifungal, Antiviral,
+// Anticancer, Antiparasitic, Insecticidal) never share one; all are dark
+// enough to read on white.
+export const ICON_COLOR = {
+  bacterium: "#2e7d32", // green
+  gramPos:   "#1565c0", // blue
+  gramNeg:   "#d81b60", // pink
+  fungus:    "#a0522d", // sienna
+  virus:     "#ef6c00", // orange
+  cancer:    "#7b1fa2", // purple
+  parasite:  "#827717", // olive
+  insect:    "#00838f", // cyan
+  blood:     "#c62828", // red
+  cellBurst: "#6d4c41", // brown
+  biofilm:   "#607d8b", // blue grey
+  toxin:     "#b8860b", // dark gold
+  flame:     "#f4511e", // red orange
+  bandage:   "#00897b", // teal
+  shield:    "#3949ab", // indigo
+  nerve:     "#ab47bc", // orchid
+  noEntry:   "#757575", // grey
+  peptide:   "#263238", // charcoal
+};
+
 export function activityIconName(activity) {
   return BY_CLASS[String(activity ?? "").trim().toLowerCase()] || "peptide";
 }
 
-export default function ActivityIcon({ activity, size = 14, className }) {
+export function activityColor(activity) {
+  return ICON_COLOR[activityIconName(activity)];
+}
+
+// The icon draws in its activity's colour; pass plain to use the surrounding
+// text colour instead.
+export default function ActivityIcon({ activity, size = 14, className, plain = false }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={className} {...ICON_STROKE}>
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={className}
+      style={plain ? undefined : { color: activityColor(activity) }} {...ICON_STROKE}>
       {ICONS[activityIconName(activity)]}
     </svg>
   );

@@ -297,7 +297,7 @@ export default function DatabaseStats() {
       <p className="section-desc" data-fade>
         A snapshot of what is currently in ADAM — where the peptides come from,
         how long they are, and what they are reported to act against. Figures are
-        computed from the live dataset, so they track the database as it grows.
+        computed from the live database, so they update as it grows.
       </p>
     </>
   );

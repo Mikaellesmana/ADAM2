@@ -281,7 +281,7 @@ export default function Result() {
 
           {activities.length > 0 && (
             <div className="res-hero-tags">
-              {activities.map((a) => <span className="res-hero-tag" key={a} title={a}><ActivityIcon activity={a} size={17} />{a}</span>)}
+              {activities.map((a) => <span className="res-hero-tag" key={a} title={a}><ActivityIcon activity={a} size={17} plain />{a}</span>)}
             </div>
           )}
 

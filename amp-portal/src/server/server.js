@@ -372,15 +372,32 @@ app.get("/api/peptide/:id", (req, res) => {
   res.json({ ...peptides[row], id });
 });
 
+// The ADAM ID filter takes one or more IDs in any common form: "ADAM2_000052",
+// "ADAM_52", "52" or "#52", separated by commas or spaces. It matches the ID
+// exactly (52 does not also find 520 or 1052), and an ID that was merged into
+// another record finds the record it was merged into.
+function parseAdamIds(value) {
+  const ids = new Set();
+  for (const token of String(value).split(/[\s,;]+/)) {
+    const m = /^(?:#|ADAM2?_?)?0*(\d{1,6})$/i.exec(token.trim());
+    if (!m) continue;
+    const n = Number(m[1]);
+    ids.add(rowByNo.has(n) ? n : (ID_REDIRECTS[n] ?? n));
+  }
+  return ids;
+}
+
 app.post("/api/search", (req, res) => {
   const filters = req.body;
   console.log("Filters received:", filters);
+  const adamIds = filters.Adam_ID ? parseAdamIds(filters.Adam_ID) : null;
 
   const results = peptides
     .map((p, index) => ({ ...p, id: adamNo(index) }))
     .filter(peptide => {
       return Object.entries(filters).every(([key, value]) => {
         if (value === null || value === undefined || value === "") return true;
+        if (key === "Adam_ID") return adamIds.has(peptide.id);
         if (key === "minLength") return (peptide.Sequence_Length ?? 0)    >= Number(value);
         if (key === "maxLength") return (peptide.Sequence_Length ?? 9999) <= Number(value);
         const cell = String(peptide[key] ?? "").toLowerCase();
