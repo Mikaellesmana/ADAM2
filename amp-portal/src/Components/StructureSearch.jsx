@@ -178,7 +178,7 @@ export default function StructureSearch() {
           </a>
           <p className="ss-eyebrow" data-fade>Foldseek · Structure Search</p>
           <h1 className="ss-title" data-fade>PDB structure<br /><em>similarity search</em></h1>
-          <p className="ss-sub" data-fade>Structure Search compares the 3D shape of a structure you upload (.pdb) with the structures of ADAM's 136 fold clusters, using Foldseek. It finds peptides that fold like yours even when their sequences look different.</p>
+          <p className="ss-sub" data-fade>Structure Search compares the 3D shape of a structure you upload (.pdb) with the experimental structures in ADAM2's fold clusters, using Foldseek. It finds peptides that fold like yours even when their sequences look different.</p>
           <span className="ss-badge" data-fade>Structure-based · 3D comparison</span>
         </div>
       </section>
