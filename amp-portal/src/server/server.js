@@ -484,18 +484,12 @@ function sequencesWithPrefix(prefix) {
 }
 
 // What esm_outputs.js needs to know about the database: sequences by their
-// first 30 residues, whether a sequence is in it at all (to file each ESM
-// structure under the peptide its residues really spell), and the order of
-// the entries (the ESM files were made in that order, so a file's save time
-// tells which entry it belongs to when its 30-residue name is shared).
-let sequenceSet = null;
+// first 30 residues, and the order of the entries (the ESM files were made in
+// that order, so a file's save time tells which entry it belongs to when its
+// 30-residue name is shared).
 let rowsBySequence = null;
 const esmDb = {
   withPrefix: sequencesWithPrefix,
-  has(sequence) {
-    if (!sequenceSet) sequenceSet = new Set(peptides.map((p) => cleanSequence(p.Sequence)));
-    return sequenceSet.has(sequence);
-  },
   rowsOf(sequence) {
     if (!rowsBySequence) {
       rowsBySequence = new Map();
