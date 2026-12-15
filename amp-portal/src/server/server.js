@@ -10,6 +10,7 @@ const { inferOrigin, fillFromSequence, fillFromFamily } = require("./origin_cura
 const { createAssistant } = require("./assistant");
 const aiInfo = require("./assistant_ai");
 const researchResults = require("./research_results");
+const esmOutputs = require("./esm_outputs");
 
 const SERVER_DIR  = __dirname;
 const PYTHON_DIR  = path.join(SERVER_DIR, "python");
@@ -442,15 +443,45 @@ app.get("/api/clusters/:id", (req, res) => {
   // Link the cluster to the current database: for each PDB entry, the ADAM
   // peptides whose record cites that PDB ID, and the number of distinct ADAM
   // peptides across the whole cluster.
-  const seen = new Set();
+  const seen = new Map();
   const entries = (data.entries || []).map((e) => {
     const pdb4 = String(e.pdb_id ?? "").slice(0, 4).toUpperCase();
     const adam = /^[0-9][A-Z0-9]{3}$/.test(pdb4) ? peptidesForPdb(pdb4) : [];
-    adam.forEach((p) => seen.add(p.id));
+    adam.forEach((p) => { if (!seen.has(p.id)) seen.set(p.id, { ...p, pdb: pdb4 }); });
     return { ...e, adamCount: adam.length, adam: adam.slice(0, 5) };
   });
-  res.json({ ...data, entries, adamPeptides: seen.size });
+
+  // Those ADAM peptides that have ESM results (structure, plots, feature
+  // descriptions) in Protein_ESM_Outputs / protein_output_downloads.
+  const esm = [];
+  for (const p of seen.values()) {
+    const row = rowByNo.get(p.id);
+    const sequence = row === undefined ? "" : cleanSequence(peptides[row].Sequence);
+    const record = sequence && esmOutputs.forSequence(sequence, sequencesWithPrefix);
+    if (record) esm.push({ ...p, sequence, length: sequence.length, available: record.available });
+  }
+  esm.sort((a, b) => b.available.length - a.available.length || a.id - b.id);
+  res.json({ ...data, entries, adamPeptides: seen.size, esmCount: esm.length, esm: esm.slice(0, 200) });
 });
+
+const cleanSequence = (s) => String(s ?? "").replace(/\s/g, "").toUpperCase();
+
+// 30-residue prefix -> the database sequences starting with it. ESM output
+// files for longer sequences are named by their first 30 residues.
+let prefixIndex = null;
+function sequencesWithPrefix(prefix) {
+  if (!prefixIndex) {
+    prefixIndex = new Map();
+    for (const p of peptides) {
+      const s = cleanSequence(p.Sequence);
+      if (s.length <= 30) continue;
+      const key = s.slice(0, 30);
+      if (!prefixIndex.has(key)) prefixIndex.set(key, new Set());
+      prefixIndex.get(key).add(s);
+    }
+  }
+  return [...(prefixIndex.get(prefix) || [])];
+}
 
 // PDB ID (4 characters, upper case) -> ADAM peptides citing it. Built on first use.
 let peptidesByPdb = null;
@@ -1270,18 +1301,45 @@ app.get("/api/peptides/by-sequence", (req, res) => {
 });
 
 /* ===========================
-   RESEARCH RESULTS — AlphaFold / ESMFold archives
+   RESEARCH RESULTS — AlphaFold archives, ESM output folders
 =========================== */
 // research_results.js reads files straight out of the ZIP archives in
-// AlphaFold/ and esmfold/ at the project root, plus
-// sequence_analysis_results.json; nothing is unpacked.
+// AlphaFold/ at the project root, plus sequence_analysis_results.json;
+// nothing is unpacked. esm_outputs.js reads the ESM folders in amp-portal/.
 app.get("/api/research/catalog", (req, res) => {
   try {
-    res.json({ esmfold: researchResults.listEsmfold(), alphafold: researchResults.listAlphafold() });
+    res.json({ alphafold: researchResults.listAlphafold(), esmCount: esmOutputs.count(sequencesWithPrefix) });
   } catch (error) {
     console.error("Research archive catalog error:", error);
     res.status(500).json({ error: "Could not read research result archives." });
   }
+});
+
+/* ESM results (esm_outputs.js): paged search, one sequence's detail, files. */
+app.get("/api/research/esm", (req, res) => {
+  const page = Math.max(0, parseInt(req.query.page, 10) || 0);
+  const size = Math.min(100, Math.max(1, parseInt(req.query.size, 10) || 24));
+  try { res.json(esmOutputs.search({ q: req.query.q || "", page, size }, sequencesWithPrefix)); }
+  catch (error) {
+    console.error("ESM output index error:", error);
+    res.status(500).json({ error: "Could not read the ESM output folders." });
+  }
+});
+
+app.get("/api/research/esm/item", (req, res) => {
+  const item = esmOutputs.detail(req.query.seq, sequencesWithPrefix);
+  if (!item) return res.status(404).json({ error: "No ESM results for this sequence." });
+  res.json(item);
+});
+
+app.get("/api/research/esm/file", (req, res) => {
+  const full = esmOutputs.filePath(req.query.file);
+  if (!full) return res.status(404).json({ error: "File not found." });
+  const types = { ".pdb": "chemical/x-pdb", ".png": "image/png", ".txt": "text/plain; charset=utf-8" };
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Cache-Control", "public, max-age=86400");
+  res.type(types[path.extname(full).toLowerCase()] || "application/octet-stream");
+  res.sendFile(full);
 });
 
 app.get("/api/research/sequence-analysis", (req, res) => {
@@ -1294,7 +1352,7 @@ app.get("/api/research/sequence-analysis", (req, res) => {
 
 app.get("/api/research/file", (req, res) => {
   const { dataset, file } = req.query;
-  if (!["esmfold", "alphafold"].includes(dataset) || typeof file !== "string") {
+  if (dataset !== "alphafold" || typeof file !== "string") {
     return res.status(400).json({ error: "Unknown dataset or file." });
   }
   try {

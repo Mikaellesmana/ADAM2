@@ -6,8 +6,8 @@ const zlib = require("zlib");
 
 const PROJECT_DIR = path.resolve(__dirname, "..", "..", "..");
 const ROOT = PROJECT_DIR;
+// ESMFold results now come from folders on disk (esm_outputs.js).
 const ARCHIVES = {
-  esmfold: [path.join(ROOT, "esmfold", "ESMFold2_outputs-20261116T192516Z-1-001.zip")],
   alphafold: fs.existsSync(path.join(ROOT, "AlphaFold"))
     ? fs.readdirSync(path.join(ROOT, "AlphaFold"), { withFileTypes: true })
       .filter((entry) => entry.isFile() && entry.name.toLowerCase().endsWith(".zip"))
@@ -83,26 +83,6 @@ function readEntry(entry) {
   } finally { fs.closeSync(fd); }
 }
 
-function listEsmfold() {
-  const files = indexFor("esmfold");
-  const records = new Map();
-  for (const [name, file] of files) {
-    const match = name.match(/^ESMFold2_outputs\/([^/]+)\/([^/]+)$/);
-    if (!match) continue;
-    const [, sequence, filename] = match;
-    const ext = path.extname(filename).toLowerCase();
-    if (![".pdb", ".png", ".html", ".json", ".csv"].includes(ext)) continue;
-    if (!records.has(sequence)) records.set(sequence, { id: sequence, sequence, files: {} });
-    const record = records.get(sequence);
-    const key = ({ ".pdb": "structure", ".png": "plot", ".html": "viewer", ".json": filename.replace(/\.json$/i, ""), ".csv": filename.replace(/\.csv$/i, "") })[ext];
-    // Prefer the stable named artifacts when archives contain similarly named files.
-    if (key === "structure" || key === "plot" || key === "viewer" || !record.files[key]) record.files[key] = name;
-    record.fileSizes ||= {};
-    record.fileSizes[key] = file.size;
-  }
-  return [...records.values()].map(({ fileSizes, ...record }) => ({ ...record, available: Object.keys(record.files), bytes: fileSizes }));
-}
-
 function listAlphafold() {
   const files = indexFor("alphafold");
   const records = new Map();
@@ -140,4 +120,4 @@ function sequenceAnalysis() {
   return JSON.parse(fs.readFileSync(filename, "utf8"));
 }
 
-module.exports = { listEsmfold, listAlphafold, alphafoldForCluster, fileFor, readEntry, sequenceAnalysis };
+module.exports = { listAlphafold, alphafoldForCluster, fileFor, readEntry, sequenceAnalysis };

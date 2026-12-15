@@ -270,6 +270,9 @@ export default function ClusterList() {
         .cd-seq-link { font-family: var(--mono); font-size: 12px; background: var(--cream); color: var(--accent); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--border); display: inline-block; text-decoration: none; }
         .cd-pfam-link { color: var(--accent); font-size: 12px; font-family: var(--mono); text-decoration: none; display: block; }
         .cd-pfam-link:hover { text-decoration: underline; }
+        .cd-esm-table .cd-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); font-size: 11px; }
+        .cd-esm-open { font-size: 12.5px; color: var(--accent); text-decoration: none; white-space: nowrap; }
+        .cd-esm-open:hover { text-decoration: underline; }
 
         @media (max-width: 900px) {
           .cl-hero, .cd-topbar { padding-left: 20px; padding-right: 20px; }
@@ -328,6 +331,8 @@ export default function ClusterList() {
           .cd-entries-table td:nth-child(5)::before { content: "Pfam"; }
           .cd-entries-table td:nth-child(6)::before { content: "CATH"; }
           .cd-entries-table td:nth-child(7)::before { content: "SCOP"; }
+          .cd-esm-table tbody tr { display: block; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+          .cd-esm-table td { padding: 3px 0 !important; }
 
           /* Detail top bar and pagination: fit one phone-width line each. */
           .cd-topbar-inner { gap: 8px; }
@@ -382,6 +387,11 @@ export default function ClusterList() {
                     <div className="cd-hero-stat" title="Peptides in the current ADAM database whose record cites one of this cluster's PDB entries">
                       <span className="cd-hero-stat-val">{detail.adamPeptides ?? "—"}</span>
                       <span className="cd-hero-stat-lbl">ADAM Peptides</span>
+                    </div>
+                    <div className="cd-hero-divider" />
+                    <div className="cd-hero-stat" title="Of those peptides, the ones with ESM results: structure, feature plots and feature descriptions">
+                      <span className="cd-hero-stat-val">{detail.esmCount ?? "—"}</span>
+                      <span className="cd-hero-stat-lbl">With ESM Results</span>
                     </div>
                   </div>
                 )}
@@ -553,6 +563,51 @@ export default function ClusterList() {
                           })}
                       </tbody>
                     </table>
+                  </div>
+
+                  <p className="cd-section-label" style={{ marginTop: 40 }}>ESM Results for this Cluster's ADAM Peptides</p>
+                  <div className="cl-table-wrap">
+                    <div className="cl-table-header">
+                      <div className="cl-table-header-title">
+                        <span className="cl-count-badge">{detail.esmCount ?? 0}</span>
+                        Peptides with an ESMFold structure, feature plots or feature descriptions
+                      </div>
+                    </div>
+                    {detail.esm?.length ? (
+                      <table className="cl-table cd-esm-table">
+                        <thead>
+                          <tr>
+                            <th>ADAM Peptide</th>
+                            <th>PDB</th>
+                            <th>Length</th>
+                            <th>Available</th>
+                            <th></th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {detail.esm.map((p) => (
+                            <tr key={p.id}>
+                              <td><a className="cd-adam-link" href={`/result/${p.id}`} title={p.name || p.adamId}>{p.name || p.adamId}</a></td>
+                              <td><span className="cd-chain">{p.pdb}</span></td>
+                              <td>{p.length} aa</td>
+                              <td>
+                                {p.available.map((k) => (
+                                  <span className="cd-tag" key={k}>{{ structure: "Structure", plot: "Plots", descriptions: "Features" }[k]}</span>
+                                ))}
+                              </td>
+                              <td><a className="cd-esm-open" href={`/research-results?seq=${encodeURIComponent(p.sequence)}`}>View results →</a></td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    ) : (
+                      <div className="cl-empty" style={{ padding: "28px 16px" }}><p>None of this cluster's ADAM peptides have ESM results yet.</p></div>
+                    )}
+                    {detail.esmCount > (detail.esm?.length || 0) && (
+                      <p style={{ fontSize: 12, color: "var(--muted)", padding: "10px 16px" }}>
+                        Showing the first {detail.esm.length} of {detail.esmCount}. All are in <a href="/research-results" style={{ color: "var(--accent)" }}>Research Results</a>.
+                      </p>
+                    )}
                   </div>
                 </>
               )}
