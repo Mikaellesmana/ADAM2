@@ -26,4 +26,5 @@ dist-ssr
 # ESM result folders (~1.6 GB) live only on the server; esm_outputs.js reads them
 Protein_ESM_Outputs/
 protein_output_downloads/
+ESMFOLD2/
 src/server/esm_structure_index.json

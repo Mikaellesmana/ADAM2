@@ -201,9 +201,9 @@ function EsmDetail({item}) {
     <h2>{data.sequence || data.id}</h2>
     <div className="research-meta">ESM results · {data.length ? `${data.length} residues` : "full sequence not recorded (file name cut to 30 residues)"}<br/>Available: {data.available.map((k)=>ESM_KIND[k]).join(" · ")}</div>
     {data.sequence && <AdamLinks sequence={data.sequence} />}
-    {files.structure&&<><div className="research-structure"><PDBViewer clusterId={data.id} structureUrl={ESM_FILE_URL(files.structure)} height={378}/></div></>}
+    {files.structure&&<><div className="research-structure"><PDBViewer clusterId={data.id} structureUrl={ESM_FILE_URL(files.structure)+(files.structure.toLowerCase().endsWith(".cif")?"&as=pdb":"")} height={378}/></div></>}
     <div className="research-links">
-      {files.structure&&<a href={ESM_FILE_URL(files.structure)} download={`${name}_structure.pdb`}>Download structure (PDB)</a>}
+      {files.structure&&(()=>{const cif=files.structure.toLowerCase().endsWith(".cif");return <a href={ESM_FILE_URL(files.structure)} download={`${name}_structure.${cif?"cif":"pdb"}`}>Download structure ({cif?"mmCIF":"PDB"})</a>;})()}
       {files.plot&&<a href={ESM_FILE_URL(files.plot)} target="_blank" rel="noreferrer">Open plots</a>}
       {files.descriptions&&<a href={ESM_FILE_URL(files.descriptions)} target="_blank" rel="noreferrer">Open descriptions (text)</a>}
     </div>

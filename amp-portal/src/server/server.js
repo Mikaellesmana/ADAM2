@@ -1356,9 +1356,14 @@ app.get("/api/research/esm/item", (req, res) => {
 app.get("/api/research/esm/file", (req, res) => {
   const full = esmOutputs.filePath(req.query.file);
   if (!full) return res.status(404).json({ error: "File not found." });
-  const types = { ".pdb": "chemical/x-pdb", ".png": "image/png", ".txt": "text/plain; charset=utf-8" };
+  const types = { ".pdb": "chemical/x-pdb", ".cif": "chemical/x-cif", ".png": "image/png", ".txt": "text/plain; charset=utf-8" };
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Cache-Control", "public, max-age=86400");
+  // ?as=pdb gives an mmCIF structure as PDB text, for the 3D viewer.
+  if (req.query.as === "pdb" && path.extname(full).toLowerCase() === ".cif") {
+    try { return res.type("chemical/x-pdb").send(esmOutputs.cifToPdb(full)); }
+    catch { return res.status(500).json({ error: "Could not read the structure." }); }
+  }
   res.type(types[path.extname(full).toLowerCase()] || "application/octet-stream");
   res.sendFile(full);
 });
