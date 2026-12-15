@@ -13,21 +13,20 @@
 // A sequence can have any subset of the three files.
 //
 // Several long sequences can share the same first 30 residues, so their files
-// share a name. A description says whose it is on its second line. A plot does
-// not, so a plot with a shared name is placed by when it was saved: the files
+// share a name. A description says whose it is on its second line. A plot or
+// structure does not, so one with a shared name is placed by when it was
+// saved: the files
 // were made in database order, so the description files saved just before and
 // after it give a range of database entries, and the one entry in that range
 // whose sequence fits the name is the owner. (Tested on the ~42,000 files
 // whose owner is already known: none placed wrongly; the rest are left out.)
 //
-// Structure files are NOT trusted by name: when they were made, most were
-// saved under the wrong sequence's name (only ~40 of ~14,000 hold the protein
-// their name says). So each structure's residues are read from its ATOM
-// records and it is filed under the sequence it really contains: its own
-// name, another ADAM peptide, or (no match in the database) not shown at all.
-// The residues read (and each description's sequence line) are saved in
-// esm_structure_index.json next to this file, keyed by file size and time, so a
-// restart reads only new or changed files.
+// Structures are filed by their file name, like the other two kinds. (A check
+// in Dec 2026 found that most structure files' residues do not spell the
+// sequence in their name; the team chose to show them by name anyway.)
+// Each description's sequence line is saved in esm_structure_index.json next
+// to this file, keyed by file size and time, so a restart reads only new or
+// changed files.
 //
 // ESM_OUTPUT_DIR can point at another folder that holds the two folders.
 const fs = require("fs");
@@ -38,14 +37,12 @@ const FOLDERS = ["Protein_ESM_Outputs", "protein_output_downloads"];
 const FILE_RE = /^([A-Z]+)(_truncated)?_(descriptions\.txt|plots\.png|structure\.pdb)$/;
 const KIND = { "descriptions.txt": "descriptions", "plots.png": "plot", "structure.pdb": "structure" };
 const KIND_ORDER = ["structure", "plot", "descriptions"];
-const STRUCTURE_CACHE = path.join(__dirname, "esm_structure_index.json");
+const SEQUENCE_CACHE = path.join(__dirname, "esm_structure_index.json");
 // The most database entries two neighbouring description files may be apart
-// for a plot saved between them to be placed by date.
+// for a file saved between them to be placed by date.
 const MAX_GAP = 400;
-const THREE = { ALA: "A", ARG: "R", ASN: "N", ASP: "D", CYS: "C", GLN: "Q", GLU: "E", GLY: "G", HIS: "H", ILE: "I",
-  LEU: "L", LYS: "K", MET: "M", PHE: "F", PRO: "P", SER: "S", THR: "T", TRP: "W", TYR: "Y", VAL: "V" };
 
-let index = null;   // { bySeq: Map(seq -> record), list: [record], structures: {...counts} }
+let index = null;   // { bySeq: Map(seq -> record), list: [record], sharedNames: {...counts} }
 
 function firstLines(file, count) {
   const fd = fs.openSync(file, "r");
@@ -56,22 +53,8 @@ function firstLines(file, count) {
   } finally { fs.closeSync(fd); }
 }
 
-/** The one-letter sequence of the residues in a PDB file's ATOM records. */
-function pdbSequence(file) {
-  const seen = new Set();
-  let out = "";
-  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
-    if (!line.startsWith("ATOM") || line.length < 27) continue;
-    const key = line.slice(21, 27);   // chain + residue number + insertion code
-    if (seen.has(key)) continue;
-    seen.add(key);
-    out += THREE[line.slice(17, 20).trim()] || "X";
-  }
-  return out;
-}
-
-function readStructureCache() {
-  try { return JSON.parse(fs.readFileSync(STRUCTURE_CACHE, "utf8")).files || {}; }
+function readSequenceCache() {
+  try { return JSON.parse(fs.readFileSync(SEQUENCE_CACHE, "utf8")).files || {}; }
   catch { return {}; }
 }
 
@@ -114,11 +97,11 @@ function datePlacer(descriptions, db) {
 
 /**
  * Builds the index. db.withPrefix(prefix) gives the database sequences that
- * start with a 30-residue prefix; db.has(sequence) says whether a sequence is
- * in the database; db.rowsOf(sequence) and db.at(row) give the entry order.
+ * start with a 30-residue prefix; db.rowsOf(sequence) and db.at(row) give
+ * the entry order.
  */
 function build(db) {
-  const cache = readStructureCache();
+  const cache = readSequenceCache();
   const nextCache = {};
   // The sequence a file holds, read once and then kept while the file is unchanged.
   const cachedSequence = (rel, st, read) => {
@@ -128,8 +111,7 @@ function build(db) {
     return seq;
   };
 
-  const perFolder = [];        // [{ descriptions: [{t, sequence}], others: [file] }]
-  const structureFiles = [];
+  const perFolder = [];        // [{ descriptions: [file], files: [file] }]
   for (const folder of FOLDERS) {
     const dir = path.join(BASE, folder);
     const entry = { descriptions: [], files: [] };
@@ -140,7 +122,6 @@ function build(db) {
       if (!m) continue;
       const kind = KIND[m[3]];
       const rel = `${folder}/${name}`;
-      if (kind === "structure") { structureFiles.push(rel); continue; }
       let st;
       try { st = fs.statSync(path.join(dir, name)); } catch { continue; }
       const file = { rel, kind, prefix: m[1], truncated: Boolean(m[2]), t: st.mtimeMs, sequence: null };
@@ -157,10 +138,10 @@ function build(db) {
     if (!bySeq.has(key)) bySeq.set(key, { id: key, sequence, truncatedName, files: {} });
     return bySeq.get(key);
   };
-  const plots = { sharedName: 0, byDate: 0, byDescription: 0, unplaced: 0 };
+  const sharedNames = { files: 0, byDate: 0, byDescription: 0, unplaced: 0 };   // plots and structures
   for (const { descriptions, files } of perFolder) {
     const place = db && db.rowsOf ? datePlacer(descriptions, db) : () => null;
-    // Description sequences by name in this folder, the fallback for a plot.
+    // Description sequences by name in this folder, the fallback for a plot or structure.
     const described = new Map(descriptions.map((d) => [d.prefix + (d.truncated ? "_t" : ""), d.sequence]));
     for (const f of files) {
       let sequence = f.truncated ? null : f.prefix;
@@ -169,13 +150,13 @@ function build(db) {
         if (candidates.length === 1) sequence = candidates[0];
         else if (f.kind === "descriptions") sequence = f.sequence && f.sequence.startsWith(f.prefix) ? f.sequence : null;
         else {
-          plots.sharedName++;
+          sharedNames.files++;
           sequence = place(f.t, f.prefix);
-          if (sequence) plots.byDate++;
+          if (sequence) sharedNames.byDate++;
           else {
             const d = described.get(f.prefix + "_t");
             sequence = d && d.startsWith(f.prefix) ? d : null;
-            if (sequence) plots.byDescription++; else plots.unplaced++;
+            if (sequence) sharedNames.byDescription++; else sharedNames.unplaced++;
           }
         }
       }
@@ -184,28 +165,13 @@ function build(db) {
     }
   }
 
-  // Structures go to the sequence their residues spell, never just their name.
-  const counts = { files: structureFiles.length, ownName: 0, otherPeptide: 0, notInDatabase: 0, duplicate: 0 };
-  for (const rel of structureFiles) {
-    let sequence;
-    try { sequence = cachedSequence(rel, fs.statSync(path.join(BASE, rel)), pdbSequence); }
-    catch { continue; }
-    const m = FILE_RE.exec(rel.split("/")[1]);
-    const named = m[2] ? sequence.startsWith(m[1]) : sequence === m[1];
-    const known = bySeq.has(sequence) || (db && db.has(sequence));
-    if (!known) { counts.notInDatabase++; continue; }
-    const record = recordFor(sequence, sequence, sequence.length > 30);
-    if (record.files.structure) { counts.duplicate++; continue; }
-    record.files.structure = rel;
-    if (named) counts.ownName++; else counts.otherPeptide++;
-  }
-  try { fs.writeFileSync(STRUCTURE_CACHE, JSON.stringify({ note: "Sequences read from ESM structure and description files; rebuilt automatically.", files: nextCache })); }
-  catch (e) { console.warn("Could not save the ESM structure index:", e.message); }
+  try { fs.writeFileSync(SEQUENCE_CACHE, JSON.stringify({ note: "Sequence lines read from ESM description files; rebuilt automatically.", files: nextCache })); }
+  catch (e) { console.warn("Could not save the ESM sequence index:", e.message); }
 
   const list = [...bySeq.values()].sort((a, b) => a.id.localeCompare(b.id));
   for (const r of list) r.available = KIND_ORDER.filter((k) => r.files[k]);
-  index = { bySeq, list, structures: counts, plots };
-  console.log(`ESM outputs: ${list.length} sequences; plots with a shared name ${JSON.stringify(plots)}; structures ${JSON.stringify(counts)}`);
+  index = { bySeq, list, sharedNames };
+  console.log(`ESM outputs: ${list.length} sequences; plots and structures with a shared name ${JSON.stringify(sharedNames)}`);
   return index;
 }
 
