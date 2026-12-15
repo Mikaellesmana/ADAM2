@@ -28,13 +28,24 @@
 // to this file, keyed by file size and time, so a restart reads only new or
 // changed files.
 //
-// ESM_OUTPUT_DIR can point at another folder that holds the two folders.
+// ESMFOLD2/ holds a newer ESMFold run: AMPnnnnnn.cif structures. Their ID is
+// not the ADAM2 number (AMP000001 is not ADAM2_000001), so each file's
+// residues are read from its atom records and it is filed under the database
+// sequence it spells; a file that spells no database sequence is left out.
+// These structures are checked, so for a sequence that has one it replaces a
+// structure filed only by name from the two older folders.
+//
+// ESM_OUTPUT_DIR can point at another folder that holds these folders.
 const fs = require("fs");
 const path = require("path");
 
 const BASE = process.env.ESM_OUTPUT_DIR || path.resolve(__dirname, "..", "..");
 const FOLDERS = ["Protein_ESM_Outputs", "protein_output_downloads"];
 const FILE_RE = /^([A-Z]+)(_truncated)?_(descriptions\.txt|plots\.png|structure\.pdb)$/;
+const ESMFOLD2 = "ESMFOLD2";
+const ESMFOLD2_RE = /^AMP\d{6}\.cif$/;
+const THREE = { ALA: "A", ARG: "R", ASN: "N", ASP: "D", CYS: "C", GLN: "Q", GLU: "E", GLY: "G", HIS: "H", ILE: "I",
+  LEU: "L", LYS: "K", MET: "M", PHE: "F", PRO: "P", SER: "S", THR: "T", TRP: "W", TYR: "Y", VAL: "V" };
 const KIND = { "descriptions.txt": "descriptions", "plots.png": "plot", "structure.pdb": "structure" };
 const KIND_ORDER = ["structure", "plot", "descriptions"];
 const SEQUENCE_CACHE = path.join(__dirname, "esm_structure_index.json");
@@ -56,6 +67,52 @@ function firstLines(file, count) {
 function readSequenceCache() {
   try { return JSON.parse(fs.readFileSync(SEQUENCE_CACHE, "utf8")).files || {}; }
   catch { return {}; }
+}
+
+/** The one-letter sequence of the residues in an mmCIF file's atom_site loop. */
+function cifSequence(file) {
+  const cols = [];
+  const seen = new Set();
+  let out = "";
+  for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+    if (line.startsWith("_atom_site.")) { cols.push(line.slice(11).trim()); continue; }
+    if (!cols.length) continue;
+    if (!line.startsWith("ATOM") && !line.startsWith("HETATM")) { if (out && line.startsWith("#")) break; continue; }
+    const f = line.trim().split(/\s+/);
+    const key = `${f[cols.indexOf("label_asym_id")]}:${f[cols.indexOf("label_seq_id")]}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out += THREE[f[cols.indexOf("label_comp_id")]] || "X";
+  }
+  return out;
+}
+
+/**
+ * An mmCIF file's atom_site records as PDB text. The ESMFold mmCIF files hold
+ * little more than the atoms, which the 3D viewer's mmCIF reader cannot load,
+ * so the viewer is given this PDB version (the download stays the .cif).
+ */
+function cifToPdb(file) {
+  const cols = [];
+  const out = [];
+  for (const line of fs.readFileSync(file, "utf8").split(/\r?\n/)) {
+    if (line.startsWith("_atom_site.")) { cols.push(line.slice(11).trim()); continue; }
+    if (!cols.length) continue;
+    if (!line.startsWith("ATOM") && !line.startsWith("HETATM")) { if (out.length && line.startsWith("#")) break; continue; }
+    const f = line.trim().split(/\s+/);
+    const v = (name, fallback = "") => { const i = cols.indexOf(name); const x = i < 0 ? undefined : f[i]; return x === undefined || x === "." || x === "?" ? fallback : x; };
+    const element = v("type_symbol").slice(0, 2);
+    const atom = v("auth_atom_id", v("label_atom_id")).replace(/^"|"$/g, "");
+    const name = atom.length < 4 && element.length === 1 ? ` ${atom}`.padEnd(4) : atom.padEnd(4).slice(0, 4);
+    const num = (x, w, d) => Number(x).toFixed(d).padStart(w);
+    out.push(
+      v("group_PDB", "ATOM").padEnd(6) + String(Number(v("id", out.length + 1)) % 100000).padStart(5) + " " + name + " " +
+      v("auth_comp_id", v("label_comp_id")).padStart(3) + " " + v("auth_asym_id", v("label_asym_id", "A")).slice(0, 1) +
+      String(v("auth_seq_id", v("label_seq_id", "0"))).padStart(4) + "    " +
+      num(v("Cartn_x", 0), 8, 3) + num(v("Cartn_y", 0), 8, 3) + num(v("Cartn_z", 0), 8, 3) +
+      num(v("occupancy", 1), 6, 2) + num(v("B_iso_or_equiv", 0), 6, 2) + "          " + element.padStart(2));
+  }
+  return out.join("\n") + "\nEND\n";
 }
 
 /** The sequence on a description file's second line, or "". */
@@ -165,13 +222,32 @@ function build(db) {
     }
   }
 
-  try { fs.writeFileSync(SEQUENCE_CACHE, JSON.stringify({ note: "Sequence lines read from ESM description files; rebuilt automatically.", files: nextCache })); }
+  // ESMFOLD2 structures go to the database sequence their residues spell.
+  const esmfold2 = { files: 0, placed: 0, replacedByName: 0, notInDatabase: 0, duplicate: 0 };
+  const dir2 = path.join(BASE, ESMFOLD2);
+  if (fs.existsSync(dir2)) {
+    for (const name of fs.readdirSync(dir2).filter((n) => ESMFOLD2_RE.test(n)).sort()) {
+      const rel = `${ESMFOLD2}/${name}`;
+      let sequence;
+      try { sequence = cachedSequence(rel, fs.statSync(path.join(dir2, name)), cifSequence); }
+      catch { continue; }
+      esmfold2.files++;
+      if (!db || !db.rowsOf || !db.rowsOf(sequence).length) { esmfold2.notInDatabase++; continue; }
+      const record = recordFor(sequence, sequence, sequence.length > 30);
+      if (record.files.structure && record.files.structure.startsWith(`${ESMFOLD2}/`)) { esmfold2.duplicate++; continue; }
+      if (record.files.structure) esmfold2.replacedByName++;
+      record.files.structure = rel;
+      esmfold2.placed++;
+    }
+  }
+
+  try { fs.writeFileSync(SEQUENCE_CACHE, JSON.stringify({ note: "Sequences read from ESM description and ESMFOLD2 structure files; rebuilt automatically.", files: nextCache })); }
   catch (e) { console.warn("Could not save the ESM sequence index:", e.message); }
 
   const list = [...bySeq.values()].sort((a, b) => a.id.localeCompare(b.id));
   for (const r of list) r.available = KIND_ORDER.filter((k) => r.files[k]);
-  index = { bySeq, list, sharedNames };
-  console.log(`ESM outputs: ${list.length} sequences; plots and structures with a shared name ${JSON.stringify(sharedNames)}`);
+  index = { bySeq, list, sharedNames, esmfold2 };
+  console.log(`ESM outputs: ${list.length} sequences; plots and structures with a shared name ${JSON.stringify(sharedNames)}; ESMFOLD2 ${JSON.stringify(esmfold2)}`);
   return index;
 }
 
@@ -240,7 +316,9 @@ function detail(sequence, db) {
 function filePath(rel) {
   if (typeof rel !== "string") return null;
   const [folder, name, extra] = rel.split("/");
-  if (extra !== undefined || !FOLDERS.includes(folder) || !FILE_RE.test(name || "")) return null;
+  if (extra !== undefined) return null;
+  const known = FOLDERS.includes(folder) ? FILE_RE.test(name || "") : folder === ESMFOLD2 && ESMFOLD2_RE.test(name || "");
+  if (!known) return null;
   const full = path.join(BASE, folder, name);
   return fs.existsSync(full) ? full : null;
 }
@@ -248,4 +326,4 @@ function filePath(rel) {
 /** Builds the index now (at startup), so the first visitor does not wait. */
 function warm(db) { ensure(db); }
 
-module.exports = { search, count, forSequence, detail, filePath, warm };
+module.exports = { search, count, forSequence, detail, filePath, warm, cifToPdb };

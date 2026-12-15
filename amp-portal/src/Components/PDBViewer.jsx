@@ -34,7 +34,7 @@ export default function PDBViewer({ clusterId, structureUrl, height = 350, first
       const fileUrl = structureUrl || `/pdb/${clusterId}.pdb`;
       const parsedUrl = new URL(fileUrl, window.location.href);
       const sourceName = parsedUrl.searchParams.get("file") || parsedUrl.pathname;
-      const ext = structureUrl ? (sourceName.split(".").pop() || "pdb") : "pdb";
+      const ext = structureUrl ? (parsedUrl.searchParams.get("as") || sourceName.split(".").pop() || "pdb") : "pdb";
       stage.loadFile(fileUrl, { ext })
         .then(component => {
           if (cancelled) return;
