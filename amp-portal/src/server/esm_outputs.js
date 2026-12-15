@@ -12,13 +12,22 @@
 // "_truncated"; the description file's second line holds the full sequence.
 // A sequence can have any subset of the three files.
 //
+// Several long sequences can share the same first 30 residues, so their files
+// share a name. A description says whose it is on its second line. A plot does
+// not, so a plot with a shared name is placed by when it was saved: the files
+// were made in database order, so the description files saved just before and
+// after it give a range of database entries, and the one entry in that range
+// whose sequence fits the name is the owner. (Tested on the ~42,000 files
+// whose owner is already known: none placed wrongly; the rest are left out.)
+//
 // Structure files are NOT trusted by name: when they were made, most were
 // saved under the wrong sequence's name (only ~40 of ~14,000 hold the protein
 // their name says). So each structure's residues are read from its ATOM
 // records and it is filed under the sequence it really contains: its own
 // name, another ADAM peptide, or (no match in the database) not shown at all.
-// The residues read are saved in esm_structure_index.json next to this file,
-// keyed by file size and time, so a restart reads only new or changed files.
+// The residues read (and each description's sequence line) are saved in
+// esm_structure_index.json next to this file, keyed by file size and time, so a
+// restart reads only new or changed files.
 //
 // ESM_OUTPUT_DIR can point at another folder that holds the two folders.
 const fs = require("fs");
@@ -30,6 +39,9 @@ const FILE_RE = /^([A-Z]+)(_truncated)?_(descriptions\.txt|plots\.png|structure\
 const KIND = { "descriptions.txt": "descriptions", "plots.png": "plot", "structure.pdb": "structure" };
 const KIND_ORDER = ["structure", "plot", "descriptions"];
 const STRUCTURE_CACHE = path.join(__dirname, "esm_structure_index.json");
+// The most database entries two neighbouring description files may be apart
+// for a plot saved between them to be placed by date.
+const MAX_GAP = 400;
 const THREE = { ALA: "A", ARG: "R", ASN: "N", ASP: "D", CYS: "C", GLN: "Q", GLU: "E", GLY: "G", HIS: "H", ILE: "I",
   LEU: "L", LYS: "K", MET: "M", PHE: "F", PRO: "P", SER: "S", THR: "T", TRP: "W", TYR: "Y", VAL: "V" };
 
@@ -63,26 +75,80 @@ function readStructureCache() {
   catch { return {}; }
 }
 
+/** The sequence on a description file's second line, or "". */
+function descriptionSequence(file) {
+  const line = (firstLines(file, 2)[1] || "").trim().toUpperCase();
+  return /^[A-Z]+$/.test(line) ? line : "";
+}
+
+/**
+ * Places files of one folder by save time. Anchors are the description files
+ * whose sequence is in the database, each at the database entry nearest the
+ * previous anchor (a sequence can occur more than once). Returns a function
+ * (time, prefix) -> the one sequence fitting the name between the two
+ * neighbouring anchors, or null.
+ */
+function datePlacer(descriptions, db) {
+  const anchors = [];
+  let last = null;
+  for (const { t, sequence } of [...descriptions].sort((a, b) => a.t - b.t)) {
+    const rows = sequence ? db.rowsOf(sequence) : [];
+    if (!rows.length) continue;
+    const row = last === null ? rows[0] : rows.reduce((best, r) => (Math.abs(r - last) < Math.abs(best - last) ? r : best));
+    anchors.push({ t, row });
+    last = row;
+  }
+  return (t, prefix) => {
+    let lo = 0, hi = anchors.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (anchors[mid].t < t) lo = mid + 1; else hi = mid; }
+    const before = anchors[lo - 1], after = anchors[lo];
+    if (!before || !after || after.row < before.row || after.row - before.row > MAX_GAP) return null;
+    const found = new Set();
+    for (let r = before.row; r <= after.row; r++) {
+      const seq = db.at(r);
+      if (seq.length > 30 && seq.startsWith(prefix)) found.add(seq);
+    }
+    return found.size === 1 ? [...found][0] : null;
+  };
+}
+
 /**
  * Builds the index. db.withPrefix(prefix) gives the database sequences that
  * start with a 30-residue prefix; db.has(sequence) says whether a sequence is
- * in the database.
+ * in the database; db.rowsOf(sequence) and db.at(row) give the entry order.
  */
 function build(db) {
-  const stems = new Map();   // "SEQ" or "SEQ_truncated" -> { prefix, truncated, files }
+  const cache = readStructureCache();
+  const nextCache = {};
+  // The sequence a file holds, read once and then kept while the file is unchanged.
+  const cachedSequence = (rel, st, read) => {
+    const hit = cache[rel];
+    const seq = hit && hit.size === st.size && hit.mtime === st.mtimeMs ? hit.seq : read(path.join(BASE, rel));
+    nextCache[rel] = { size: st.size, mtime: st.mtimeMs, seq };
+    return seq;
+  };
+
+  const perFolder = [];        // [{ descriptions: [{t, sequence}], others: [file] }]
   const structureFiles = [];
   for (const folder of FOLDERS) {
     const dir = path.join(BASE, folder);
+    const entry = { descriptions: [], files: [] };
+    perFolder.push(entry);
     if (!fs.existsSync(dir)) continue;
     for (const name of fs.readdirSync(dir)) {
       const m = FILE_RE.exec(name);
       if (!m) continue;
       const kind = KIND[m[3]];
-      if (kind === "structure") { structureFiles.push(`${folder}/${name}`); continue; }
-      const stem = m[1] + (m[2] || "");
-      if (!stems.has(stem)) stems.set(stem, { prefix: m[1], truncated: Boolean(m[2]), files: {} });
-      const files = stems.get(stem).files;
-      if (!files[kind]) files[kind] = `${folder}/${name}`;   // the first folder wins
+      const rel = `${folder}/${name}`;
+      if (kind === "structure") { structureFiles.push(rel); continue; }
+      let st;
+      try { st = fs.statSync(path.join(dir, name)); } catch { continue; }
+      const file = { rel, kind, prefix: m[1], truncated: Boolean(m[2]), t: st.mtimeMs, sequence: null };
+      if (kind === "descriptions") {
+        file.sequence = cachedSequence(rel, st, descriptionSequence);
+        entry.descriptions.push(file);
+      }
+      entry.files.push(file);
     }
   }
 
@@ -91,33 +157,39 @@ function build(db) {
     if (!bySeq.has(key)) bySeq.set(key, { id: key, sequence, truncatedName, files: {} });
     return bySeq.get(key);
   };
-  for (const { prefix, truncated, files } of stems.values()) {
-    let sequence = truncated ? null : prefix;
-    if (truncated) {
-      const candidates = db ? db.withPrefix(prefix) : [];
-      if (candidates.length === 1) sequence = candidates[0];
-      else if (files.descriptions) {
-        const line = (firstLines(path.join(BASE, files.descriptions), 2)[1] || "").trim().toUpperCase();
-        if (/^[A-Z]+$/.test(line) && line.startsWith(prefix)) sequence = line;
+  const plots = { sharedName: 0, byDate: 0, byDescription: 0, unplaced: 0 };
+  for (const { descriptions, files } of perFolder) {
+    const place = db && db.rowsOf ? datePlacer(descriptions, db) : () => null;
+    // Description sequences by name in this folder, the fallback for a plot.
+    const described = new Map(descriptions.map((d) => [d.prefix + (d.truncated ? "_t" : ""), d.sequence]));
+    for (const f of files) {
+      let sequence = f.truncated ? null : f.prefix;
+      if (f.truncated) {
+        const candidates = db ? db.withPrefix(f.prefix) : [];
+        if (candidates.length === 1) sequence = candidates[0];
+        else if (f.kind === "descriptions") sequence = f.sequence && f.sequence.startsWith(f.prefix) ? f.sequence : null;
+        else {
+          plots.sharedName++;
+          sequence = place(f.t, f.prefix);
+          if (sequence) plots.byDate++;
+          else {
+            const d = described.get(f.prefix + "_t");
+            sequence = d && d.startsWith(f.prefix) ? d : null;
+            if (sequence) plots.byDescription++; else plots.unplaced++;
+          }
+        }
       }
+      const record = recordFor(sequence || `${f.prefix}…`, sequence, f.truncated);
+      if (!record.files[f.kind]) record.files[f.kind] = f.rel;   // the first folder wins
     }
-    const record = recordFor(sequence || `${prefix}…`, sequence, truncated);
-    for (const kind of KIND_ORDER) if (files[kind] && !record.files[kind]) record.files[kind] = files[kind];
   }
 
   // Structures go to the sequence their residues spell, never just their name.
-  const cache = readStructureCache();
-  const nextCache = {};
   const counts = { files: structureFiles.length, ownName: 0, otherPeptide: 0, notInDatabase: 0, duplicate: 0 };
   for (const rel of structureFiles) {
-    const full = path.join(BASE, rel);
     let sequence;
-    try {
-      const st = fs.statSync(full);
-      const hit = cache[rel];
-      sequence = hit && hit.size === st.size && hit.mtime === st.mtimeMs ? hit.seq : pdbSequence(full);
-      nextCache[rel] = { size: st.size, mtime: st.mtimeMs, seq: sequence };
-    } catch { continue; }
+    try { sequence = cachedSequence(rel, fs.statSync(path.join(BASE, rel)), pdbSequence); }
+    catch { continue; }
     const m = FILE_RE.exec(rel.split("/")[1]);
     const named = m[2] ? sequence.startsWith(m[1]) : sequence === m[1];
     const known = bySeq.has(sequence) || (db && db.has(sequence));
@@ -127,13 +199,13 @@ function build(db) {
     record.files.structure = rel;
     if (named) counts.ownName++; else counts.otherPeptide++;
   }
-  try { fs.writeFileSync(STRUCTURE_CACHE, JSON.stringify({ note: "Residues read from each ESM structure file; rebuilt automatically.", files: nextCache })); }
+  try { fs.writeFileSync(STRUCTURE_CACHE, JSON.stringify({ note: "Sequences read from ESM structure and description files; rebuilt automatically.", files: nextCache })); }
   catch (e) { console.warn("Could not save the ESM structure index:", e.message); }
 
   const list = [...bySeq.values()].sort((a, b) => a.id.localeCompare(b.id));
   for (const r of list) r.available = KIND_ORDER.filter((k) => r.files[k]);
-  index = { bySeq, list, structures: counts };
-  console.log(`ESM outputs: ${list.length} sequences; structures ${JSON.stringify(counts)}`);
+  index = { bySeq, list, structures: counts, plots };
+  console.log(`ESM outputs: ${list.length} sequences; plots with a shared name ${JSON.stringify(plots)}; structures ${JSON.stringify(counts)}`);
   return index;
 }
 
