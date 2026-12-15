@@ -457,7 +457,7 @@ app.get("/api/clusters/:id", (req, res) => {
   for (const p of seen.values()) {
     const row = rowByNo.get(p.id);
     const sequence = row === undefined ? "" : cleanSequence(peptides[row].Sequence);
-    const record = sequence && esmOutputs.forSequence(sequence, sequencesWithPrefix);
+    const record = sequence && esmOutputs.forSequence(sequence, esmDb);
     if (record) esm.push({ ...p, sequence, length: sequence.length, available: record.available });
   }
   esm.sort((a, b) => b.available.length - a.available.length || a.id - b.id);
@@ -482,6 +482,18 @@ function sequencesWithPrefix(prefix) {
   }
   return [...(prefixIndex.get(prefix) || [])];
 }
+
+// What esm_outputs.js needs to know about the database: sequences by their
+// first 30 residues, and whether a sequence is in it at all (to file each ESM
+// structure under the peptide its residues really spell).
+let sequenceSet = null;
+const esmDb = {
+  withPrefix: sequencesWithPrefix,
+  has(sequence) {
+    if (!sequenceSet) sequenceSet = new Set(peptides.map((p) => cleanSequence(p.Sequence)));
+    return sequenceSet.has(sequence);
+  },
+};
 
 // PDB ID (4 characters, upper case) -> ADAM peptides citing it. Built on first use.
 let peptidesByPdb = null;
@@ -1308,7 +1320,7 @@ app.get("/api/peptides/by-sequence", (req, res) => {
 // nothing is unpacked. esm_outputs.js reads the ESM folders in amp-portal/.
 app.get("/api/research/catalog", (req, res) => {
   try {
-    res.json({ alphafold: researchResults.listAlphafold(), esmCount: esmOutputs.count(sequencesWithPrefix) });
+    res.json({ alphafold: researchResults.listAlphafold(), esmCount: esmOutputs.count(esmDb) });
   } catch (error) {
     console.error("Research archive catalog error:", error);
     res.status(500).json({ error: "Could not read research result archives." });
@@ -1319,7 +1331,7 @@ app.get("/api/research/catalog", (req, res) => {
 app.get("/api/research/esm", (req, res) => {
   const page = Math.max(0, parseInt(req.query.page, 10) || 0);
   const size = Math.min(100, Math.max(1, parseInt(req.query.size, 10) || 24));
-  try { res.json(esmOutputs.search({ q: req.query.q || "", page, size }, sequencesWithPrefix)); }
+  try { res.json(esmOutputs.search({ q: req.query.q || "", page, size }, esmDb)); }
   catch (error) {
     console.error("ESM output index error:", error);
     res.status(500).json({ error: "Could not read the ESM output folders." });
@@ -1327,7 +1339,7 @@ app.get("/api/research/esm", (req, res) => {
 });
 
 app.get("/api/research/esm/item", (req, res) => {
-  const item = esmOutputs.detail(req.query.seq, sequencesWithPrefix);
+  const item = esmOutputs.detail(req.query.seq, esmDb);
   if (!item) return res.status(404).json({ error: "No ESM results for this sequence." });
   res.json(item);
 });
@@ -1471,4 +1483,9 @@ if (fs.existsSync(path.join(DIST_DIR, "index.html"))) {
 =========================== */
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
+  // Index the ESM output folders now rather than on the first visit.
+  setImmediate(() => {
+    try { esmOutputs.warm(esmDb); }
+    catch (error) { console.error("ESM output index error:", error); }
+  });
 });
