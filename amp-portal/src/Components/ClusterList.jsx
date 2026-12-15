@@ -3,17 +3,20 @@ import { API_BASE } from "../api";
 import PDBViewer from "./PDBViewer";
 import ClusterNetwork from "./ClusterNetwork";
 
-// Structural fold thumbnail: the image rendered from the cluster's 3D structure
-// (public/fold/AC_xxx.webp: the original PDB for 1–30, the representative RCSB
-// chain after that), then the RCSB picture of the representative PDB entry, then a placeholder.
-function FoldThumb({ cid, label, pdb4, onOpen }) {
-  const sources = [`/fold/${label}.webp`];
-  if (pdb4) sources.push(`https://cdn.rcsb.org/images/structures/${pdb4.slice(1, 3).toLowerCase()}/${pdb4.toLowerCase()}/${pdb4.toLowerCase()}_assembly-1.jpeg`);
+// Structural fold thumbnail: RCSB's picture of the cluster's representative
+// chain, then of the whole entry, else a placeholder.
+function FoldThumb({ cid, label, pdb4, chain, onOpen }) {
+  const sources = [];
+  if (pdb4) {
+    const base = `https://cdn.rcsb.org/images/structures/pdb/pdb_0000${pdb4.toLowerCase()}`;
+    if (/^[A-Za-z0-9]$/.test(chain || "")) sources.push(`${base}_chain-${chain}.jpeg`);
+    sources.push(`${base}_assembly-1.jpeg`);
+  }
   const [idx, setIdx] = useState(0);
   if (idx >= sources.length) return <span className="cl-pdb-placeholder">NO IMG</span>;
   return (
     <img className="cl-pdb-img" key={cid} src={sources[idx]} alt={`${label} structural fold`}
-      title={idx === 0 ? `${label}: open the interactive 3D structure` : `${label}: ${pdb4} (RCSB image)`}
+      title={`${label}: ${pdb4} (RCSB image). Click for the interactive 3D structure`}
       style={{ cursor: "pointer" }} loading="lazy"
       onClick={onOpen} onError={() => setIdx(i => i + 1)} />
   );
@@ -57,20 +60,17 @@ export default function ClusterList() {
 
   const openDetail      = (id) => { setSelectedCluster(id); setView("detail"); };
   const closeDetail     = ()   => { setView("list"); setDetail(null); setSelectedCluster(null); };
-  // Clusters 1–30 have original ADAM structure files (public/pdb) and network
-  // thumbnails; the rest load their representative RCSB entry (below).
-  const LOCAL_PDB_MAX   = 30;
-  const lastCluster     = clusters.reduce((m, c) => Math.max(m, c.cluster_id), 0) || LOCAL_PDB_MAX;
+  const lastCluster     = clusters.reduce((m, c) => Math.max(m, c.cluster_id), 0) || 1;
   const navigateCluster = (delta) => {
     const next = selectedCluster + delta;
     if (next >= 1 && next <= lastCluster) setSelectedCluster(next);
   };
   const cLabel = (id) => `AC_${String(id).padStart(3, "0")}`;
-  // Past cluster 30 the 3D view loads the cluster's representative PDB entry
-  // (e.g. "1BW3A" = entry 1BW3, chain A) from RCSB: an experimental structure,
-  // available for every cluster.
+  // The 3D view loads the cluster's representative PDB entry (e.g. "1FD4A" =
+  // entry 1FD4, chain A) from RCSB: an experimental structure, available for
+  // every cluster.
   const repPdb = (() => {
-    if (!(selectedCluster > LOCAL_PDB_MAX)) return null;
+    if (!selectedCluster) return null;
     const raw = String(clusters.find((c) => c.cluster_id === selectedCluster)?.pdb_id ?? "").trim().toUpperCase();
     return /^[0-9][A-Z0-9]{3}/.test(raw) ? { id: raw.slice(0, 4), chain: raw.slice(4, 5) } : null;
   })();
@@ -625,7 +625,7 @@ export default function ClusterList() {
                 <p className="cl-eyebrow">Cluster Browser</p>
                 <h1 className="cl-title">Fold Clusters<br /><em>structure–sequence relationships</em></h1>
                 <p className="cl-sub">
-                  Antimicrobial peptides with experimental 3D structures, grouped into structural fold clusters.
+                  Antimicrobial peptides with experimental 3D structures, grouped into structural fold clusters: the PDB chains cited by ADAM2 peptides, compared with TM-align and grouped at TM-score ≥ 0.5.
                   Click any cluster ID to view its full annotation.
                 </p>
               </div>
@@ -718,28 +718,20 @@ export default function ClusterList() {
                         {pageRows.map((cluster, i) => {
                           const cid    = cluster.cluster_id;
                           const pdb4   = getPdb4(cluster.pdb_id);
-                          const hasNet = cid <= LOCAL_PDB_MAX;
                           const hasPdb = pdb4 && !pdb4.startsWith("PDB");
 
                           return (
                             <tr key={cid}>
                               <td className="cl-row-num">{pageStart + i + 1}</td>
 
-                              {/* Cluster ID + network image */}
+                              {/* Cluster ID */}
                               <td style={{ textAlign: "center", minWidth: 110 }}>
                                 <span className="cl-name" onClick={() => openDetail(cid)}>{cLabel(cid)}</span>
-                                {hasNet && (
-                                  <img className="cl-net-img"
-                                    src={`/adam/60cluster_net_jpg/${cid}.jpg`}
-                                    alt={cLabel(cid)}
-                                    onClick={() => openDetail(cid)}
-                                    onError={e => { e.target.style.display = "none"; }} />
-                                )}
                               </td>
 
-                              {/* Structural fold — rendered from the cluster's 3D structure */}
+                              {/* Structural fold — the representative PDB entry's picture */}
                               <td style={{ textAlign: "center" }}>
-                                <FoldThumb cid={cid} label={cLabel(cid)} pdb4={hasPdb ? pdb4 : null}
+                                <FoldThumb cid={cid} label={cLabel(cid)} pdb4={hasPdb ? pdb4 : null} chain={String(cluster.pdb_id ?? "").slice(4, 5)}
                                   onOpen={() => openDetail(cid)} />
                               </td>
 
