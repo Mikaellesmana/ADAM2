@@ -484,15 +484,30 @@ function sequencesWithPrefix(prefix) {
 }
 
 // What esm_outputs.js needs to know about the database: sequences by their
-// first 30 residues, and whether a sequence is in it at all (to file each ESM
-// structure under the peptide its residues really spell).
+// first 30 residues, whether a sequence is in it at all (to file each ESM
+// structure under the peptide its residues really spell), and the order of
+// the entries (the ESM files were made in that order, so a file's save time
+// tells which entry it belongs to when its 30-residue name is shared).
 let sequenceSet = null;
+let rowsBySequence = null;
 const esmDb = {
   withPrefix: sequencesWithPrefix,
   has(sequence) {
     if (!sequenceSet) sequenceSet = new Set(peptides.map((p) => cleanSequence(p.Sequence)));
     return sequenceSet.has(sequence);
   },
+  rowsOf(sequence) {
+    if (!rowsBySequence) {
+      rowsBySequence = new Map();
+      peptides.forEach((p, i) => {
+        const s = cleanSequence(p.Sequence);
+        if (!rowsBySequence.has(s)) rowsBySequence.set(s, []);
+        rowsBySequence.get(s).push(i);
+      });
+    }
+    return rowsBySequence.get(sequence) || [];
+  },
+  at: (row) => cleanSequence(peptides[row] && peptides[row].Sequence),
 };
 
 // PDB ID (4 characters, upper case) -> ADAM peptides citing it. Built on first use.
