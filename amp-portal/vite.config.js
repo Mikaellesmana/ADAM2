@@ -11,6 +11,11 @@ export default defineConfig({
         target: 'http://localhost:5000',
         changeOrigin: true,
       },
+      '/adam': {
+        target: 'https://bioinformatics.cs.ntou.edu.tw',
+        changeOrigin: true,
+        secure: false,   // bypass SSL like we did in the scraper
+      }
     }
   }
 })

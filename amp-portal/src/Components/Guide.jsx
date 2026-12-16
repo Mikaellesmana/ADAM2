@@ -21,7 +21,7 @@ const guideSteps = [
     number: "02",
     title: "Browse Clustering",
     href: "/cluster",
-    desc: "Browse structural fold clusters: the experimental 3D structures (PDB) cited by ADAM2 peptides, grouped by 3D shape. Each shows its representative 3D structure, CATH, SCOP and Pfam classification, a sequence similarity network, and the ADAM peptides that share its structures.",
+    desc: "Browse 136 structural fold clusters. Each shows its representative 3D structure, CATH, SCOP and Pfam classification, a sequence similarity network, and the ADAM peptides that share its structures.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="26" height="26">
         <circle cx="6" cy="12" r="2" /><circle cx="18" cy="6" r="2" /><circle cx="18" cy="18" r="2" />

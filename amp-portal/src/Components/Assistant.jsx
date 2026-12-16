@@ -21,8 +21,8 @@ const PAGE_INTRO = [
     en: ["Peptide entry", "Everything ADAM knows about this peptide: its sequence, activity, source organism, structure and references."],
     zh: ["胜肽資料", "這裡是這筆胜肽的完整資料：序列、活性、來源生物、結構與參考文獻。"] }],
   [/^\/cluster/, {
-    en: ["Clustering List", "AMPs with experimental 3D structures, grouped into structural fold clusters by 3D shape. Click a cluster to see its 3D structure, similarity network and member entries."],
-    zh: ["分群列表", "具實驗 3D 結構的抗菌胜肽，依 3D 形狀分成結構摺疊群。點選任一群，可查看 3D 結構、相似度網路與成員資料。"] }],
+    en: ["Clustering List", "AMPs grouped into 136 structural fold clusters. Click a cluster to see its 3D structure, similarity network and member entries."],
+    zh: ["分群列表", "抗菌胜肽依結構摺疊分成 136 群。點選任一群，可查看 3D 結構、相似度網路與成員資料。"] }],
   [/^\/prediction\/svm/, {
     en: ["SVM prediction", "A support vector machine trained on amino-acid composition. Fast AMP / non-AMP calls for one or many sequences."],
     zh: ["SVM 預測", "以胺基酸組成訓練的支持向量機，可快速判斷一條或多條序列是否為 AMP。"] }],

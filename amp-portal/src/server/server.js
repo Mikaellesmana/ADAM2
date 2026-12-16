@@ -21,9 +21,7 @@ const WSL_EXE      = "wsl.exe";
 const TOOLS_DIR    = (process.env.SEARCH_TOOLS_DIR || "/home/asus").replace(/\/+$/, "");
 const FOLDSEEK_BIN = `${TOOLS_DIR}/foldseek/bin/foldseek`;
 const MMSEQS_BIN   = `${TOOLS_DIR}/mmseqs/bin/mmseqs`;
-// Foldseek database of the fold clusters' PDB chains, one file per chain
-// named "AC_001-1FD4" (cluster, PDB entry); built by scripts/build_clusters.
-const STRUCT_DB    = `${TOOLS_DIR}/adam_db/cluster_struct_db`;
+const STRUCT_DB    = `${TOOLS_DIR}/adam_db/struct_db`;
 const SEQ_DB       = `${TOOLS_DIR}/adam_db/seq_db`;
 const WSL_TMP      = `${TOOLS_DIR}/adam_db/tmp`;
 
@@ -55,14 +53,14 @@ if (fs.existsSync(clusterListPath)) {
   clusterList = JSON.parse(fs.readFileSync(clusterListPath, "utf8"));
   console.log(`Loaded cluster_list.json — ${clusterList.length} clusters`);
 } else {
-  console.warn("cluster_list.json not found — see scripts/build_clusters");
+  console.warn("cluster_list.json not found — run: node scrape_clusters.js");
 }
 
 if (fs.existsSync(clusterDetailPath)) {
   clusterDetail = JSON.parse(fs.readFileSync(clusterDetailPath, "utf8"));
   console.log(`Loaded cluster_detail.json — ${Object.keys(clusterDetail).length} clusters`);
 } else {
-  console.warn("cluster_detail.json not found — see scripts/build_clusters");
+  console.warn("cluster_detail.json not found — run: node scrape_clusters.js");
 }
 
 /* ===========================
@@ -421,7 +419,7 @@ app.post("/api/search", (req, res) => {
 app.get("/api/clusters", (req, res) => {
   if (clusterList.length === 0) {
     return res.status(503).json({
-      error: "Cluster data not available (cluster_list.json is missing). See scripts/build_clusters."
+      error: "Cluster data not available. Run: node scrape_clusters.js"
     });
   }
   res.json(clusterList);
@@ -438,7 +436,7 @@ app.get("/api/clusters/:id", (req, res) => {
 
   if (!data) {
     return res.status(404).json({
-      error: `No data for cluster ${id}.`
+      error: `No data for cluster ${id}. Run: node scrape_clusters.js`
     });
   }
 
@@ -521,6 +519,24 @@ function peptidesForPdb(pdb4) {
   return peptidesByPdb.get(pdb4) || [];
 }
 
+/* ===========================
+   CLUSTER ALPHAFOLD STRUCTURE — /api/clusters/:id/alphafold.cif
+   The cluster's AlphaFold prediction, read from the AlphaFold/ archives.
+   Gives clusters without a /pdb/AC_xxx.pdb file a 3D structure.
+=========================== */
+app.get("/api/clusters/:id/alphafold.cif", (req, res) => {
+  const id = parseInt(req.params.id);
+  if (isNaN(id)) return res.status(400).json({ error: "Invalid cluster ID" });
+  try {
+    const entry = researchResults.alphafoldForCluster(id);
+    if (!entry) return res.status(404).json({ error: `No AlphaFold structure for cluster ${id}` });
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    res.type("chemical/x-cif").send(researchResults.readEntry(entry));
+  } catch (error) {
+    console.error("AlphaFold cluster structure error:", error);
+    res.status(500).json({ error: "Could not read the AlphaFold structure." });
+  }
+});
 
 /* ===========================
    CLUSTER SEQUENCES — /api/clusters/:id/sequences
@@ -1178,7 +1194,7 @@ function runEasySearch({ bin, queryWinPath, db, extraArgs, cols, cleanupPaths, r
 =========================== */
 // Foldseek names each chain "<file>_MODEL_<n>_<chain>". The uploaded file is
 // stored under a random name, so the query is shown with the name the user
-// gave it, and each target (a cluster's PDB chain, "AC_001-1FD4_MODEL_1_A")
+// gave it, and each target (one of the cluster structures, "AC_001_MODEL_1_A")
 // is spelled out with its cluster's fold name instead of the bare code.
 const FOLDSEEK_NAME = /^(.*?)_MODEL_(\d+)_([A-Za-z0-9]+)$/;
 
@@ -1198,9 +1214,9 @@ function structureHitLabels(hit, uploadName) {
   const t = describeChain(hit.target);
   const where = (d) => [d.model != null && `model ${d.model}`, d.chain && `chain ${d.chain}`].filter(Boolean).join(", ");
 
-  const cm = /^AC_(\d+)(?:-([0-9][A-Z0-9]{3}))?$/i.exec(t.file);
+  const cm = /^AC_(\d+)$/i.exec(t.file);
   const cluster = cm ? clusterList.find((c) => c.cluster_id === Number(cm[1])) : null;
-  const pdb4 = cm && cm[2] ? cm[2].toUpperCase() : cluster ? String(cluster.pdb_id ?? "").slice(0, 4).toUpperCase() : "";
+  const pdb4 = cluster ? String(cluster.pdb_id ?? "").slice(0, 4).toUpperCase() : "";
   const targetLabel = cm
     ? [`Cluster AC_${cm[1].padStart(3, "0")}`, clusterFoldName(cluster), /^[0-9][A-Z0-9]{3}$/.test(pdb4) && `PDB ${pdb4}`]
         .filter(Boolean).join(" · ") + (where(t) ? ` (${where(t)})` : "")
@@ -1450,6 +1466,24 @@ app.post("/api/feedback", async (req, res) => {
 // here puts the pages and the API on one address, so a single port (and one
 // tunnel or port forward) is all a server needs. In development Vite serves
 // the pages instead and this does nothing until dist exists.
+// Cluster network thumbnails come from the original ADAM server; Vite proxies
+// /adam in development, and this does the same in production. When that
+// server does not answer, the page hides the picture: give up after 5 s and,
+// for 10 minutes after a failure, answer at once, so the stalled requests do
+// not hold up the fold pictures loading beside them.
+let adamDownUntil = 0;
+app.get(/^\/adam\/(?!.*\.\.)[\w\/.-]+$/, (req, res) => {
+  if (Date.now() < adamDownUntil) return res.sendStatus(502);
+  const fail = () => { adamDownUntil = Date.now() + 10 * 60 * 1000; if (!res.headersSent) res.sendStatus(502); };
+  const up = https.get(`https://bioinformatics.cs.ntou.edu.tw${req.path}`, { rejectUnauthorized: false, timeout: 5000 }, (r) => {
+    res.status(r.statusCode || 502);
+    if (r.headers["content-type"]) res.setHeader("Content-Type", r.headers["content-type"]);
+    res.setHeader("Cache-Control", "public, max-age=86400");
+    r.pipe(res);
+  });
+  up.on("timeout", () => up.destroy(new Error("timeout")));
+  up.on("error", fail);
+});
 
 // Old page addresses of merged duplicates go to the record that replaced them.
 app.get("/result/:id", (req, res, next) => {
