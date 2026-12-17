@@ -61,6 +61,19 @@ const ZH_TERMS = [
   ["動物", ["animal"]], ["植物", ["plant"]], ["細菌", ["bacteria"]], ["病毒", ["virus"]], ["真菌", ["fungi"]], ["合成", ["synthetic"]],
 ];
 
+// Questions about how many 3D structures the site has.
+const STRUCTURE_COUNT = /(how many|number of|count|total)\b.*\bstructures?\b|\bstructures?\b.*\b(how many|in total|count)\b|結構.*(多少|幾個|幾種|數量|總數)|(多少|幾個|數量|總數).*結構/i;
+
+// Fixed reply with the live structure counts, for when the AI is off.
+function structureCountReply(stats, zh) {
+  let f;
+  try { f = stats.structureFacts?.(); } catch { f = null; }
+  if (!f) return null;
+  return zh
+    ? `ADAM 目前有 ${f.esm.total} 個 ESMFold 預測結構(可在 /research-results 的 ESM 分頁瀏覽),以及 ${f.pdbIds} 個不同的實驗結構(PDB,被 ${f.pdbRecords} 筆記錄引用,顯示在各胜肽頁面);Clustering List(/cluster)有 ${f.clusters} 個結構分群。兩種結構有重疊,同一個胜肽可能同時有預測和實驗結構。`
+    : `ADAM currently has ${f.esm.total} ESMFold predicted structures (browse them in /research-results, ESM tab) and ${f.pdbIds} distinct experimental PDB structures (cited by ${f.pdbRecords} records and shown on peptide pages); the Clustering List (/cluster) has ${f.clusters} structural fold clusters. The kinds overlap: a peptide can have both a predicted and an experimental structure.`;
+}
+
 function createAssistant(peptides, stats) {
   // Searchable text per row, built once.
   const haystack = peptides.map((p) => normalise(
@@ -234,7 +247,14 @@ function createAssistant(peptides, stats) {
 
     // A fixed site answer is short; for an explanation or suggestion the AI
     // writes a fuller one (the same answer text reaches it through retrieval).
-    const topic = matchTopic(text, zh);
+    // "How many structures are there?" needs the live counts, not a fixed page
+    // answer (「這個網站有多少結構」 would otherwise get the About reply).
+    const asksStructureCount = STRUCTURE_COUNT.test(text);
+    if (asksStructureCount && !aiAvailable()) {
+      const reply = structureCountReply(stats, zh);
+      if (reply) return { reply, links: linksIn(reply, zh), results: [] };
+    }
+    const topic = asksStructureCount ? null : matchTopic(text, zh);
     if (topic && !wantsAI) {
       return {
         reply: topic.reply[zh ? "zh" : "en"],

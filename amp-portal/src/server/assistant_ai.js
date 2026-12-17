@@ -147,7 +147,16 @@ function retrieve(query, stats, topics, k = 7) {
 // Always sent: what ADAM is and its headline figures.
 function coreFacts(stats) {
   const s = stats.summary;
-  return `ADAM is an antimicrobial peptide database from National Taiwan Ocean University, merging DRAMP, CAMP, dbAMP3 and DBAASP. Live figures: ${s.totalEntries} peptide records (${s.uniquePeptides} unique peptides, the rest are the same peptide reported by more than one source), collected from ${s.sourceDatabases} source databases, median length ${s.medianLength}.`;
+  return `ADAM is an antimicrobial peptide database from National Taiwan Ocean University, merging DRAMP, CAMP, dbAMP3 and DBAASP. Live figures: ${s.totalEntries} peptide records (${s.uniquePeptides} unique peptides, the rest are the same peptide reported by more than one source), collected from ${s.sourceDatabases} source databases, median length ${s.medianLength}.${structureSentence(stats)}`;
+}
+
+// 3D structure counts (from server.js structureFacts), so "how many structures
+// are there" gets real numbers. Empty if they cannot be counted.
+function structureSentence(stats) {
+  let f;
+  try { f = stats.structureFacts?.(); } catch { f = null; }
+  if (!f) return "";
+  return ` 3D structures on the site (live counts): ${f.esm.total} predicted ESMFold structures (${f.esm.esmfold2} of them from the newer ESMFOLD2 run), browsable in Research Results (/research-results, ESM tab) and shown on peptide pages; ${f.pdbIds} distinct experimental PDB structures, cited by ${f.pdbRecords} peptide records and shown on their peptide pages from RCSB; ${f.clusters} fold clusters in the Clustering List (/cluster), each with a representative 3D structure; ${f.alphafold} AlphaFold structures in Research Results. A peptide page with neither kind of structure can also fold the sequence with ESMFold on request (${f.folded} such predictions made so far). The kinds overlap: a peptide can have both a predicted and an experimental structure, and the cluster structures are PDB entries, so the kinds should not be added up as unique structures.`;
 }
 
 // Fixed reply for questions that are not about ADAM or antimicrobial peptides:

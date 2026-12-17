@@ -268,6 +268,12 @@ function search({ q = "", page = 0, size = 24 } = {}, db) {
 
 function count(db) { return ensure(db).list.length; }
 
+/** How many sequences have a predicted structure, and how many of those come from ESMFOLD2/. */
+function structureCounts(db) {
+  const withStructure = ensure(db).list.filter((r) => r.files.structure);
+  return { total: withStructure.length, esmfold2: withStructure.filter((r) => r.files.structure.startsWith(`${ESMFOLD2}/`)).length };
+}
+
 /** The record for a full sequence, or null. */
 function forSequence(sequence, db) {
   const seq = String(sequence || "").trim().toUpperCase();
@@ -326,4 +332,4 @@ function filePath(rel) {
 /** Builds the index now (at startup), so the first visitor does not wait. */
 function warm(db) { ensure(db); }
 
-module.exports = { search, count, forSequence, detail, filePath, warm, cifToPdb };
+module.exports = { search, count, structureCounts, forSequence, detail, filePath, warm, cifToPdb };
