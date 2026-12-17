@@ -864,7 +864,28 @@ app.get("/api/stats/overview", (req, res) => res.json(statsOverview));
    The chat panel on every page. Built after origins are filled in, so
    searches can match on origin too. See assistant.js.
 =========================== */
-const assistant = createAssistant(peptides, statsOverview);
+// The assistant also gets the site's 3D structure counts, so it can answer
+// "how many structures are there". Counted on first use (the ESM index is built
+// at startup) and kept: the files only change when the server restarts.
+let structureFactsCache = null;
+function structureFacts() {
+  if (structureFactsCache) return structureFactsCache;
+  const esm = esmOutputs.structureCounts(esmDb);
+  const pdbIds = new Set();
+  let pdbRecords = 0;
+  for (const p of peptides) {
+    const ids = String(p.PDB ?? "").toUpperCase().match(/\b[0-9][A-Z0-9]{3}\b/g) || [];
+    if (ids.length) pdbRecords++;
+    ids.forEach((id) => pdbIds.add(id));
+  }
+  let alphafold = 0;
+  try { alphafold = researchResults.listAlphafold().filter((r) => r.files.structure).length; } catch { alphafold = 0; }
+  let folded = 0;
+  try { folded = fs.readdirSync(ESMFOLD_CACHE).filter((f) => f.endsWith(".pdb")).length; } catch { folded = 0; }
+  structureFactsCache = { esm, pdbIds: pdbIds.size, pdbRecords, clusters: clusterList.length, alphafold, folded };
+  return structureFactsCache;
+}
+const assistant = createAssistant(peptides, { ...statsOverview, structureFacts });
 console.log(`Assistant AI (${aiInfo.PROVIDER}, ${aiInfo.MODEL}): ${assistant.aiAvailable() ? "on" : `off (no ${aiInfo.KEY_VAR} in src/server/.env)`}.`);
 
 app.get("/api/assistant/status", (req, res) => res.json({ ai: assistant.aiAvailable(), provider: aiInfo.PROVIDER }));
