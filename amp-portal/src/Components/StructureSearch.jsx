@@ -5,7 +5,9 @@ const STRUCTURE_EXAMPLES = [
   { name: "LL-37",       pdb: "2K6O", note: "human cathelicidin" },
   { name: "Magainin 2",  pdb: "2MAG", note: "African clawed frog skin" },
   { name: "Melittin",    pdb: "2MLT", note: "honeybee venom" },
-  { name: "Indolicidin", pdb: "1G89", note: "cow neutrophils" },
+  // Bovine lactoferricin, the peptide cut from lactoferrin. ADAM2_000045 in
+  // this database lists 1LFC as its structure.
+  { name: "Lactoferricin B", pdb: "1LFC", note: "from bovine lactoferrin" },
 ];
 import { useNavigate } from "react-router-dom";
 import { API_BASE } from "../api";
