@@ -65,6 +65,7 @@ const QUICK = [
   { en: "What is an AMP?", zh: "什麼是 AMP？" },
   { en: "Clustering", zh: "分群" },
   { en: "LL-37", zh: "LL-37" },
+  { en: "Lactoferricin B", zh: "Lactoferricin B" },
 ];
 
 const TIP_KEY = "adam-assistant-tip-seen";
