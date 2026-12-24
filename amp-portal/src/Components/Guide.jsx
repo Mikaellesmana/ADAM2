@@ -44,14 +44,16 @@ const guideSteps = [
 ];
 
 // The two teaching assistants are listed first, as members 1 and 2.
+// Names are written the way they appear on a paper: given name first, the
+// second syllable as an initial, family name last — matching "Kuan Y. Chang".
 const teamMembers = [
-  { name: "張艾可", email: "11357033@mail.ntou.edu.tw" },
-  { name: "蕭鍇安", email: "11457076@mail.ntou.edu.tw" },
-  { name: "許能翔", email: "01257176@mail.ntou.edu.tw" },
-  { name: "林偉翔", email: "01257174@mail.ntou.edu.tw" },
-  { name: "陳科宇", email: "01257175@mail.ntou.edu.tw" },
-  { name: "林承濬", email: "01257171@mail.ntou.edu.tw" },
-  { name: "劉玉蕃", email: "01257066@mail.ntou.edu.tw" },
+  { name: "Ai K. Chang",  email: "11357033@mail.ntou.edu.tw" },
+  { name: "Kai A. Hsiao", email: "11457076@mail.ntou.edu.tw" },
+  { name: "Neng H. Hsu",  email: "01257176@mail.ntou.edu.tw" },
+  { name: "Wei H. Lin",   email: "01257174@mail.ntou.edu.tw" },
+  { name: "Ko Y. Chen",   email: "01257175@mail.ntou.edu.tw" },
+  { name: "Cheng C. Lin", email: "01257171@mail.ntou.edu.tw" },
+  { name: "Yu F. Liu",    email: "01257066@mail.ntou.edu.tw" },
 ];
 
 export default function Guide() {
