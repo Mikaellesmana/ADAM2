@@ -68,22 +68,30 @@ export default function Layout() {
         .header-inner {
           max-width: 1200px; margin: 0 auto; padding: 0 48px;
           height: 84px; display: flex; align-items: center; justify-content: space-between;
+          gap: 28px;
         }
-        .header-logo { display: flex; align-items: center; text-decoration: none; gap: 8px; }
-        .header-logo img { height: 38px; width: auto; object-fit: contain; display: block; }
-        .header-logo-text { display: flex; flex-direction: column; line-height: 1.2; }
+        .header-logo { display: flex; align-items: center; text-decoration: none; gap: 9px; min-width: 0; }
+        /* 34px rather than 38px: it leaves the row real slack instead of
+           filling it exactly, and the wordmark no longer towers over the
+           caption beside it. */
+        .header-logo img { height: 34px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+        .header-logo-text { display: flex; flex-direction: column; line-height: 1.3; min-width: 0; }
         /* "A Database of Antimicrobial Peptides", with the letters that spell
-           ADAM in the logo's red. */
-        .header-logo-name { font-size: 15px; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; white-space: nowrap; }
-        .header-logo-name b, .header-logo-sub b { color: #A80000; font-weight: 700; }
-        .header-logo-sub { font-size: 15px; font-weight: 600; color: #1a1a1a; letter-spacing: -0.01em; white-space: nowrap; }
-        .header-divider { width: 1px; height: 32px; background: rgba(0,0,0,0.15); }
+           ADAM in the logo's red. It is a caption under the wordmark, not a
+           second wordmark: smaller and lighter than the nav links, so the
+           wordmark stays the loudest thing on the left. */
+        .header-logo-name, .header-logo-sub {
+          font-size: 11.5px; font-weight: 500; color: #6e6e6e;
+          letter-spacing: 0.01em; white-space: nowrap;
+        }
+        .header-logo-name b, .header-logo-sub b { color: #A80000; font-weight: 600; }
+        .header-divider { width: 1px; height: 24px; background: rgba(0,0,0,0.14); flex-shrink: 0; }
 
-        .header-nav { display: flex; align-items: center; gap: 2px; }
+        .header-nav { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
 
         .nav-link {
           font-size: 13.5px; font-weight: 500; color: #333;
-          text-decoration: none; padding: 6px 14px; border-radius: 6px;
+          text-decoration: none; padding: 6px 11px; border-radius: 6px;
           position: relative; transition: color 0.15s, background 0.15s;
           letter-spacing: 0.01em; white-space: nowrap;
         }
@@ -91,7 +99,7 @@ export default function Layout() {
         .nav-link.active { color: #A80000; }
         .nav-link.active::after {
           content: ''; position: absolute; bottom: -2px;
-          left: 14px; right: 14px; height: 2px;
+          left: 11px; right: 11px; height: 2px;
           background: #A80000; border-radius: 2px;
         }
 
@@ -100,7 +108,7 @@ export default function Layout() {
         .nav-dropdown-btn {
           font-size: 13.5px; font-weight: 500; color: #333;
           background: none; border: none; cursor: pointer;
-          padding: 6px 14px; border-radius: 6px;
+          padding: 6px 11px; border-radius: 6px;
           display: flex; align-items: center; gap: 5px;
           transition: color 0.15s, background 0.15s;
           letter-spacing: 0.01em; font-family: inherit;
@@ -110,7 +118,7 @@ export default function Layout() {
         .nav-dropdown-btn.active { color: #A80000; }
         .nav-dropdown-btn.active::after {
           content: ''; position: absolute; bottom: -2px;
-          left: 14px; right: 14px; height: 2px;
+          left: 11px; right: 11px; height: 2px;
           background: #A80000; border-radius: 2px;
         }
         .nav-dropdown-chevron {
@@ -196,8 +204,12 @@ export default function Layout() {
         .footer-copy a:hover { text-decoration: underline; }
 
         /* The wordmark is wide (about 4.9:1), so the caption beside it is dropped
-           when space runs short — the logo already spells out the name. */
-        @media (max-width: 1080px) {
+           when space runs short — the logo already spells out the name.
+           .header-inner stops growing at 1200px, so below that viewport the row
+           only gets narrower while the nav stays the same width: the caption is
+           shown only once the container is at its full width, which is the one
+           case where logo + nav fit with room to spare. */
+        @media (max-width: 1199px) {
           .header-logo-text, .header-divider { display: none; }
         }
 
