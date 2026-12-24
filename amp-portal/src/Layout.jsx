@@ -51,7 +51,9 @@ export default function Layout() {
   // Close dropdown on route change
   useEffect(() => { setDropdownOpen(false); }, [location.pathname]);
 
-  const isSearchActive = location.pathname.startsWith("/search");
+  // Only the two advanced tools live in the dropdown; plain /search is the
+  // red button on the right, so /search alone must not light the dropdown up.
+  const isSearchActive = /^\/search\/(structure|sequence)/.test(location.pathname);
 
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "#F3F3F1", color: "#222831", fontFamily: "'IBM Plex Sans', sans-serif" }}>
@@ -149,9 +151,7 @@ export default function Layout() {
           flex-shrink: 0; font-size: 10px; font-weight: 700;
           font-family: 'IBM Plex Mono', monospace;
         }
-        .nav-dropdown-icon.red { background: #A80000; color: #fff; }
         .nav-dropdown-icon.gray { background: #eee; color: #555; }
-        .nav-dropdown-divider { height: 1px; background: rgba(0,0,0,0.07); margin: 4px 0; }
         .nav-dropdown-desc { font-size: 11px; color: #999; font-weight: 400; margin-top: 1px; }
 
         .nav-separator { width: 1px; height: 20px; background: rgba(0,0,0,0.12); margin: 0 8px; }
@@ -284,7 +284,7 @@ export default function Layout() {
                 className={`nav-dropdown-btn${isSearchActive ? " active" : ""}`}
                 onClick={() => setDropdownOpen(!dropdownOpen)}
               >
-                Search
+                Advanced Search
                 <svg className={`nav-dropdown-chevron${dropdownOpen ? " open" : ""}`}
                   width="12" height="12" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
@@ -293,20 +293,9 @@ export default function Layout() {
               </button>
 
               <div className={`nav-dropdown-menu${dropdownOpen ? " open" : ""}`}>
+                {/* Plain /search is the red button on the right; listing it
+                    here too showed the same destination twice. */}
                 <p className="nav-dropdown-label">Search Tools</p>
-
-                <a href="/search" className={`nav-dropdown-item${location.pathname === "/search" ? " active" : ""}`}>
-                  <div className="nav-dropdown-icon red">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-                  </div>
-                  <div>
-                    <div>Search AMP</div>
-                    <div className="nav-dropdown-desc">Filter by name, sequence, activity</div>
-                  </div>
-                </a>
-
-                <div className="nav-dropdown-divider" />
-                <p className="nav-dropdown-label">Advanced</p>
 
                 <a href="/search/structure" className={`nav-dropdown-item${location.pathname === "/search/structure" ? " active" : ""}`}>
                   <div className="nav-dropdown-icon gray">
@@ -377,8 +366,8 @@ export default function Layout() {
               {link.label}
             </a>
           ))}
+          {/* Search AMP is the red button, which stays visible on a phone. */}
           <div className="mobile-menu-divider" />
-          <a href="/search" className="mobile-menu-item">Search AMP</a>
           <a href="/search/structure" className="mobile-menu-item">Structure Search</a>
           <a href="/search/sequence" className="mobile-menu-item">Sequence Search</a>
         </div>
